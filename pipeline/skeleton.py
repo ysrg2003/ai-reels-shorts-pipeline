@@ -4,7 +4,7 @@ Geometry is jittered from a seed (card widths, side, row heights), so skeletons 
 import json, random, math
 
 Y0, Y1 = 164, 504            # usable band inside the safe area y158..528
-FILLS = ('panel', 'base', 'glow'); STROKES = ('acc', 'acc_soft', 'glow', 'sub')
+FILLS = ('panel', 'glow'); STROKES = ('acc', 'acc_soft', 'glow', 'sub')
 ANIMS = ('rise', 'pop', 'slide-left', 'fade'); CONNS = ('arrow', 'dash', 'curve'); LOOPS = ('pulse', 'float', 'none')
 MOTIFS = ('bars', 'dots', 'wave', 'nodes', 'ring', 'none')
 ACCENTS = ('sparks', 'none'); BALLS = ('acc', 'txt')
