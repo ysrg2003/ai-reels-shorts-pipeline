@@ -7,7 +7,7 @@ ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/mac
 # Probed live through the router (README usage, explicit provider+model): these answered a JSON task in 1-6 s.
 # Avoided: google_gemini gemini-3.7-flash (hangs), gemini-3-flash (404), huggingface (needs pre-paid credits),
 # several openrouter ':free' slugs (now paid-only) and nvidia models past end of life.
-MODELS = [('google_gemini', 'gemini-3.5-flash'), ('nvidia', 'nvidia/nemotron-3-ultra-550b-a55b'), ('google_gemini', 'gemini-2.5-flash'), ('openrouter', 'google/gemma-4-31b-it:free'), ('google_gemini', 'gemini-2.5-flash-lite'), ('openrouter', 'openrouter/free')]
+MODELS = [('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-2.5-flash'), ('openrouter', 'google/gemma-4-31b-it:free'), ('google_gemini', 'gemini-2.5-flash-lite'), ('openrouter', 'openrouter/free'), ('nvidia', 'nvidia/nemotron-3-ultra-550b-a55b')]
 SYSTEM = """You design 10-second English explainer Shorts about AI for a USA/English/Europe audience. You choose the facts, the scene layout and the icons. Return ONE JSON object, nothing else.
 Keys: id (kebab-case); hook (exactly 2 lines, 3-26 characters each: a curious question or claim, typed on screen); title (<=24 chars); subtitle (<=32); icon (optional hero icon name); template; items (3 or 4 objects); closing (<=46); source_name; source_url; quote_ids (2-4 integers: the numbers of the SOURCE SENTENCES listed below that support every claim shown; do not write quotes yourself); yt_title; description (<=300 chars, no links); hashtags (exactly 3, first #AI, last #Shorts).
 template picks the scene layout. Choose the one that fits the idea (do not always use steps):
