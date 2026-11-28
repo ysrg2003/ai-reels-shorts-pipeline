@@ -77,7 +77,7 @@ def main():
     ideas = json.load(open(ROOT + '/topics/ideas.json'))
     todo = [i for i in ideas if i['id'] not in have]
     if not todo: print('no ideas left: extend topics/ideas.json'); return 3
-    idea = todo[0]; used_t = [x['template'] for x in q[-3:]] + []
+    import random; idea = random.choice(todo); used_t = [x['template'] for x in q[-3:]] + []
     router = AIRouter(config_dir=os.environ.get('AI_ROUTER_CONFIG_DIR', 'ai-provider-router/config'), state_db=os.environ.get('AI_ROUTER_STATE_DB', '/tmp/ai_router.db'))
     providers = os.environ.get('AI_ROUTER_PROVIDERS', 'nvidia')
     err = ''
@@ -93,11 +93,20 @@ def main():
             except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
             spec['id'] = idea['id']
             try:
+                raw_ids = None
+                raw_ids = spec.get('quote_ids', spec.get('quote_id', spec.get('must_contain')))
                 ids = spec.pop('quote_ids', None) or spec.pop('quote_id', None)
+                if not ids and spec.get('must_contain'):
+                    ids = []
+                    for ph in spec.pop('must_contain'):
+                        n = sourcecheck.norm(str(ph))
+                        hit = [i for i, x in enumerate(sents) if n and (n in x or x in n)]
+                        if hit: ids.append(hit[0])
+                if isinstance(ids, list): ids = [i.get('id', i.get('n')) if isinstance(i, dict) else i for i in ids]
                 if isinstance(ids, (int, str)): ids = re.findall(r'\d+', str(ids))
                 spec['must_contain'] = [sents[int(i)] for i in ids if 0 <= int(i) < len(sents)][:4]
                 assert len(spec['must_contain']) >= 2
-            except Exception as e: err = 'quote_ids must be a JSON array of 2-4 sentence numbers from 0 to %d (got %r)' % (len(sents) - 1, spec.get('quote_ids')); print('attempt', attempt + 1, 'rejected:', err[:150]); continue
+            except Exception as e: err = 'quote_ids must be a JSON array of 2-4 sentence numbers from 0 to %d (got %r)' % (len(sents) - 1, str(raw_ids)[:80]); print('attempt', attempt + 1, 'rejected:', err[:150]); continue
             spec = norm(spec, idea)
             try:
                 assert spec['source_url'].startswith(ALLOWED), 'source not on allowlist'
