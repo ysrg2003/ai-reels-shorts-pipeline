@@ -1,6 +1,6 @@
 """Scene DSL: the model composes a fresh scene for every video from a closed set of safe primitives.
 No code from the model is ever executed. A scene is JSON data; this module validates it, lays it out, animates it and draws it.
-Canvas is 360x640 logical px. Content area is x 14..346, y 138..528 (title above, closing and source line below).
+Canvas is 360x640 logical px. Content area is x 14..346, y 158..528 (title above, closing and source line below).
 """
 import math
 from PIL import Image, ImageDraw
@@ -11,7 +11,7 @@ TYPES = ('text', 'chip', 'rect', 'circle', 'line', 'icon', 'stack', 'bar', 'ring
 ANIMS = ('fade', 'rise', 'slide-left', 'slide-right', 'pop', 'draw', 'type')
 LOOPS = ('none', 'pulse', 'float')
 COLORS = ('acc', 'acc_soft', 'txt', 'sub', 'glow', 'panel', 'base')
-SAFE = (14, 138, 346, 528)
+SAFE = (14, 158, 346, 528)
 MAXEL = 36
 
 def colors(P):
@@ -66,7 +66,7 @@ def text_box(d, e, ff):
 def validate(sc, ff, n_beats):
     assert isinstance(sc, dict) and isinstance(sc.get('elements'), list), 'scene.elements must be a list'
     els = sc['elements']; assert 5 <= len(els) <= MAXEL, 'scene needs 5-%d elements' % MAXEL
-    ids = set(); probe = ImageDraw.Draw(Image.new('RGB', (8, 8))); boxes = []
+    ext = []; ids = set(); probe = ImageDraw.Draw(Image.new('RGB', (8, 8))); boxes = []
     for i, e in enumerate(els):
         assert isinstance(e, dict) and e.get('type') in TYPES, 'element %d: type must be one of %s' % (i, TYPES)
         ty = e['type']; tag = 'element %d (%s)' % (i, ty)
@@ -86,15 +86,17 @@ def validate(sc, ff, n_beats):
             for (j, o) in boxes:
                 if b[0] < o[2] - 1 and o[0] < b[2] - 1 and b[1] < o[3] - 1 and o[1] < b[3] - 1:
                     raise AssertionError('%s %r overlaps element %d text: move it' % (tag, e['t'][:24], j))
-            boxes.append((i, b))
+            boxes.append((i, b)); ext.append((b[1], b[3]))
         elif ty in ('rect', 'stack', 'bar'):
             for k, lo, hi in (('x', 0, 360), ('y', 0, 640), ('w', 4, 340), ('h', 3, 400)): _num(e.get(k), lo, hi, '%s %s' % (tag, k))
+            assert e['y'] >= 156 and e['y'] + e['h'] <= 536, tag + ' must sit inside y156-536 (the subtitle is above, the closing line below)'; ext.append((e['y'], e['y'] + e['h']))
             if ty == 'bar': _num(e.get('value', 1), 0, 1, tag + ' value')
             if ty == 'stack': _num(e.get('n', 3), 2, 5, tag + ' n')
         elif ty in ('circle', 'ring', 'ball', 'sparks', 'icon'):
             _num(e.get('x', 0), 0, 360, tag + ' x') if ty not in ('ball',) else None
             if ty != 'ball': _num(e.get('y', 0), 0, 640, tag + ' y')
-            if ty in ('circle', 'ring'): _num(e.get('r'), 2, 170, tag + ' r')
+            if ty in ('circle', 'ring'):
+                _num(e.get('r'), 2, 170, tag + ' r'); assert 156 <= e['y'] - e['r'] and e['y'] + e['r'] <= 536, tag + ' must sit inside y156-536'; ext.append((e['y'] - e['r'], e['y'] + e['r']))
             if ty == 'ring': _num(e.get('value', 1), 0, 1, tag + ' value')
             if ty == 'icon':
                 from . import make
@@ -107,6 +109,7 @@ def validate(sc, ff, n_beats):
             _num(e.get('r', 8), 3, 24, tag + ' r')
     assert any(e['type'] in ('line', 'ball', 'rect', 'circle', 'ring', 'bar', 'stack', 'chip') for e in els), 'scene needs at least one shape, not only text'
     assert len({e.get('beat', 0) for e in els}) >= min(3, n_beats), 'spread the elements over at least %d beats' % min(3, n_beats)
+    assert min(a for a, _ in ext) <= 260 and max(b for _, b in ext) >= 430, 'use the whole content area: elements must reach from y<=260 down to y>=430 (the bottom third must not be empty)'
     cam = sc.get('camera') or {}
     if cam: _num(cam.get('push', 0), 0, .08, 'camera push')
 

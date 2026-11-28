@@ -17,7 +17,7 @@ def sheet(spec, look_used=None):
     for i, im in enumerate(ims): out.paste(im, (3 + i * 276, 3))
     b = io.BytesIO(); out.save(b, 'PNG'); return base64.b64encode(b.getvalue()).decode(), out
 
-def review(router, spec, min_score=7):
+def review(router, spec, min_score=8):
     """Returns (ok, score, issues). If the review itself cannot run, returns (True, None, []) and says so."""
     try:
         data, im = sheet(spec); import os; os.makedirs('out', exist_ok=True); im.save('out/review-%s.png' % spec['id'])
