@@ -17,7 +17,17 @@ template picks the scene layout. Choose the one that fits the idea (do not alway
 - bubbles: chat. item {side: "user"|"ai", detail}
 - bignum: item 0 = {head: the big figure, detail: what it measures}, other items = {head, detail}. The figure must be in a must_contain quote.
 Icons (optional, vary them): {ICONS}.
-Rules: every claim on screen must be backed by a must_contain quote from the page; no figure that is not in a quote; no medical, legal or financial advice; no brand rankings. source_url must start with one of the allowed prefixes. Keep wording simple, concrete, factual."""
+Rules: every claim on screen must be backed by a must_contain quote from the page; no figure that is not in a quote; no medical, legal or financial advice; no brand rankings. source_url must start with one of the allowed prefixes. Keep wording simple, concrete, factual.
+HARD LIMITS (specs over a limit are rejected and wasted): hook = JSON array of 2 strings, each 3-18 chars, e.g. ["Bad answer?", "Fix the prompt."]; closing <=46 chars, one short sentence, e.g. "Clear instructions get better output."; each item head <=24 chars and detail <=78 chars.
+Example of a valid spec: {EXAMPLE}"""
+EXAMPLE = json.dumps(json.load(open(ROOT + '/topics/queue.json'))[0] if False else {'id': 'prompt-basics', 'hook': ['Bad answer?', 'Fix the prompt.'], 'title': 'Better prompts', 'subtitle': '3 habits that help', 'icon': 'wand-sparkles', 'template': 'steps', 'items': [{'head': 'Be unambiguous', 'detail': 'Say exactly what you want back.', 'icon': 'target'}, {'head': 'Add context', 'detail': 'Include the output format you need.', 'icon': 'layers'}, {'head': 'Refine and retry', 'detail': 'Prompt engineering is iterative.', 'icon': 'refresh-cw'}], 'closing': 'Clear instructions get better output.', 'source_name': 'AWS, What is Prompt Engineering?', 'source_url': 'https://aws.amazon.com/what-is/prompt-engineering/', 'must_contain': ['Prompt engineering is an iterative process'], 'yt_title': '3 habits for better AI prompts', 'description': 'Short plain description.', 'hashtags': ['#AI', '#PromptEngineering', '#Shorts']})
+def norm(spec):
+    """Fix harmless shape slips only (hook given as one string). Never edits claims."""
+    h = spec.get('hook')
+    if isinstance(h, str):
+        parts = [x.strip() for x in h.replace('\\n', '|').split('|') if x.strip()]
+        if len(parts) == 2: spec['hook'] = parts
+    return spec
 def icons():
     try:
         from . import render
@@ -42,9 +52,9 @@ def main():
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
             try:
                 spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'default'), providers=providers, operation='reels_topic_spec',
-                                            system_prompt=SYSTEM.replace('{ICONS}', icons()), user_prompt=user)
+                                            system_prompt=SYSTEM.replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
             except AllProvidersFailed as e: print('router failed:', str(e)[:400]); return 4
-            spec['id'] = idea['id']
+            spec['id'] = idea['id']; spec = norm(spec)
             try:
                 assert spec['source_url'].startswith(ALLOWED), 'source not on allowlist'
                 make.validate(spec); err = '; '.join(sourcecheck.check(spec))
