@@ -15,9 +15,32 @@ You decide the visual design from the topic. The renderer draws a hero animation
 - "groove": "A"|"B"|"C" and "pitch": "low"|"mid"|"high" (drum audio character).
 - "texts": exactly 3 card texts, each {"t": 2-7 words, "quote_id": one of quote_ids, "beat": 0,1,2 in order}. Every word of substance must come from that quoted sentence; no number that is not in it.
 - "icons": exactly 3 names (one per card) from: {ICONS}.
+- TEXT QUALITY (checked by code): card texts and closing are written in sentence case (capital first letter), each card is a clear short phrase of at least 3 words that does not end in a, the, of, to, in, and, or; the three cards tell a story in order (1 start/input, 2 what changes, 3 result), each starting with a DIFFERENT first word; rewrite the quoted idea into plain words, do not paste a raw fragment of the sentence. The title is the topic name only: no source or brand name (no AWS, Amazon, Google, IBM, Microsoft, OpenAI) and no "What is". The closing is one full sentence ending with a full stop and must not repeat card 3. The subtitle must not repeat the title.
 - "hook": 2 lines of 3-26 characters. "title": <=24 chars. "subtitle": <=32 chars. "closing": one line <=70 chars supported by the quotes.
 - "yt_title": <=70 chars. "description": 1-2 plain sentences (10-300 chars) supported by the quotes. "hashtags": 1-3 relevant tags, each starting with # (no #viral, no trend tags).
 Cards should tell a 3-step story (start, change, result). Keep wording simple and concrete."""
+BRANDS = ('aws', 'amazon', 'google', 'ibm', 'microsoft', 'openai', 'azure', 'nvidia')
+FUNC_END = {'a', 'an', 'the', 'of', 'to', 'in', 'and', 'or', 'for', 'with', 'by', 'on', 'at', 'as', 'that', 'is', 'are'}
+def check_text(d):
+    e = []; tx = [o.get('t', '') for o in d.get('texts', []) if isinstance(o, dict)]
+    for k, t in enumerate(tx):
+        w = t.split()
+        if not w: continue
+        if not t[0].isupper(): e.append('card %d %r must start with a capital letter (sentence case)' % (k + 1, t[:30]))
+        if len(w) < 3: e.append('card %d %r needs at least 3 words' % (k + 1, t[:30]))
+        if w[-1].lower().strip('.,') in FUNC_END: e.append('card %d %r ends in a function word: it is a cut fragment, write a complete phrase' % (k + 1, t[:30]))
+    firsts = [t.split()[0].lower() for t in tx if t.split()]
+    if len(set(firsts)) < len(firsts): e.append('the 3 cards must start with different words (a start, a change, a result)')
+    for f in ('title', 'subtitle', 'hook'):
+        v = d.get(f); v = ' '.join(v) if isinstance(v, list) else v
+        if isinstance(v, str) and f != 'hook' and any(re.search(r'\b' + b + r'\b', v.lower()) for b in BRANDS): e.append('%s must not contain a source/brand name' % f)
+    if isinstance(d.get('title'), str) and re.match(r'(?i)^what (is|are)\b', d['title']): e.append('title must be the topic name, not a question')
+    if isinstance(d.get('title'), str) and isinstance(d.get('subtitle'), str) and d['subtitle'].strip().lower() == d['title'].strip().lower(): e.append('subtitle repeats the title')
+    c = d.get('closing')
+    if isinstance(c, str):
+        if not c.strip().endswith('.'): e.append('closing must be a full sentence ending with a full stop')
+        if tx and c.strip().lower().rstrip('.') == tx[-1].strip().lower().rstrip('.'): e.append('closing repeats card 3')
+    return e
 def check_design(d, avoid_motifs=()):
     e = []
     if d.get('motif') not in MOTIFS: e.append('motif must be one of %s' % (MOTIFS,))
@@ -39,12 +62,13 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=6, 
         try:
             d = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=PROMPT.replace('{ICONS}', ', '.join(skiplan.TABLER)),
                                      user_prompt='SOURCE SENTENCES:\n%s\nTopic: %s\nMotifs you may NOT use now: %s\nColours of recent videos (do not reuse): %s\n%s' % (listing, topic['topic'], ', '.join(avoid_motifs) or 'none', ', '.join(recent_colors) or 'none', ('Previous answer was rejected by code: ' + err) if err else ''))
-        except AllProvidersFailed as ex: log('router failed:', str(ex)[:200]); err = 'provider error'; continue
+        except AllProvidersFailed as ex: log('router failed:', str(ex)[:600]); err = 'provider error'; continue
+        if isinstance(d, dict): log('router answer from', d.get('provider'), d.get('model'))
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
         d.setdefault('layout', 'vertical-flow'); d['beats'] = 3
-        errs = brief.check(d, sents, iset) + check_design(d, avoid_motifs)
+        errs = brief.check(d, sents, iset) + check_design(d, avoid_motifs) + check_text(d)
         if len(d.get('icons') or []) != 3 or len(d.get('texts') or []) != 3: errs.append('exactly 3 texts and 3 icons')
-        if not errs: log('design accepted on attempt', a + 1, '| motif', d['motif']); return d
+        if not errs: log('design accepted on attempt', a + 1, '| motif', d['motif'], '| answered by', d.get('provider'), d.get('model'), '(route %s)' % d.get('route')); return d
         err = '; '.join(errs)[:700]; log('attempt', a + 1, 'rejected by code:', err[:300])
     return None
 def build(topic, d, sents):
