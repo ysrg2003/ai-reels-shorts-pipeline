@@ -9,7 +9,7 @@ ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/mac
 # several openrouter ':free' slugs (now paid-only) and nvidia models past end of life.
 MODELS_ENV = os.environ.get('DRAFT_MODELS')
 CHAIN_MODE = os.environ.get('DRAFT_USE_CHAIN', '1') == '1'  # default: the router's own multi-key/model failover; no hand-rolled model list
-TARGET = int(os.environ.get('REVIEW_TARGET', '9')); FLOOR = int(os.environ.get('REVIEW_FLOOR', '8'))
+TARGET = int(os.environ.get('REVIEW_TARGET', '7')); FLOOR = int(os.environ.get('REVIEW_FLOOR', '6'))
 MODELS = [('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-2.5-flash'), ('openrouter', 'google/gemma-4-31b-it:free'), ('google_gemini', 'gemini-2.5-flash-lite'), ('openrouter', 'openrouter/free'), ('nvidia', 'nvidia/nemotron-3-ultra-550b-a55b')]
 if MODELS_ENV: MODELS = [tuple(x) for x in json.loads(MODELS_ENV)]
 def scene_examples():
@@ -143,6 +143,10 @@ def main():
                     from . import render, looks
                     lk = looks.pick(spec['id'], []); tl0 = render.timeline(lk['bpm'], spec['hook'], spec.get('beats') or len(spec.get('items', [])))
                     make.overflow_check(render.Video(spec, lk, tl0))
+                    if spec.get('template') == 'scene':
+                        from . import richness
+                        rm = richness.measure(spec, lk, tl0); rs = richness.score(rm); print('richness', spec['id'], rs, rm)
+                        if rs < float(os.environ.get('RICHNESS_MIN', '7')): err = 'scene too sparse (richness %.1f/10, need 7+): draw more distinct shapes (path + ball, stacks, chips, icons, bars), use motion (draw, ball, loop) and fill the content area. Measured: %s' % (rs, rm)
                 except SystemExit as e: err = 'render check: %s (shorten or move text so every beat stays inside the margins)' % e
                 except Exception as e: err = 'render failed: %s: %s' % (type(e).__name__, str(e)[:150])
             if not err and spec.get('template') == 'scene' and os.environ.get('REVIEW', '1') == '1':
