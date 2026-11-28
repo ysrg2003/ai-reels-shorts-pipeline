@@ -2700,5 +2700,345 @@
    "your organization can use mlops to automate and standardize processes across the ml lifecycle."
   ],
   "items": []
+ },
+ {
+  "id": "what-is-edge-computing",
+  "hook": [
+   "What is edge computing?",
+   "Processing at the source."
+  ],
+  "title": "Edge Computing",
+  "subtitle": "Processing data locally",
+  "icon": "server",
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "camera": {
+    "push": 0.03
+   },
+   "elements": [
+    {
+     "type": "rect",
+     "x": 60,
+     "y": 180,
+     "w": 240,
+     "h": 70,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "server",
+     "x": 95,
+     "y": 215,
+     "k": 1.1,
+     "beat": 0,
+     "anim": "pop",
+     "color": "acc"
+    },
+    {
+     "type": "text",
+     "t": "Closer to devices",
+     "x": 190,
+     "y": 215,
+     "size": 12,
+     "maxw": 160,
+     "color": "txt",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       260
+      ],
+      [
+       180,
+       300
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 1,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "rect",
+     "x": 60,
+     "y": 310,
+     "w": 240,
+     "h": 70,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "zap",
+     "x": 95,
+     "y": 345,
+     "k": 1.1,
+     "beat": 1,
+     "anim": "pop",
+     "color": "acc"
+    },
+    {
+     "type": "text",
+     "t": "Improve performance",
+     "x": 190,
+     "y": 345,
+     "size": 12,
+     "maxw": 160,
+     "color": "txt",
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       390
+      ],
+      [
+       180,
+       430
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "rect",
+     "x": 60,
+     "y": 440,
+     "w": 240,
+     "h": 70,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "cloud",
+     "x": 95,
+     "y": 475,
+     "k": 1.1,
+     "beat": 2,
+     "anim": "pop",
+     "color": "acc"
+    },
+    {
+     "type": "text",
+     "t": "Running at the edge",
+     "x": 190,
+     "y": 475,
+     "size": 12,
+     "maxw": 160,
+     "color": "txt",
+     "beat": 2,
+     "anim": "fade"
+    },
+    {
+     "type": "sparks",
+     "x": 180,
+     "y": 475,
+     "n": 6,
+     "spread": 40,
+     "beat": 2
+    }
+   ]
+  },
+  "closing": "Bringing storage and computing abilities closer to devices.",
+  "source_name": "AWS, What is Edge Computing?",
+  "source_url": "https://aws.amazon.com/what-is/edge-computing/",
+  "yt_title": "What is Edge Computing Explained in 10 Seconds",
+  "description": "Edge computing brings storage and computing abilities closer to devices that produce data, improving performance.",
+  "hashtags": [
+   "#AI",
+   "#EdgeComputing",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "route": "creative",
+  "layout": "stack-and-search",
+  "must_contain": [
+   "edge computing is the process of bringing information storage and computing abilities closer to the devices that produce that information and the users who consume it.",
+   "by shifting processing capabilities closer to users and devices, edge computing systems significantly improve application performance, reduce bandwidth requirements, and give faster real-time insights.",
+   "edge computing is running workloads at the edge\u2014that is, closer to devices and end users."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-is-reinforcement-learning-x",
+  "hook": [
+   "What is RL?",
+   "Learn how models decide."
+  ],
+  "title": "Reinforcement Learning",
+  "subtitle": "How AI makes decisions",
+  "icon": "brain",
+  "template": "scene",
+  "closing": "Models learn from feedback to achieve optimal results.",
+  "source_name": "AWS, What is Reinforcement Learning?",
+  "source_url": "https://aws.amazon.com/what-is/reinforcement-learning/",
+  "yt_title": "How Reinforcement Learning Works in AI",
+  "description": "Reinforcement learning trains models through trial and error to make optimal decisions based on feedback.",
+  "hashtags": [
+   "#AI",
+   "#ReinforcementLearning",
+   "#Shorts"
+  ],
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       50,
+       200
+      ],
+      [
+       180,
+       330
+      ],
+      [
+       310,
+       460
+      ]
+     ],
+     "smooth": true,
+     "sw": 4,
+     "color": "acc_soft",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.9
+    },
+    {
+     "type": "ball",
+     "pts": [
+      [
+       50,
+       200
+      ],
+      [
+       180,
+       330
+      ],
+      [
+       310,
+       460
+      ]
+     ],
+     "smooth": true,
+     "at": [
+      0,
+      1,
+      2
+     ],
+     "r": 9,
+     "beat": 0
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 50,
+     "y": 170,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Trains models to make decisions",
+     "x": 160,
+     "y": 200,
+     "size": 12,
+     "w": 360,
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "target",
+     "x": 180,
+     "y": 300,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Mimics the trial and error",
+     "x": 180,
+     "y": 330,
+     "size": 12,
+     "w": 360,
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "zap",
+     "x": 310,
+     "y": 430,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Learn from the feedback",
+     "x": 200,
+     "y": 460,
+     "size": 12,
+     "w": 360,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "sparks",
+     "x": 310,
+     "y": 460,
+     "n": 6,
+     "spread": 40,
+     "beat": 2
+    }
+   ]
+  },
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "route": "creative",
+  "layout": "curve-with-ball",
+  "must_contain": [
+   "reinforcement learning (rl) is a machine learning (ml) technique that trains models to make decisions to achieve the most optimal results.",
+   "it mimics the trial-and-error learning process that humans use to achieve their goals.",
+   "they learn from the feedback of each action and self-discover the best processing paths to achieve outcomes."
+  ],
+  "beats": 3,
+  "items": []
  }
 ]

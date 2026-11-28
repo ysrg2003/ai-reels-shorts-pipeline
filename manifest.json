@@ -343,5 +343,51 @@
   "source_url": "https://aws.amazon.com/what-is/mlops/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-edge-computing",
+  "file": "out/what-is-edge-computing.mp4",
+  "duration_s": 12.5,
+  "yt_title": "What is Edge Computing Explained in 10 Seconds",
+  "description": "Edge computing brings storage and computing abilities closer to devices that produce data, improving performance.\nSource: AWS, What is Edge Computing? https://aws.amazon.com/what-is/edge-computing/\n#AI #EdgeComputing #Shorts",
+  "look": {
+   "palette": "violet",
+   "bg": "scan",
+   "font": "rubik",
+   "groove": "A",
+   "pitch": "low",
+   "bpm": 120
+  },
+  "audio": {
+   "events": 96,
+   "grid_dev_ms": 0.0,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/edge-computing/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-reinforcement-learning-x",
+  "file": "out/what-is-reinforcement-learning-x.mp4",
+  "duration_s": 10.312,
+  "yt_title": "How Reinforcement Learning Works in AI",
+  "description": "Reinforcement learning trains models through trial and error to make optimal decisions based on feedback.\nSource: AWS, What is Reinforcement Learning? https://aws.amazon.com/what-is/reinforcement-learning/\n#AI #ReinforcementLearning #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "stripes",
+   "font": "lexend",
+   "groove": "D",
+   "pitch": "mid",
+   "bpm": 128
+  },
+  "audio": {
+   "events": 83,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/reinforcement-learning/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]
