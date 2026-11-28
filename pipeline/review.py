@@ -23,8 +23,10 @@ def review(router, spec, min_score=7):
         data, im = sheet(spec); import os; os.makedirs('out', exist_ok=True); im.save('out/review-%s.png' % spec['id'])
         r = router.complete_auto(user_prompt=PROMPT % (spec.get('title') or spec.get('hook'), spec.get('topic') or spec.get('subtitle') or ''), output_type='text', operation='reels_visual_review',
                                  image_data=data, image_mime_type='image/png', provider='google_gemini', model='gemini-3.5-flash')
-        txt = r.get('text') or r.get('response') or ''
-        j = json.loads(re.search(r'\{.*\}', txt, re.S).group(0))
+        txt = next((r[k] for k in ('text', 'content', 'output', 'response', 'result') if isinstance(r.get(k), str) and r.get(k)), '') or json.dumps(r, default=str)
+        if not re.search(r'\{.*"score".*\}', txt, re.S): print('review raw keys:', list(r)[:8], txt[:300])
+        txt = txt.replace('\\"', '"').replace('\\n', ' ')
+        j = json.loads(re.search(r'\{[^{}]*"score"[^{}]*(?:\[[^\]]*\])?[^{}]*\}', txt, re.S).group(0))
         score = int(j['score']); issues = [str(x)[:160] for x in j.get('issues', [])][:3]
         return score >= min_score, score, issues
     except Exception as e:
