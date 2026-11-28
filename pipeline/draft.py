@@ -28,6 +28,14 @@ def norm(spec, idea=None):
     if isinstance(h, str):
         parts = [x.strip() for x in h.replace('\\n', '|').split('|') if x.strip()]
         if len(parts) == 2: spec['hook'] = parts
+    try:
+        from . import make
+        ok = make.ICONSET(); d = 'sparkles' if 'sparkles' in ok else None
+        for o in [spec] + list(spec.get('items', [])):
+            if isinstance(o, dict) and o.get('icon') and o['icon'] not in ok:
+                if d: o['icon'] = d
+                else: o.pop('icon')
+    except Exception: pass
     if idea and not spec.get('source_url'): spec['source_url'] = idea['source_url']
     return spec
 def icons():
