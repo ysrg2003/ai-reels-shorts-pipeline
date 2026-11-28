@@ -2307,5 +2307,51 @@
    "the machine learning model does not know this relationship in advance but can guess if sufficient examples of input-output data sets are given.",
    "this means every machine learning algorithm is built around a modifiable math function."
   ]
+ },
+ {
+  "id": "what-is-generative-ai",
+  "hook": [
+   "What is GenAI?",
+   "It creates content."
+  ],
+  "title": "Generative AI",
+  "subtitle": "Creating new content & ideas",
+  "icon": "sparkles",
+  "template": "cards",
+  "items": [
+   {
+    "head": "New content",
+    "detail": "Can create conversations, stories, images, videos, and music.",
+    "icon": "image"
+   },
+   {
+    "head": "Broad subjects",
+    "detail": "Learns human language, programming, art, and chemistry.",
+    "icon": "book-open"
+   },
+   {
+    "head": "Problem solving",
+    "detail": "Reuses what it knows to solve new problems.",
+    "icon": "zap"
+   }
+  ],
+  "closing": "GenAI generates new content intelligently.",
+  "source_name": "AWS, What is Generative AI?",
+  "source_url": "https://aws.amazon.com/what-is/generative-ai/",
+  "yt_title": "What is Generative AI? Explained in 10 Seconds",
+  "description": "Learn what generative artificial intelligence is, how it creates new content and ideas across various subjects, and how it solves novel problems.",
+  "hashtags": [
+   "#AI",
+   "#GenerativeAI",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "route": "creative",
+  "must_contain": [
+   "generative artificial intelligence (generative ai) is a type of ai that can create new content and ideas, including conversations, stories, images, videos, and music.",
+   "it can learn human language, programming languages, art, chemistry, biology, or any complex subject matter.",
+   "it reuses what it knows to solve new problems."
+  ]
  }
 ]

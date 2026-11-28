@@ -274,5 +274,28 @@
   "source_url": "https://aws.amazon.com/what-is/machine-learning/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-generative-ai",
+  "file": "out/what-is-generative-ai.mp4",
+  "duration_s": 12.115,
+  "yt_title": "What is Generative AI? Explained in 10 Seconds",
+  "description": "Learn what generative artificial intelligence is, how it creates new content and ideas across various subjects, and how it solves novel problems.\nSource: AWS, What is Generative AI? https://aws.amazon.com/what-is/generative-ai/\n#AI #GenerativeAI #Shorts",
+  "look": {
+   "palette": "rose",
+   "bg": "glow",
+   "font": "manrope",
+   "groove": "B",
+   "pitch": "high",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 88,
+   "grid_dev_ms": 0.092,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/generative-ai/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]
