@@ -1,7 +1,7 @@
 """Draft new topic specs with the user's ai-provider-router (free-tier providers via secrets). UNTESTED without provider keys.
 The model only proposes; the source gate (sourcecheck) decides. A quote the model invents will not be on the page, so the spec is rejected."""
 import json, os, re, sys
-from . import sourcecheck
+from . import sourcecheck, brief
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/machine-learning/', 'https://help.openai.com/', 'https://www.ibm.com/think/topics/', 'https://cloud.google.com/discover/', 'https://learn.microsoft.com/')
 # Probed live through the router (README usage, explicit provider+model): these answered a JSON task in 1-6 s.
