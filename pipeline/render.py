@@ -26,6 +26,14 @@ def font(name, size, w=700):
         try: f.set_variation_by_axes([w])
         except Exception: pass
     return f
+def fit(d, text, name, size, w, maxw, minscale=.6):
+    """Shrink the font until the text fits maxw (logical px)."""
+    sz = size
+    while sz > size * minscale:
+        f = font(name, sz, w)
+        if d.textlength(text, font=f) / S <= maxw: return f
+        sz -= .5
+    return font(name, size * minscale, w)
 def rrect(d, box, r, fill=None, outline=None, w=3): d.rounded_rectangle([int(v * S) for v in box], r * S, fill=fill, outline=outline, width=w)
 def wrap(d, text, f, maxw):
     words = text.split(); lines = []; cur = ''
@@ -160,13 +168,13 @@ class Video:
         self.motif(d, e)
         ty = 92
         if s.get('icon'): icon(d, s['icon'], 180, 62, dim(P['acc'], e), 1.0); ty = 108
-        d.text((180 * S, (ty - (1 - e) * 20) * S), s['title'], font=font(self.ff, 24, 800), fill=dim(P['acc'], e), anchor='mm')
-        d.text((180 * S, (ty + 36) * S), s['subtitle'], font=font(self.ff, 11, 500), fill=dim(P['sub'], e), anchor='mm')
+        d.text((180 * S, (ty - (1 - e) * 20) * S), s['title'], font=fit(d, s['title'], self.ff, 24, 800, 300), fill=dim(P['acc'], e), anchor='mm')
+        d.text((180 * S, (ty + 36) * S), s['subtitle'], font=fit(d, s['subtitle'], self.ff, 11, 500, 300), fill=dim(P['sub'], e), anchor='mm')
         getattr(self, 't_' + s['template'])(d, t)
         last = tl['items'][-1]
         if t >= last:
             ee = ease((t - last) / .33)
-            d.text((180 * S, 538 * S), s['closing'], font=font(self.ff, 12.5, 600), fill=dim(P['txt'], ee), anchor='mm')
+            d.text((180 * S, 538 * S), s['closing'], font=fit(d, s['closing'], self.ff, 12.5, 600, 320), fill=dim(P['txt'], ee), anchor='mm')
             d.text((180 * S, 574 * S), 'Source: ' + s['source_name'], font=font(self.ff, 8.5, 400), fill=dim(P['sub'], ee * .8), anchor='mm')
         return im
     def motif(self, d, e):
@@ -289,7 +297,7 @@ class Video:
             d.ellipse([34 * S, (y - 14) * S, 62 * S, (y + 14) * S], outline=dim(P['acc'], ee), width=4)
             if it.get('icon'): icon(d, it['icon'], 48, y, dim(P['acc'], ee), .6)
             else: d.text((48 * S, y * S), str(j + 1), font=font(self.ff, 13, 800), fill=dim(P['acc'], ee), anchor='mm')
-            d.text((76 * S + xo, (y - 2) * S), it['head'], font=font(self.ff, 15, 700), fill=dim(P['txt'], ee), anchor='ls')
+            d.text((76 * S + xo, (y - 2) * S), it['head'], font=fit(d, it['head'], self.ff, 15, 700, 240), fill=dim(P['txt'], ee), anchor='ls')
             fd = font(self.ff, 10, 400)
             for q, ln in enumerate(wrap(d, it['detail'], fd, 240)[:2]): d.text((76 * S + xo, (y + 14 + q * 13) * S), ln, font=fd, fill=dim(P['sub'], ee), anchor='ls')
     def t_cards(self, d, t):
@@ -300,7 +308,7 @@ class Video:
             ee = ease((t - tt) / .33); y = 176 + j * step; xo = int((1 - ee) * 60 * S); h = step - 14
             rrect(d, (24, y, 336, y + h), 14, fill=dim(mix(P['base'], P['glow'], .7), ee)); d.rectangle([24 * S + xo, (y + 10) * S, 29 * S + xo, (y + h - 10) * S], fill=dim(P['acc'], ee))
             if it.get('icon'): icon(d, it['icon'], 312, y + h / 2, dim(P['acc'], ee), .9)
-            d.text((46 * S + xo, (y + 30) * S), it['head'], font=font(self.ff, 15, 700), fill=dim(P['txt'], ee), anchor='ls')
+            d.text((46 * S + xo, (y + 30) * S), it['head'], font=fit(d, it['head'], self.ff, 15, 700, 235), fill=dim(P['txt'], ee), anchor='ls')
             fd = font(self.ff, 9.6, 400)
             for q, ln in enumerate(wrap(d, it['detail'], fd, 270)[:2]): d.text((46 * S + xo, (y + 48 + q * 13) * S), ln, font=fd, fill=dim(P['sub'], ee), anchor='ls')
     def t_flow(self, d, t):
@@ -317,7 +325,7 @@ class Video:
             rrect(d, (40, y - hh, 320, y + hh), 14, fill=dim(mix(P['base'], P['glow'], .7), ee), outline=dim(P['acc'], ee), w=4)
             d.ellipse([58 * S + xo, (y - 18) * S, 94 * S + xo, (y + 18) * S], fill=dim(P['acc'], ee))
             d.text((76 * S + xo, y * S), str(j + 1), font=font(self.ff, 18, 800), fill=P['base'], anchor='mm')
-            d.text((108 * S + xo, (y - 3) * S), it['head'], font=font(self.ff, 16, 700), fill=dim(P['txt'], ee), anchor='ls')
+            d.text((108 * S + xo, (y - 3) * S), it['head'], font=fit(d, it['head'], self.ff, 16, 700, 205), fill=dim(P['txt'], ee), anchor='ls')
             fd = font(self.ff, 9.6, 400)
             for q, ln in enumerate(wrap(d, it['detail'], fd, 200)[:2]): d.text((108 * S + xo, (y + 13 + q * 12) * S), ln, font=fd, fill=dim(P['sub'], ee), anchor='ls')
 
