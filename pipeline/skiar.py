@@ -216,7 +216,45 @@ def draw_layers(x, sp):
         x.icon('target', cx, cy, 26, L['acc'], a=eo3(pg(t, 6.6, .5)))
     x.burst(cx, cy, 7.2, 40, 12)
 
-MOTIFS = {'funnel': (plan_funnel, draw_funnel), 'curve': (plan_curve, draw_curve), 'layers': (plan_layers, draw_layers)}
+
+FLOW_ICONS = ('database', 'filter', 'adjustments', 'cpu', 'target')
+def flow_geom(sp):
+    n = int(sp['mp'].get('n', 4)); loop = bool(sp['mp'].get('loop', False))
+    xs = [58 + i * (214 / (n - 1)) for i in range(n)]; ys = [96 + (-30 if i % 2 == 0 else 30) for i in range(n)]
+    nt = [1.0 + .45 * i for i in range(n)]; arr = [3.6 + .5 * (i + 1) for i in range(n - 1)]
+    return dict(n=n, loop=loop, pts=list(zip(xs, ys)), nt=nt, arr=arr, lp=3.6 + .5 * n + .3)
+def plan_flow(sp):
+    g = flow_geom(sp); return dict(taps=g['nt'] + [3.6], drop=4.0, accents=g['arr'] + ([g['lp']] if g['loop'] else []))
+def draw_flow(x, sp):
+    c, t, L = x.c, x.t, x.L; g = flow_geom(sp); P_ = g['pts']; n = g['n']
+    icons = [FLOW_ICONS[0]] + [FLOW_ICONS[1 + (i - 1) % 3] for i in range(1, n - 1)] + [FLOW_ICONS[4]]
+    for i in range(n - 1):
+        lp = eo3(pg(t, g['nt'][i] + .3, .5))
+        if lp > 0: x.line(partial([P_[i], P_[i + 1]], lp), 2.4, L['sub'], a=170, dash=[6, 5])
+    if g['loop']:
+        lq = eo3(pg(t, g['lp'], .9)); pts = [P_[-1], (P_[-1][0], 180), (P_[0][0], 180), P_[0]]
+        if lq > 0: x.line(partial(pts, lq), 2.4, L['acc2'], a=200)
+    # packet travelling the chain
+    if t >= 3.6:
+        for k in range(n - 1):
+            u = pg(t, 3.6 + .5 * k, .5)
+            if 0 < u < 1:
+                a_, b_ = P_[k], P_[k + 1]; px, py = a_[0] + (b_[0] - a_[0]) * eio3(u), a_[1] + (b_[1] - a_[1]) * eio3(u)
+                x.orb(px, py, 6, 1.0)
+        if g['loop']:
+            u = pg(t, g['lp'], .9)
+            if 0 < u < 1: pts = [P_[-1], (P_[-1][0], 180), (P_[0][0], 180), P_[0]]; q = at(pts, eio3(u)); x.orb(q[0], q[1], 5, 1.0)
+    for i, (px, py) in enumerate(P_):
+        pp = eob(pg(t, g['nt'][i], .45))
+        if pp <= 0: continue
+        arr = g['arr'][i - 1] if i > 0 else 3.6; fl = math.exp(-(t - arr) * 3.0) if t >= arr else 0
+        x.glow(px, py, 30 * pp, L['acc'], (50 + 110 * fl) * pp, 12)
+        c.drawCircle(px, py, 22 * pp, x.P(Color=col(L['card'][0], 255)))
+        c.drawCircle(px, py, 22 * pp, x.P(Style=skia.Paint.kStroke_Style, StrokeWidth=2.0 + 1.4 * fl, Color=col(L['acc2'] if i == n - 1 else L['acc'])))
+        x.icon(icons[i], px, py, 24, L['acc'], a=cl(pp), sc=pp)
+        if t >= arr: x.burst(px, py, arr, 20, 6)
+
+MOTIFS = {'funnel': (plan_funnel, draw_funnel), 'curve': (plan_curve, draw_curve), 'layers': (plan_layers, draw_layers), 'flow': (plan_flow, draw_flow)}
 T_CARD = (2.0, 4.2, 6.6); T_CLOSE, T_SRC = 8.4, 8.7
 
 def events(sp):
@@ -235,6 +273,10 @@ def sfx_events(sp):
     elif sp['motif'] == 'curve':
         ev += [(1.0, 'sweep', 0)] + [(1.2 + .2 * i, 'tick', i) for i in range(4)] + [(1.6, 'soft', 0), (4.0, 'rise', 0)]
         ev += [(CKT[i], 'ping', i) for i in range(3)] + [(CKT[i], 'sparkle', i) for i in range(3)] + [(6.8, 'icon', 0)]
+    elif sp['motif'] == 'flow':
+        g = flow_geom(sp); ev += [(g['nt'][i], 'pop', i) for i in range(g['n'])] + [(g['nt'][i] + .3, 'tick', i) for i in range(g['n'] - 1)]
+        ev += [(3.6, 'sweep', 0)] + [(g['arr'][i], 'ping', i) for i in range(g['n'] - 1)] + [(g['arr'][-1], 'sparkle', 0)]
+        if g['loop']: ev += [(g['lp'], 'rise', 0)]
     else:
         ev += [(1.0, 'icon', 0)] + [(1.0 + .4 * i, 'slide', i) for i in range(4)] + [(3.9, 'zap', 0)] + [(LH[i], 'hit', i) for i in range(4)]
         ev += [(6.0, 'rise', 0), (6.6, 'icon', 1), (7.2, 'sparkle', 0)]
