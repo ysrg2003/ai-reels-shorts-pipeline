@@ -3,7 +3,7 @@ The model only proposes; the source gate (sourcecheck) decides. A quote the mode
 import json, os, re, sys
 from . import sourcecheck
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/machine-learning/', 'https://help.openai.com/', 'https://www.ibm.com/think/topics/', 'https://cloud.google.com/discover/what-is', 'https://learn.microsoft.com/')
+ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/machine-learning/', 'https://help.openai.com/', 'https://www.ibm.com/think/topics/', 'https://cloud.google.com/discover/', 'https://learn.microsoft.com/')
 # Probed live through the router (README usage, explicit provider+model): these answered a JSON task in 1-6 s.
 # Avoided: google_gemini gemini-3.7-flash (hangs), gemini-3-flash (404), huggingface (needs pre-paid credits),
 # several openrouter ':free' slugs (now paid-only) and nvidia models past end of life.
