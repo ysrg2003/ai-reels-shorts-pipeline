@@ -49,7 +49,8 @@ def overflow_check(v):
     if body < 2000 * S: raise SystemExit('RENDER CHECK FAILED: body nearly empty for ' + v.s['id'])
 def main():
     queue = load(os.path.join(ROOT, 'topics', 'queue.json'), []); mani = load(MANI, [])
-    done = {m['id'] for m in mani}
+    FAILED = os.path.join(ROOT, 'topics', 'failed.json'); failed = load(FAILED, [])
+    done = {m['id'] for m in mani} | set(failed)
     want = sys.argv[1] if len(sys.argv) > 1 else None
     spec = next((q for q in queue if (q['id'] == want if want else q['id'] not in done)), None)
     if not spec: print('queue empty: add topics (topics/queue.json)'); return 3
@@ -64,7 +65,9 @@ def main():
     os.makedirs(OUT, exist_ok=True); wav = '%s/%s.wav' % (OUT, spec['id']); mp4 = '%s/%s.mp4' % (OUT, spec['id'])
     stats = audio.build(tl, look['groove'], look['pitch'], wav)
     v = render.Video(spec, look, tl)
-    overflow_check(v)
+    try: overflow_check(v)
+    except SystemExit as e:
+        failed.append(spec['id']); json.dump(failed, open(FAILED, 'w')); print(e, '-> quarantined, the next topic is produced instead'); return 4
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (render.CW, render.CH), '-r', str(render.FPS), '-i', '-',
            '-i', wav, '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', mp4]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

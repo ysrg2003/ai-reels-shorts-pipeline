@@ -130,6 +130,13 @@ def main():
             except Exception as e:
                 err = 'invalid spec: %s: %s' % (type(e).__name__, e)
                 if 'HTTPError' in err: err += ' (source_url does not load; use the preferred source page)'
+            if not err:
+                try:
+                    from . import render, looks
+                    lk = looks.pick(spec['id'], []); tl0 = render.timeline(lk['bpm'], spec['hook'], spec.get('beats') or len(spec.get('items', [])))
+                    make.overflow_check(render.Video(spec, lk, tl0))
+                except SystemExit as e: err = 'render check: %s (shorten or move text so every beat stays inside the margins)' % e
+                except Exception as e: err = 'render failed: %s: %s' % (type(e).__name__, str(e)[:150])
             if not err and spec.get('template') == 'scene' and os.environ.get('REVIEW', '1') == '1':
                 from . import review
                 ok, score, issues = review.review(router, spec)
