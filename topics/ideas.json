@@ -53,5 +53,55 @@
   "id": "what-is-nlp",
   "topic": "What natural language processing is",
   "source_url": "https://aws.amazon.com/what-is/nlp/"
+ },
+ {
+  "id": "what-is-deep-learning",
+  "topic": "What deep learning is",
+  "source_url": "https://aws.amazon.com/what-is/deep-learning/"
+ },
+ {
+  "id": "what-is-computer-vision",
+  "topic": "What computer vision is",
+  "source_url": "https://aws.amazon.com/what-is/computer-vision/"
+ },
+ {
+  "id": "what-is-a-large-language-model",
+  "topic": "What a large language model is",
+  "source_url": "https://aws.amazon.com/what-is/large-language-model/"
+ },
+ {
+  "id": "what-is-prompt-engineering",
+  "topic": "What prompt engineering is",
+  "source_url": "https://aws.amazon.com/what-is/prompt-engineering/"
+ },
+ {
+  "id": "what-is-supervised-learning",
+  "topic": "What supervised learning is",
+  "source_url": "https://aws.amazon.com/what-is/supervised-learning/"
+ },
+ {
+  "id": "what-is-reinforcement-learning-x",
+  "topic": "Reinforcement learning basics",
+  "source_url": "https://aws.amazon.com/what-is/reinforcement-learning/"
+ },
+ {
+  "id": "what-is-a-vector-database",
+  "topic": "What a vector database is",
+  "source_url": "https://aws.amazon.com/what-is/vector-databases/"
+ },
+ {
+  "id": "what-is-rag",
+  "topic": "What retrieval augmented generation is",
+  "source_url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/"
+ },
+ {
+  "id": "what-is-edge-computing",
+  "topic": "What edge computing is",
+  "source_url": "https://aws.amazon.com/what-is/edge-computing/"
+ },
+ {
+  "id": "what-is-mlops",
+  "topic": "What MLOps is",
+  "source_url": "https://aws.amazon.com/what-is/mlops/"
  }
 ]
