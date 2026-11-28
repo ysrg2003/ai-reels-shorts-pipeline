@@ -3,7 +3,7 @@ motif, motif parameters, colours, drum groove/pitch, card texts and icons, title
 brief.check (words/numbers must come from the quoted sentences), enum/range checks for the design, contrast-safe look, then sourcecheck against the live page.
 Offline/dispatch-only: nothing here publishes or spends. Free-tier providers through the router only."""
 import json, os, re
-from . import brief, sourcecheck, skiplan, skiar, skiaudio
+from . import brief, sourcecheck, skiplan, skiar, sfx
 MOTIFS = ('funnel', 'curve', 'layers')
 HEX = re.compile(r'^#[0-9a-fA-F]{6}$')
 PROMPT = """You are the art director and fact editor for ONE 10-second English explainer Short about AI, for a USA/English/Europe audience. Return ONE JSON object only.
@@ -12,7 +12,7 @@ You decide the visual design from the topic. The renderer draws a hero animation
 - "motif": exactly one of funnel (many items are filtered down to the few that matter: filtering, selection, cleaning, retrieval, ranking), curve (a value improves or falls step by step toward a goal: training, optimisation, error reduction, convergence), layers (stacked stages that pass a signal through, one after another: pipelines, networks, architectures, stacks). Pick the one that explains THIS topic best.
 - "mp": funnel {"n": 14-20 items, "keep": 3-6 kept}; layers {"hi": 0-3, the stage to highlight}; curve {}.
 - "design": {"acc": hex, "acc2": hex, "bg": hex} three colours "#rrggbb" for this video: acc bright main accent, acc2 second accent, bg a very dark base. Choose a mood that fits the topic and differs from the colours of recent videos.
-- "audio": the drum sound for THIS video, designed from its mood and content (every video must sound different from recent ones): {"mood": 3-40 chars e.g. "calm and steady", "pitch_st": integer -6..6 (drum tuning in semitones; negative = deeper, calmer; positive = lighter, brighter), "bright": integer 2000..7000 (Hz, drum brightness), "pattern": {"dum": 16 chars, "tak": 16 chars, "tap": 16 chars}}. Each pattern is one bar = 4 beats x 4 sixteenths, using . (rest) x (loud) o (soft). dum = deep centre hit (must start with x, 2-7 hits), tak = sharp rim hit (1-7 hits), tap = light finger taps (4-16 hits, max 24 hits in total). Examples of feel: calm = few dum, soft taps, deeper pitch; urgent = busy taps and tak, higher pitch; heavy/serious = dum on 1 and 3, low pitch; playful = off-beat tak.
+- "sfx": the SOUND EFFECTS palette for THIS video (no voice, no music, no drums; sounds for the motions, transitions and effects, designed from its mood and content; it must differ from recent videos): {"mood": 3-40 chars e.g. "crisp and glassy", "texture": "glass"|"soft"|"tech"|"organic" (glass = bell-like pings, soft = warm rounded, tech = digital square-wave, organic = woody and dry), "scale": "major_pent"|"minor_pent"|"lydian"|"dorian" (the notes the pinged and arriving sounds climb: major_pent bright and happy, minor_pent calm and serious, lydian dreamy and open, dorian cool and modern), "root_st": integer -7..7 (pitch shift in semitones), "bright": integer 2000..9000 (Hz, high-frequency brightness), "space": number 0..0.5 (reverb), "density": number 0.3..1.0 (share of the small pop sounds kept), "punch": number 0.3..1.0 (weight of the impacts and card hits)}.
 - "texts": exactly 3 card texts, each {"t": 2-7 words, "quote_id": one of quote_ids, "beat": 0,1,2 in order}. Every word of substance must come from that quoted sentence; no number that is not in it.
 - "icons": exactly 3 names (one per card) from: {ICONS}.
 - TEXT QUALITY (checked by code): card texts and closing are written in sentence case (capital first letter), each card is a clear short phrase of at least 3 words that does not end in a, the, of, to, in, and, or; the three cards tell a story in order (1 start/input, 2 what changes, 3 result), each starting with a DIFFERENT first word; rewrite the quoted idea into plain words, do not paste a raw fragment of the sentence. The title is the topic name only: no source or brand name (no AWS, Amazon, Google, IBM, Microsoft, OpenAI) and no "What is". The closing is one full sentence ending with a full stop and must not repeat card 3. The subtitle must not repeat the title.
@@ -50,7 +50,7 @@ def check_design(d, avoid_motifs=(), recent_audio=()):
     if d.get('motif') == 'layers' and not (isinstance(mp.get('hi'), int) and 0 <= mp['hi'] <= 3): e.append('layers mp needs hi 0-3')
     ds = d.get('design')
     if not (isinstance(ds, dict) and all(isinstance(ds.get(k), str) and HEX.match(ds[k]) for k in ('acc', 'acc2', 'bg'))): e.append('design needs hex colours acc, acc2, bg like "#38d6ff"')
-    e += skiaudio.check(d.get('audio'), recent_audio)
+    e += sfx.check(d.get('sfx'), recent_audio)
     tg = d.get('hashtags')
     if not (isinstance(tg, list) and 1 <= len(tg) <= 3 and all(isinstance(x, str) and re.match(r'^#[A-Za-z0-9]{2,30}$', x) and x.lower() not in ('#viral', '#fyp', '#trending') for x in tg)): e.append('hashtags: 1-3 tags like #GradientDescent')
     return e
@@ -60,7 +60,7 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=6, 
     for a in range(attempts):
         try:
             d = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=PROMPT.replace('{ICONS}', ', '.join(skiplan.TABLER)),
-                                     user_prompt='SOURCE SENTENCES:\n%s\nTopic: %s\nMotifs you may NOT use now: %s\nColours of recent videos (do not reuse): %s\nAudio of recent videos (do not copy): %s\n%s' % (listing, topic['topic'], ', '.join(avoid_motifs) or 'none', ', '.join(recent_colors) or 'none', json.dumps(list(recent_audio)) or 'none', ('Previous answer was rejected by code: ' + err) if err else ''))
+                                     user_prompt='SOURCE SENTENCES:\n%s\nTopic: %s\nMotifs you may NOT use now: %s\nColours of recent videos (do not reuse): %s\nSound palettes of recent videos (do not copy): %s\n%s' % (listing, topic['topic'], ', '.join(avoid_motifs) or 'none', ', '.join(recent_colors) or 'none', json.dumps(list(recent_audio)) or 'none', ('Previous answer was rejected by code: ' + err) if err else ''))
         except AllProvidersFailed as ex: log('router failed:', str(ex)[:600]); err = 'provider error'; continue
         if isinstance(d, dict): log('router answer from', d.get('provider'), d.get('model'))
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
@@ -74,7 +74,7 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=6, 
 def build(topic, d, sents):
     h = abs(hash(topic['id'])) % 97
     sp = dict(id=topic['id'], look=skiar.make_look(d['design']['acc'], d['design']['acc2'], d['design']['bg']), motif=d['motif'], mp=d.get('mp') or {}, title=d['title'], subtitle=d['subtitle'], closing=d['closing'],
-              cards=[dict(t=o['t'], icon=i) for o, i in zip(d['texts'], d['icons'])], source='Source: ' + topic['source_name'], audio=d['audio'])
+              cards=[dict(t=o['t'], icon=i) for o, i in zip(d['texts'], d['icons'])], source='Source: ' + topic['source_name'], sfx=d['sfx'])
     sp['gate'] = dict(source_url=topic['source_url'], must_contain=[sents[i] for i in d['quote_ids']], items=[dict(head=o['t']) for o in d['texts']], hook=d['hook'], title=d['title'], subtitle=d['subtitle'], closing=d['closing'])
     return sp
 

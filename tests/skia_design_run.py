@@ -15,7 +15,7 @@ try:
         sp = skidesign.build(topic, d, sents); skiplan.gate(sp)
         json.dump(dict(design=d, spec={k: v for k, v in sp.items()}), open(f'{out}/{tid}.design.json', 'w'), indent=1)
         open(f'{out}/{tid}.caption.txt', 'w').write(skiplan.caption(sp, d, topic, d['hashtags']))
-        st = skiar.render(sp, f'{out}/{tid}.mp4', keyframes=(75, 165, 285)); recent_a.append(d['audio']); recent_m.append(d['motif']); recent_c.append(d['design']['acc'])
+        st = skiar.render(sp, f'{out}/{tid}.mp4', keyframes=(75, 165, 285)); recent_a.append(d['sfx']); recent_m.append(d['motif']); recent_c.append(d['design']['acc'])
         report.append(dict(id=tid, ok=True, provider=d.get('provider'), model=d.get('model'), motif=d['motif'], colors=d['design'], secs=round(time.time() - t0, 1)))
 finally:
     json.dump(report, open(f'{out}/report.json', 'w'), indent=1); print(json.dumps(report, indent=1)); router.close()

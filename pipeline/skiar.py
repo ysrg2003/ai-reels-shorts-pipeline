@@ -224,6 +224,22 @@ def events(sp):
     acc = sorted(set(round(v, 1) for v in pl['accents'] + [T_CARD[1], T_CARD[2], T_CLOSE]))
     return dict(taps=taps, accents=acc, drop=pl['drop'])
 
+def sfx_events(sp):
+    """(time, class, index-in-group) for every visual event, from the same constants the drawing code uses."""
+    ev = [(.05, 'swell', 0), (.4, 'swish', 0)]
+    if sp['motif'] == 'funnel':
+        ds = funnel_geom(sp); ev += [(d['pop'], 'pop', i) for i, d in enumerate(ds)]
+        ev += [(2.8, 'sweep', 0), (3.6, 'icon', 0)]
+        for j, d in enumerate(sorted([d for d in ds if d['keep']], key=lambda d: d['go'])):
+            ev += [(round(d['go'] + DUR_TRAVEL, 2), 'arrive', j), (round(d['go'] + DUR_TRAVEL, 2), 'sparkle', j)]
+    elif sp['motif'] == 'curve':
+        ev += [(1.0, 'sweep', 0)] + [(1.2 + .2 * i, 'tick', i) for i in range(4)] + [(1.6, 'soft', 0), (4.0, 'rise', 0)]
+        ev += [(CKT[i], 'ping', i) for i in range(3)] + [(CKT[i], 'sparkle', i) for i in range(3)] + [(6.8, 'icon', 0)]
+    else:
+        ev += [(1.0, 'icon', 0)] + [(1.0 + .4 * i, 'slide', i) for i in range(4)] + [(3.9, 'zap', 0)] + [(LH[i], 'hit', i) for i in range(4)]
+        ev += [(6.0, 'rise', 0), (6.6, 'icon', 1), (7.2, 'sparkle', 0)]
+    ev += [(T_CARD[k], 'card', k) for k in range(3)] + [(T_CLOSE, 'close', 0), (T_SRC, 'tick', 5)]
+    return sorted(ev)
 def frame(sp, t):
     L = sp['look'] if isinstance(sp['look'], dict) else LOOKS[sp['look']]; surf = skia.Surface(W * S, H * S); c = surf.getCanvas(); c.scale(S, S)
     p = skia.Paint(); p.setShader(skia.GradientShader.MakeLinear([(0, 0), (0, H)], [col(L['bg'][0]), col(L['bg'][1]), col(L['bg'][2])], [0, .5, 1])); c.drawRect(skia.Rect(0, 0, W, H), p)
@@ -259,6 +275,8 @@ def frame(sp, t):
     return surf.makeImageSnapshot()
 
 def audio_wav(sp, path):
+    if sp.get('sfx'):
+        from . import sfx; return sfx.build(sfx_events(sp), sp['sfx'], path)
     spc = importlib.util.spec_from_file_location('audio', os.path.join(ROOT, 'pipeline', 'audio.py')); au = importlib.util.module_from_spec(spc); spc.loader.exec_module(au)
     au.D = os.path.join(ROOT, 'assets', 'fd'); ev = events(sp)
     gk, pk = sp.get('groove', 'B'), sp.get('pitch', 'mid')

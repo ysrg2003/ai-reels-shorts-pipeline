@@ -1,7 +1,7 @@
 name: Skia design test (offline artifacts only, never publishes)
 on:
   push:
-    branches: [quality-10]
+    branches: [quality-10, quality-voice]
     paths: ['.skia-trigger']
   workflow_dispatch:
     inputs:
@@ -28,7 +28,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          TOPICS: ${{ inputs.topics || 'data-cleansing=https://aws.amazon.com/what-is/data-cleansing/|AWS,_What_is_Data_Cleansing data-pipeline=https://aws.amazon.com/what-is/data-pipeline/|AWS,_What_is_a_Data_Pipeline gradient-descent=https://aws.amazon.com/what-is/gradient-descent/|AWS,_What_is_Gradient_Descent' }}
+          TOPICS: ${{ inputs.topics || 'hyperparameter-tuning=https://aws.amazon.com/what-is/hyperparameter-tuning/|AWS,_What_is_Hyperparameter_Tuning feature-engineering=https://aws.amazon.com/what-is/feature-engineering/|AWS,_What_is_Feature_Engineering etl=https://aws.amazon.com/what-is/etl/|AWS,_What_is_ETL' }}
         run: python -u tests/skia_design_run.py $TOPICS
       - uses: actions/upload-artifact@v4
         if: always()
