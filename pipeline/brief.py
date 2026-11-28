@@ -20,7 +20,9 @@ Fields (every one is validated by code):
 - "hook": exactly 2 lines, each 3-26 characters (a curious question or claim).
 - "title": at most 24 characters. "subtitle": at most 32 characters. "closing": a one-line takeaway, at most 70 characters, supported by a quote.
 - "yt_title": at most 70 characters. "description": 1-2 plain sentences supported by the quotes.
-Nothing else is allowed in the JSON."""
+Nothing else is allowed in the JSON.
+Shape example (lengths matter, count characters): {"quote_ids":[0,2],"layout":"radial","beats":3,"texts":[{"t":"Learns from labeled data","quote_id":0,"beat":0}],"icons":["brain"],"hook":["How do machines learn?","It starts with examples."],"title":"Supervised learning","subtitle":"Learning from labels","closing":"Labeled examples teach the model.","yt_title":"How machines learn from labels","description":"Models learn patterns from labeled examples."}
+Each hook line is at most 26 characters: "How do machines learn?" is 22. Keep every line short."""
 
 def check(b, sents, iconset):
     errs = []
@@ -52,9 +54,9 @@ def check(b, sents, iconset):
     ic = b.get('icons')
     if not (isinstance(ic, list) and 1 <= len(ic) <= 3 and all(i in iconset for i in ic)): errs.append('icons must be 1-3 names from the icon list')
     h = b.get('hook')
-    if not (isinstance(h, list) and len(h) == 2 and all(isinstance(x, str) and 3 <= len(x) <= 26 for x in h)): errs.append('hook must be exactly 2 lines of 3-26 characters')
+    if not (isinstance(h, list) and len(h) == 2 and all(isinstance(x, str) and 3 <= len(x) <= 26 for x in h)): errs.append('hook must be a JSON list of exactly 2 strings, each 3-26 characters; you gave %s' % (json.dumps(h)[:90],))
     for k, lim in (('title', 24), ('subtitle', 32), ('closing', 70), ('yt_title', 70)):
-        if not (isinstance(b.get(k), str) and 1 <= len(b[k]) <= lim): errs.append('%s must be 1-%d characters' % (k, lim))
+        if not (isinstance(b.get(k), str) and 1 <= len(b[k]) <= lim): errs.append('%s must be a string of 1-%d characters; you gave %s (%s chars)' % (k, lim, json.dumps(b.get(k))[:90], len(b.get(k)) if isinstance(b.get(k), str) else 'not a string'))
     if not (isinstance(b.get('description'), str) and 10 <= len(b['description']) <= 300): errs.append('description must be 10-300 characters')
     if isinstance(b.get('closing'), str) and ids:
         cw = words(b['closing']); qw = set(sum((words(sents[i]) for i in ids), []))
