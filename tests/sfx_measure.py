@@ -35,6 +35,9 @@ if motif == 'layers':
 if motif == 'funnel':
     sp = dict(id='demo-filter', mp=dict(n=18, keep=5)); ds = [d for d in skiar.funnel_geom(sp) if d['keep']]; ta = min(d['go'] for d in ds) + skiar.DUR_TRAVEL
     ev.append(('first-arrival', ta, (HX + 236, HY + 58, HX + 304, HY + 156)))
+if motif == 'flow':
+    g = skiar.flow_geom(dict(mp=dict(n=4, loop=True)))
+    for i, (px, py) in enumerate(g['pts']): ev.append(('node%d-pop' % (i + 1), g['nt'][i], (int(HX + px - 24), int(HY + py - 24), int(HX + px + 24), int(HY + py + 24))))
 rows = []
 for name, t, box in ev:
     vo, ao = v_on(box, t), a_on(t); rows.append((name, t, None if vo is None else round(vo, 3), None if ao is None else round(ao, 3), None if vo is None or ao is None else round((ao - vo) * 1000)))
