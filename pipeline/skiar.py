@@ -275,6 +275,7 @@ def frame(sp, t):
         sh = skia.Paint(AntiAlias=True, Color=col('#000000', 150 * cp)); sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 8)); c.save(); c.translate(0, 5); c.drawRRect(rr, sh); c.restore()
         f = skia.Paint(AntiAlias=True); f.setShader(skia.GradientShader.MakeLinear([(22, y), (338, y + CARD_H)], [col(L['card'][0], 255 * cp), col(L['card'][1], 255 * cp)])); c.drawRRect(rr, f)
         b = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=1.2); b.setShader(skia.GradientShader.MakeLinear([(22, y), (338, y + CARD_H)], [col(L['acc'], 200 * cp), col(L['acc2'], 80 * cp)])); c.drawRRect(rr, b)
+        if cd.get('mini') in MINIS and cd.get('mini') != 'none' and max(skia.Font(FB, CSZ).measureText(l_) for l_ in (_lines(cd['t'], CSZ) or [cd['t']])) <= 186: draw_mini(x, cd['mini'], y, cp, pg(t, T_CARD[k] + .25, .9), L)
         x.icon(cd['icon'], 50, y + CARD_H / 2, 24, L['acc'], a=cp)
         lines, sz = (_lines(cd['t'], CSZ) or x.fit(cd['t'], TW, CSZ)[0]), CSZ
         for i, ln in enumerate(lines): x.text(ln, 76, y + CARD_H / 2 + 4.5 + (i - (len(lines) - 1) / 2) * 16 * (1 if len(lines) > 1 else 0), sz, '#ffffff', a=cp, anchor='l')
@@ -294,6 +295,37 @@ def audio_wav(sp, path):
         from . import skiaudio; gk, pk = skiaudio.apply(au, sp['audio'])
     tl = dict(beat=.4, g16=.1, drop=ev['drop'], brk=3.0, items=ev['accents'], dur=10.0, char_times=ev['taps'])
     return au.build(tl, gk, pk, path)
+
+
+MINIS = ('bars', 'spark', 'ring', 'dots', 'wave', 'none')
+def draw_mini(x, kind, y, cp, u, L):
+    """Small code-drawn accent on the right of a card, behind the text, animated by u (0..1). Pure decoration: it carries no claim."""
+    c = x.c; x0, x1, cy = 268.0, 322.0, y + CARD_H / 2; a = .55 * cp
+    P = lambda col_, w=2.0: skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join, Color=col(col_, 255 * a))
+    F = lambda col_, al=1.0: skia.Paint(AntiAlias=True, Color=col(col_, 255 * a * al))
+    if kind == 'bars':
+        for i, hh in enumerate((.35, .6, .5, .9)):
+            h = 28 * hh * eo3(cl(u * 1.6 - i * .2)); bx = x0 + 4 + i * 13
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(bx, cy + 14 - h, bx + 8, cy + 14), 2, 2), F(L['acc'] if i == 3 else L['acc2'], 1 if i == 3 else .7))
+    elif kind == 'spark':
+        pts = [(0, .8), (.2, .55), (.4, .65), (.65, .25), (1, .1)]; path = skia.Path(); n = max(2, int(2 + 3 * u))
+        for i, (px, py) in enumerate(pts[:n]):
+            X, Y = x0 + px * (x1 - x0), cy - 14 + py * 28; path.moveTo(X, Y) if i == 0 else path.lineTo(X, Y)
+        c.drawPath(path, P(L['acc']))
+        px, py = pts[n - 1]; c.drawCircle(x0 + px * (x1 - x0), cy - 14 + py * 28, 3.2, F(L['acc']))
+    elif kind == 'ring':
+        r = 13; oval = skia.Rect(x0 + 14 - r + 8, cy - r, x0 + 14 + r + 8, cy + r)
+        c.drawArc(oval, 0, 360, False, P(L['acc2'], 3.2)); c.drawArc(oval, -90, 300 * eo3(u), False, P(L['acc'], 3.2))
+    elif kind == 'dots':
+        for i in range(3):
+            c.drawCircle(x0 + 8 + i * 20, cy, 4.2 + (1.5 if i == 2 else 0) * eo3(cl(u * 2 - i * .4)), F(L['acc'] if i == 2 else L['acc2'], eo3(cl(u * 2 - i * .4))))
+            if i < 2: c.drawLine(x0 + 13 + i * 20, cy, x0 + 23 + i * 20, cy, P(L['acc2'], 1.5))
+    elif kind == 'wave':
+        path = skia.Path(); n = int(4 + 24 * eo3(u))
+        for i in range(n):
+            X = x0 + i * (x1 - x0) / 27; Y = cy + 9 * math.sin(i * .5) * (1 - i / 40)
+            path.moveTo(X, Y) if i == 0 else path.lineTo(X, Y)
+        c.drawPath(path, P(L['acc']))
 
 def render(sp, out, keyframes=()):
     wav = out + '.wav'; stats = audio_wav(sp, wav); tmp = out + '.v.mp4'

@@ -14,6 +14,7 @@ You decide the visual design from the topic. The renderer draws a hero animation
 - "design": {"acc": hex, "acc2": hex, "bg": hex} three colours "#rrggbb" for this video: acc bright main accent, acc2 second accent, bg a very dark base. Choose a mood that fits the topic and differs from the colours of recent videos.
 - "sfx": the SOUND EFFECTS palette for THIS video (no voice, no music, no drums; sounds for the motions, transitions and effects, designed from its mood and content; it must differ from recent videos): {"mood": 3-40 chars e.g. "crisp and glassy", "texture": "glass"|"soft"|"tech"|"organic" (glass = bell-like pings, soft = warm rounded, tech = digital square-wave, organic = woody and dry), "scale": "major_pent"|"minor_pent"|"lydian"|"dorian" (the notes the pinged and arriving sounds climb: major_pent bright and happy, minor_pent calm and serious, lydian dreamy and open, dorian cool and modern), "root_st": integer -7..7 (pitch shift in semitones), "bright": integer 2000..9000 (Hz, high-frequency brightness), "space": number 0..0.5 (reverb), "density": number 0.3..1.0 (share of the small pop sounds kept), "punch": number 0.3..1.0 (weight of the impacts and card hits)}.
 - "texts": exactly 3 card texts, each {"t": 2-7 words, "quote_id": one of quote_ids, "beat": 0,1,2 in order}. Every word of substance must come from that quoted sentence; no number that is not in it.
+- "minis": exactly 3 names, one per card, the small animated accent drawn at the right of each card, chosen to match that card's idea: "bars" (growth, amounts, comparison), "spark" (a trend or change over time), "ring" (progress, completion, a result), "dots" (a chain of steps, a flow), "wave" (a signal, continuous process), "none". Do not use the same one for all three cards.
 - "icons": exactly 3 names (one per card) from: {ICONS}.
 - TEXT QUALITY (checked by code): card texts and closing are written in sentence case (capital first letter), each card is a clear short phrase of at least 3 words that does not end in a, the, of, to, in, and, or; the three cards tell a story in order (1 start/input, 2 what changes, 3 result), each starting with a DIFFERENT first word; rewrite the quoted idea into plain words, do not paste a raw fragment of the sentence. The title is the topic name only: no source or brand name (no AWS, Amazon, Google, IBM, Microsoft, OpenAI) and no "What is". The closing is one full sentence ending with a full stop and must not repeat card 3. The subtitle must not repeat the title.
 - "hook": 2 lines of 3-26 characters. "title": <=24 chars. "subtitle": <=40 chars. "closing": one sentence <=85 chars supported by the quotes.
@@ -43,6 +44,8 @@ def check_text(d, sents=None):  # sents unused here; completeness is checked by 
     return e
 def check_design(d, avoid_motifs=(), recent_audio=()):
     e = []
+    _m = d.get('minis')
+    if not (isinstance(_m, list) and len(_m) == 3 and all(m in skiar.MINIS for m in _m)) or len(set(_m)) < 2: e.append('minis must be 3 names from %s, not all the same' % ', '.join(skiar.MINIS))
     if d.get('motif') not in MOTIFS: e.append('motif must be one of %s' % (MOTIFS,))
     elif d['motif'] in avoid_motifs: e.append('motif %r was used in the last videos: choose another that still fits the topic' % d['motif'])
     mp = d.get('mp') if isinstance(d.get('mp'), dict) else {}
@@ -76,7 +79,7 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=10,
 def build(topic, d, sents):
     h = abs(hash(topic['id'])) % 97
     sp = dict(id=topic['id'], look=skiar.make_look(d['design']['acc'], d['design']['acc2'], d['design']['bg']), motif=d['motif'], mp=d.get('mp') or {}, title=d['title'], subtitle=d['subtitle'], closing=d['closing'],
-              cards=[dict(t=o['t'], icon=i) for o, i in zip(d['texts'], d['icons'])], source='Source: ' + topic['source_name'], sfx=d['sfx'])
+              cards=[dict(t=o['t'], icon=i, mini=m) for o, i, m in zip(d['texts'], d['icons'], d['minis'])], source='Source: ' + topic['source_name'], sfx=d['sfx'])
     sp['gate'] = dict(source_url=topic['source_url'], must_contain=[sents[i] for i in d['quote_ids']], items=[dict(head=o['t']) for o in d['texts']], hook=d['hook'], title=d['title'], subtitle=d['subtitle'], closing=d['closing'])
     return sp
 

@@ -48,4 +48,6 @@ d = dict(quote_ids=[0], texts=[dict(t='Raw data enters storage fast', quote_id=0
 r = skidesign.apply_fixes(dict(d), ['card 1 x is not a complete phrase (cut)'], ['Raw data enters storage fast and then leaves.'], set()); assert isinstance(r, list); ok += 1; print('ok apply_fixes returns a list', r[:1])
 _c = dict(texts=[dict(t='Filters drop noise', quote_id=0)])
 assert skidesign.judge(R({'cards': [dict(i=1, complete=False, why='x', fix='filters drop noise.')], 'provider': 'stub'}), _c, log=lambda *a: None) == []; ok += 1; print('ok judge: a rejection whose suggestion equals the card is ignored')
+_dd = dict(motif='curve', mp={}, design=dict(acc='#ff6ad5', acc2='#6a5cff', bg='#10061a'), sfx=dict(mood='warm and soft', texture='soft', scale='minor_pent', root_st=-5, bright=4000, space=.3, density=.6, punch=.8), hashtags=['#AI', '#ML', '#Tech'])
+assert not [x for x in skidesign.check_design(dict(_dd, minis=['bars', 'ring', 'dots'])) if 'minis' in x]; assert [x for x in skidesign.check_design(dict(_dd, minis=['bars'] * 3)) if 'minis' in x]; assert [x for x in skidesign.check_design(dict(_dd)) if 'minis' in x]; ok += 1; print('ok minis validated')
 print(ok, 'tests passed')
