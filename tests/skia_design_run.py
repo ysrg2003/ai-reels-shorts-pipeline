@@ -8,7 +8,7 @@ router = AIRouter(config_dir=os.environ.get('AI_ROUTER_CONFIG_DIR', 'ai-provider
 report = []; recent_m = []; recent_c = []
 try:
     for arg in sys.argv[1:]:
-        tid, rest = arg.split('=', 1); url, name = rest.split('|', 1)
+        tid, rest = arg.split('=', 1); url, name = rest.split('|', 1); name = name.replace('_', ' ')
         topic = dict(id=tid, topic=name, source_name=name, source_url=url); t0 = time.time()
         sents = skiplan.sentences(url, 60); d = skidesign.design(router, topic, sents, recent_m, recent_c)
         if not d: report.append(dict(id=tid, ok=False, why='no valid design')); continue
