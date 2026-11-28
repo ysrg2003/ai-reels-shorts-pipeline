@@ -273,6 +273,8 @@ def draw_compare(x, sp):
     if ap > 0:
         y1 = base - H_ * h1 - 40; y2 = base - H_ * h2 - 40
         x.line(partial([(100, y1), (165, min(y1, y2) - 16), (230, y2)], ap), 3, L['acc'], L['acc2'], grad=((100, 40), (230, 40)))
+        if ap > .9:
+            ah = [(224, y2 - 12), (232, y2 - 2), (219, y2 - 1)]; pa = skia.Path(); pa.moveTo(*ah[0]); pa.lineTo(*ah[1]); pa.lineTo(*ah[2]); pa.close(); c.drawPath(pa, x.P(Color=col(L['acc2'])))
         if ap > .95: x.burst(230, y2, CMP_T['ar'] + .6, 26, 8)
     pl = pg(t, CMP_T['pulse'], .6)
     if pl > 0: x.glow(230, base - H_ * h2, 60 * eo3(pl), L['acc2'], 90 * (1 - pl), 16)
