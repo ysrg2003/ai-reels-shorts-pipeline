@@ -126,18 +126,28 @@ def main():
     bf = None
     if BRIEF:
         from . import brief
-        iset = make.ICONSET(); berr = ''
-        for ba in range(int(os.environ.get('BRIEF_ATTEMPTS', '6'))):
-            try:
-                b = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_brief', system_prompt=brief.PROMPT.replace('{ICONS}', icons()) % (brief.LAYOUTS,),
-                                         user_prompt='SOURCE SENTENCES:\n' + listing + '\nTopic: %s\nRecently used layouts (prefer another): %s\n%s' % (idea['topic'], ', '.join(used_layouts(q)), ('Previous brief was rejected by code: ' + berr) if berr else ''))
-            except AllProvidersFailed as e: print('router failed (brief):', str(e)[:160]); berr = 'provider error'; continue
-            berrs = brief.check(b, sents, iset)
-            if not berrs: bf = b; print('brief locked:', json.dumps({k: b[k] for k in ('layout', 'beats', 'quote_ids')}), [o['t'] for o in b['texts']]); break
-            berr = '; '.join(berrs)[:600]; print('brief attempt', ba + 1, 'rejected:', berr[:300])
+        iset = make.ICONSET()
+        def get_brief(avoid):
+            """Stage 1. A layout in `avoid` (used in the last 3 videos, or one that just failed review) is rejected by code, not just discouraged."""
+            berr = ''
+            for ba in range(int(os.environ.get('BRIEF_ATTEMPTS', '6'))):
+                try:
+                    b = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_brief', system_prompt=brief.PROMPT.replace('{ICONS}', icons()) % (brief.LAYOUTS,),
+                                             user_prompt='SOURCE SENTENCES:\n' + listing + '\nTopic: %s\nLayouts you may NOT use now (code rejects them): %s\n%s' % (idea['topic'], ', '.join(avoid) or 'none', ('Previous brief was rejected by code: ' + berr) if berr else ''))
+                except AllProvidersFailed as e: print('router failed (brief):', str(e)[:160]); berr = 'provider error'; continue
+                berrs = brief.check(b, sents, iset)
+                if isinstance(b, dict) and b.get('layout') in avoid: berrs.append('layout %r is not allowed now (used in the last 3 videos or it just failed): choose one of %s' % (b.get('layout'), [x for x in brief.LAYOUTS if x not in avoid]))
+                if not berrs: print('brief locked:', json.dumps({k: b[k] for k in ('layout', 'beats', 'quote_ids')}), [o['t'] for o in b['texts']]); return b
+                berr = '; '.join(berrs)[:600]; print('brief attempt', ba + 1, 'rejected:', berr[:300])
+            return None
+        recent = [x for x in used_layouts(q) if x and x != 'none']
+        bf = get_brief(recent)
         if bf is None: print('no valid brief: nothing drawn'); router.close(); return 2
     try:
         for attempt in range(int(os.environ.get('DRAFT_ATTEMPTS', '10'))):
+            if bf and SK and attempt == int(os.environ.get('REROLL_AT', '5')):
+                nb2 = get_brief(recent + [bf['layout']])  # same facts, new layout: five attempts on one layout were not enough
+                if nb2: bf = nb2; best = (-1, None); err = ''; print('layout re-rolled to', bf['layout'])
             user = (brief.lock_prompt(bf) if bf else '') + 'SOURCE SENTENCES (pick quote_ids from these, and only state facts they support):\n' + listing + '\nTopic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
             if bf and SK:
