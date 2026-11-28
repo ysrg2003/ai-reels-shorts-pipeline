@@ -3040,5 +3040,1106 @@
   ],
   "beats": 3,
   "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "ring",
+     "x": 180.0,
+     "y": 345,
+     "r": 40,
+     "value": 0.75,
+     "color": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.9
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 180.0,
+     "y": 345,
+     "k": 1.3,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       252
+      ],
+      [
+       180,
+       301
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       142,
+       345
+      ],
+      [
+       136,
+       345
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       218,
+       345
+      ],
+      [
+       224,
+       345
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       436
+      ],
+      [
+       180,
+       389
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 71,
+     "y": 164,
+     "w": 219,
+     "h": 84,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 279,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "eye",
+     "x": 103,
+     "y": 200,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Derive meaningful information from visual inputs",
+     "x": 129,
+     "y": 200,
+     "size": 13,
+     "w": 600,
+     "maxw": 147,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 129,
+     "y": 234,
+     "w": 145,
+     "h": 5,
+     "value": 0.25,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 300,
+     "w": 116,
+     "h": 90,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 127,
+     "y": 311,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 80,
+     "y": 319,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Mimic the human brain's ability",
+     "x": 80,
+     "y": 360,
+     "size": 11,
+     "w": 600,
+     "maxw": 92,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 222,
+     "y": 300,
+     "w": 116,
+     "h": 90,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 311,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 280,
+     "y": 319,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Algorithms identify common patterns in images",
+     "x": 280,
+     "y": 360,
+     "size": 11,
+     "w": 600,
+     "maxw": 92,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 71,
+     "y": 440,
+     "w": 219,
+     "h": 84,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 279,
+     "y": 451,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "eye",
+     "x": 103,
+     "y": 476,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Accurately detect elements in new images",
+     "x": 129,
+     "y": 476,
+     "size": 13,
+     "w": 600,
+     "maxw": 147,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 129,
+     "y": 510,
+     "w": 145,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 269,
+     "y": 454,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-computer-vision",
+  "hook": [
+   "How do computers see?",
+   "AI unlocks visual data."
+  ],
+  "title": "What Is Computer Vision",
+  "subtitle": "AI interpreting visual data",
+  "closing": "AI enables computers to derive meaning from visual inputs.",
+  "yt_title": "What is Computer Vision? How AI Sees Visual Data",
+  "description": "Computer vision uses AI to mimic human vision and derive meaningful information from visual inputs.",
+  "layout": "radial",
+  "must_contain": [
+   "computer vision is a field of artificial intelligence (ai) that enables computers to derive meaningful information from digital images, videos, and other visual inputs.",
+   "computer vision systems use ai to mimic the human brain's ability to interpret visual data.",
+   "machine learning (ml) algorithms identify common patterns in these images or videos and apply that knowledge to accurately detect elements in new images."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/computer-vision/",
+  "source_name": "Source",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       173,
+       264
+      ],
+      [
+       182,
+       275
+      ],
+      [
+       155,
+       286
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       155,
+       388
+      ],
+      [
+       189,
+       399
+      ],
+      [
+       187,
+       410
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 303,
+     "h": 97,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 314,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 54,
+     "y": 206,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Optimizes large language model",
+     "x": 80,
+     "y": 206,
+     "size": 13,
+     "w": 600,
+     "maxw": 231,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 247,
+     "w": 229,
+     "h": 5,
+     "value": 0.33,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 289,
+     "w": 267,
+     "h": 97,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 278,
+     "y": 300,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "database",
+     "x": 54,
+     "y": 332,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Extends capabilities to domains",
+     "x": 80,
+     "y": 332,
+     "size": 13,
+     "w": 600,
+     "maxw": 195,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 372,
+     "w": 193,
+     "h": 5,
+     "value": 0.67,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 35,
+     "y": 413,
+     "w": 303,
+     "h": 97,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 424,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "search",
+     "x": 67,
+     "y": 456,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Retrieves relevant information",
+     "x": 93,
+     "y": 456,
+     "size": 13,
+     "w": 600,
+     "maxw": 231,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 93,
+     "y": 496,
+     "w": 229,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 427,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-rag",
+  "hook": [
+   "What is RAG?",
+   "Optimize your LLM."
+  ],
+  "title": "Retrieval-Augmented",
+  "subtitle": "How RAG optimizes LLMs",
+  "closing": "RAG optimizes LLM output by referencing external knowledge bases.",
+  "yt_title": "What is Retrieval-Augmented Generation (RAG)?",
+  "description": "RAG optimizes large language model output by referencing an authoritative knowledge base outside of training data.",
+  "layout": "vertical-flow",
+  "must_contain": [
+   "retrieval-augmented generation (rag) is the process of optimizing the output of a large language model, so it references an authoritative knowledge base outside of its training data sources before generating a response.",
+   "rag extends the already powerful capabilities of llms to specific domains or an organization's internal knowledge base, all without the need to retrain the model.",
+   "it redirects the llm to retrieve relevant information from authoritative, pre-determined knowledge sources."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+  "source_name": "Source",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       177,
+       233
+      ],
+      [
+       183,
+       233
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       262,
+       304
+      ],
+      [
+       180,
+       328
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 152,
+     "h": 137,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 163,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "database",
+     "x": 54,
+     "y": 226,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Store and retrieve vectors",
+     "x": 80,
+     "y": 226,
+     "size": 13,
+     "w": 600,
+     "maxw": 80,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 287,
+     "w": 78,
+     "h": 5,
+     "value": 0.33,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 186,
+     "y": 164,
+     "w": 152,
+     "h": 137,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "search",
+     "x": 218,
+     "y": 226,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Efficient and fast lookup",
+     "x": 244,
+     "y": 226,
+     "size": 13,
+     "w": 600,
+     "maxw": 80,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 244,
+     "y": 287,
+     "w": 78,
+     "h": 5,
+     "value": 0.67,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 331,
+     "w": 316,
+     "h": 179,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 342,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "shield-check",
+     "x": 54,
+     "y": 414,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Data management and fault tolerance",
+     "x": 80,
+     "y": 414,
+     "size": 13,
+     "w": 600,
+     "maxw": 244,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 496,
+     "w": 242,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 345,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-a-vector-database",
+  "hook": [
+   "What are vector DBs?",
+   "Fast vector storage."
+  ],
+  "title": "Vector Databases",
+  "subtitle": "Storage and Retrieval",
+  "closing": "Vector databases store and retrieve vectors with fast lookup.",
+  "yt_title": "What is a vector database?",
+  "description": "Vector databases provide high-dimensional storage and fast nearest-neighbor lookup capabilities.",
+  "layout": "side-by-side-then-result",
+  "must_contain": [
+   "vector databases provide the ability to store and retrieve vectors as high-dimensional points.",
+   "they add additional capabilities for efficient and fast lookup of nearest-neighbors in the n-dimensional space.",
+   "vector databases provide additional capabilities like data management, fault tolerance, authentication and access control, and a query engine."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/vector-databases/",
+  "source_name": "Source",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       164
+      ],
+      [
+       180,
+       195
+      ],
+      [
+       180,
+       227
+      ],
+      [
+       180,
+       258
+      ],
+      [
+       180,
+       290
+      ],
+      [
+       180,
+       321
+      ],
+      [
+       180,
+       353
+      ],
+      [
+       180,
+       384
+      ],
+      [
+       180,
+       416
+      ],
+      [
+       180,
+       447
+      ],
+      [
+       180,
+       479
+      ],
+      [
+       180,
+       510
+      ]
+     ],
+     "sw": 2,
+     "color": "sub",
+     "dash": true,
+     "beat": 0
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 148,
+     "h": 346,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "sub",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 159,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "wand-sparkles",
+     "x": 96,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Guide artificial intelligence",
+     "x": 96,
+     "y": 352,
+     "size": 11,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 164,
+     "w": 148,
+     "h": 165,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "target",
+     "x": 264,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Requires detailed instructions",
+     "x": 264,
+     "y": 262,
+     "size": 11,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 345,
+     "w": 148,
+     "h": 165,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 356,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "refresh-cw",
+     "x": 264,
+     "y": 364,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Continuously refine prompts",
+     "x": 264,
+     "y": 442,
+     "size": 11,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 359,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-prompt-engineering",
+  "hook": [
+   "Guide the AI?",
+   "Refine your prompts."
+  ],
+  "title": "Prompt Engineering",
+  "subtitle": "Guide AI outputs effectively",
+  "closing": "Detailed instructions and refined prompts create relevant outputs.",
+  "yt_title": "What is Prompt Engineering and How to Guide AI",
+  "description": "Prompt engineering is the process where you guide artificial intelligence solutions to generate desired outputs through detailed instructions.",
+  "layout": "before-after",
+  "must_contain": [
+   "prompt engineering is the process where you guide generative artificial intelligence (generative ai ) solutions to generate desired outputs.",
+   "even though generative ai attempts to mimic humans, it requires detailed instructions to create high-quality and relevant output.",
+   "in prompt engineering, you continuously refine prompts until you get the desired outcomes from the ai system."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/prompt-engineering/",
+  "source_name": "Source",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
  }
 ]

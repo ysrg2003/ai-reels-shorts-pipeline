@@ -389,5 +389,97 @@
   "source_url": "https://aws.amazon.com/what-is/reinforcement-learning/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-computer-vision",
+  "file": "out/what-is-computer-vision.mp4",
+  "duration_s": 13.846,
+  "yt_title": "What is Computer Vision? How AI Sees Visual Data",
+  "description": "Computer vision uses AI to mimic human vision and derive meaningful information from visual inputs.\nSource: Source https://aws.amazon.com/what-is/computer-vision/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "rose",
+   "bg": "scan",
+   "font": "lexend",
+   "groove": "A",
+   "pitch": "mid",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 96,
+   "grid_dev_ms": 0.069,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/computer-vision/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-rag",
+  "file": "out/what-is-rag.mp4",
+  "duration_s": 11.538,
+  "yt_title": "What is Retrieval-Augmented Generation (RAG)?",
+  "description": "RAG optimizes large language model output by referencing an authoritative knowledge base outside of training data.\nSource: Source https://aws.amazon.com/what-is/retrieval-augmented-generation/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "rose",
+   "bg": "scan",
+   "font": "poppins",
+   "groove": "B",
+   "pitch": "mid",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 87,
+   "grid_dev_ms": 0.077,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-a-vector-database",
+  "file": "out/what-is-a-vector-database.mp4",
+  "duration_s": 14.375,
+  "yt_title": "What is a vector database?",
+  "description": "Vector databases provide high-dimensional storage and fast nearest-neighbor lookup capabilities.\nSource: Source https://aws.amazon.com/what-is/vector-databases/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "violet",
+   "bg": "glow",
+   "font": "figtree",
+   "groove": "A",
+   "pitch": "mid",
+   "bpm": 96
+  },
+  "audio": {
+   "events": 88,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/vector-databases/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-prompt-engineering",
+  "file": "out/what-is-prompt-engineering.mp4",
+  "duration_s": 12.115,
+  "yt_title": "What is Prompt Engineering and How to Guide AI",
+  "description": "Prompt engineering is the process where you guide artificial intelligence solutions to generate desired outputs through detailed instructions.\nSource: Source https://aws.amazon.com/what-is/prompt-engineering/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "forest",
+   "bg": "glow",
+   "font": "lexend",
+   "groove": "B",
+   "pitch": "high",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 88,
+   "grid_dev_ms": 0.092,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/prompt-engineering/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]
