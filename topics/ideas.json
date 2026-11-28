@@ -153,5 +153,35 @@
   "id": "what-is-sentiment-analysis",
   "topic": "What sentiment analysis is",
   "source_url": "https://aws.amazon.com/what-is/sentiment-analysis/"
+ },
+ {
+  "id": "what-is-data-science",
+  "topic": "What data science is",
+  "source_url": "https://aws.amazon.com/what-is/data-science/"
+ },
+ {
+  "id": "what-is-agentic-ai",
+  "topic": "What agentic AI is",
+  "source_url": "https://aws.amazon.com/what-is/agentic-ai/"
+ },
+ {
+  "id": "what-is-predictive-analytics",
+  "topic": "What predictive analytics is",
+  "source_url": "https://aws.amazon.com/what-is/predictive-analytics/"
+ },
+ {
+  "id": "what-is-big-data",
+  "topic": "What big data is",
+  "source_url": "https://aws.amazon.com/what-is/big-data/"
+ },
+ {
+  "id": "what-is-ai-bias",
+  "topic": "What AI bias is",
+  "source_url": "https://aws.amazon.com/what-is/ai-bias/"
+ },
+ {
+  "id": "what-is-ai-hallucination",
+  "topic": "What AI hallucination is",
+  "source_url": "https://aws.amazon.com/what-is/ai-hallucinations/"
  }
 ]

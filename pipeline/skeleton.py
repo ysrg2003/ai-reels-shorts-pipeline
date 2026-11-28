@@ -141,6 +141,12 @@ def build(b, st, seed):
         rx, ry, rr = ex['ring']
         els.append(dict(type='ring', x=rx, y=ry, r=rr, value=.75, color='acc', stroke='glow', beat=beats[0], anim='draw', dur=.9))
         els.append(dict(type='icon', name=b['icons'][0], x=rx, y=ry, k=1.3, color='acc', beat=beats[0], anim='pop', **({'loop': st['loop']} if st['loop'] != 'none' else {})))
+        if n == 3:  # hero art: an outer orbit with six nodes around the hero icon
+            R = rr + 20
+            els.append(dict(type='circle', x=rx, y=ry, r=R, stroke='glow', beat=beats[0], anim='fade'))
+            for q in range(6):
+                a_ = q * math.pi / 3 + rng.random() * .4
+                els.append(dict(type='circle', x=round(rx + R * math.cos(a_)), y=round(ry + R * math.sin(a_)), r=4 if q % 2 else 3, fill='acc' if q % 2 else 'acc_soft', beat=beats[0], anim='pop', delay=.08 * q))
         for k, (x, y, w, h, _) in enumerate(C):
             if n > 3 and k > 1: break
             cx, cy = x + w / 2, y + h / 2; dx, dy = rx - cx, ry - cy; d = math.hypot(dx, dy) or 1
@@ -151,7 +157,10 @@ def build(b, st, seed):
     if 'stack' in ex:
         sx, sy, sw_, sh = ex['stack']
         els.append(dict(type='stack', x=sx, y=sy, w=sw_, h=sh, n=4, fill=fill, stroke=stroke, beat=beats[0], anim='rise'))
-        els.append(dict(type='icon', name=b['icons'][0], x=sx + sw_ / 2 + 12, y=sy + sh + 52, k=1.5, color='acc', beat=beats[0], anim='pop', **({'loop': st['loop']} if st['loop'] != 'none' else {})))
+        lx, ly = round(sx + sw_ / 2 + 10), round(sy + sh + 62)   # magnifier: a drawn lens with the hero icon inside, handle to the lower right
+        els.append(dict(type='circle', x=lx, y=ly, r=26, stroke='acc', beat=beats[0], anim='pop'))
+        els.append(dict(type='line', pts=[[lx + 19, ly + 19], [lx + 36, ly + 36]], sw=5, color='acc', beat=beats[0], anim='draw', dur=.4))
+        els.append(dict(type='icon', name=b['icons'][0], x=lx, y=ly, k=.8, color='acc', beat=beats[0], anim='pop', **({'loop': st['loop']} if st['loop'] != 'none' else {})))
         for k, (x, y, w, h, _) in enumerate(C):
             els.append(dict(type='line', pts=[[sx + sw_ + 26, round(sy + sh / 2)], [x - 4, round(y + h / 2)]], sw=2, color='acc_soft', arrow=True, beat=beats[k], anim='draw', dur=.5))
     if ex.get('divider'):
