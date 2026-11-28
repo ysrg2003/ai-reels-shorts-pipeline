@@ -103,5 +103,55 @@
   "id": "what-is-mlops",
   "topic": "What MLOps is",
   "source_url": "https://aws.amazon.com/what-is/mlops/"
+ },
+ {
+  "id": "what-is-speech-recognition",
+  "topic": "What speech recognition is",
+  "source_url": "https://aws.amazon.com/what-is/speech-recognition/"
+ },
+ {
+  "id": "what-is-data-labeling",
+  "topic": "What data labeling is",
+  "source_url": "https://aws.amazon.com/what-is/data-labeling/"
+ },
+ {
+  "id": "what-is-ai",
+  "topic": "What artificial intelligence is",
+  "source_url": "https://aws.amazon.com/what-is/artificial-intelligence/"
+ },
+ {
+  "id": "what-is-unsupervised-learning",
+  "topic": "What unsupervised learning is",
+  "source_url": "https://aws.amazon.com/what-is/unsupervised-learning/"
+ },
+ {
+  "id": "what-is-a-chatbot",
+  "topic": "What a chatbot is",
+  "source_url": "https://aws.amazon.com/what-is/chatbot/"
+ },
+ {
+  "id": "what-is-transfer-learning",
+  "topic": "What transfer learning is",
+  "source_url": "https://aws.amazon.com/what-is/transfer-learning/"
+ },
+ {
+  "id": "what-is-data-augmentation",
+  "topic": "What data augmentation is",
+  "source_url": "https://aws.amazon.com/what-is/data-augmentation/"
+ },
+ {
+  "id": "what-is-explainable-ai",
+  "topic": "What explainable AI is",
+  "source_url": "https://aws.amazon.com/what-is/explainable-ai/"
+ },
+ {
+  "id": "what-is-anomaly-detection",
+  "topic": "What anomaly detection is",
+  "source_url": "https://aws.amazon.com/what-is/anomaly-detection/"
+ },
+ {
+  "id": "what-is-sentiment-analysis",
+  "topic": "What sentiment analysis is",
+  "source_url": "https://aws.amazon.com/what-is/sentiment-analysis/"
  }
 ]

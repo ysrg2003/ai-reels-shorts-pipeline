@@ -3,7 +3,7 @@ The model (stage 2) chooses only the per-video style inside the skeleton: which 
 Geometry is jittered from a seed (card widths, side, row heights), so skeletons differ per video and per attempt. Brief texts are placed verbatim."""
 import json, random, math
 
-Y0, Y1 = 164, 510            # usable band inside the safe area y158..528
+Y0, Y1 = 164, 504            # usable band inside the safe area y158..528
 FILLS = ('panel', 'base', 'glow'); STROKES = ('acc', 'acc_soft', 'glow', 'sub')
 ANIMS = ('rise', 'pop', 'slide-left', 'fade'); CONNS = ('arrow', 'dash', 'curve'); LOOPS = ('pulse', 'float', 'none')
 ACCENTS = ('sparks', 'none'); BALLS = ('acc', 'glow', 'txt')
@@ -64,9 +64,9 @@ def _cards(layout, n, rng):
         for (y, h) in _rows(n, [1] * n, 14): C.append((x, y, w, h, True))
         ex['stack'] = (16, Y0 + 24, 76, rng.choice((190, 210)))
     elif layout == 'radial':
-        if n == 3: spots = [(180 - 100, Y0, 200, 84), (14, 440, 160, 84), (186, 440, 160, 84)]; ex['ring'] = (180, 330, 46)
-        elif n == 4: spots = [(14, 250, 160, 112), (186, 250, 160, 112), (14, 380, 160, 130), (186, 380, 160, 130)]; ex['ring'] = (180, 204, 32)
-        else: spots = [(14, 250, 160, 84), (186, 250, 160, 84), (30, 346, 300, 66), (14, 424, 160, 86), (186, 424, 160, 86)]; ex['ring'] = (180, 204, 32)
+        if n == 3: spots = [(180 - 100, Y0, 200, 84), (14, 424, 160, 80), (186, 424, 160, 80)]; ex['ring'] = (180, 326, 44)
+        elif n == 4: spots = [(14, 250, 160, 112), (186, 250, 160, 112), (14, 380, 160, 124), (186, 380, 160, 124)]; ex['ring'] = (180, 204, 32)
+        else: spots = [(14, 250, 160, 84), (186, 250, 160, 84), (30, 346, 300, 66), (14, 424, 160, 80), (186, 424, 160, 80)]; ex['ring'] = (180, 204, 32)
         for (x, y, w, h) in spots: C.append((x, y, w, h, w >= 200))
     else:  # curve-with-ball
         pts = []; rows = _rows(n, [1] * n, 10)
