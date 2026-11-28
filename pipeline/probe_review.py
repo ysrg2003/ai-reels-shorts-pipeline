@@ -27,4 +27,9 @@ def main():
             time.sleep(8); 
         print('REVIEWER', pv, mdl, ' '.join(row), flush=True)
     router.close()
+    import sqlite3
+    try:
+        for r in sqlite3.connect('/tmp/probe.db').execute("select provider, model, key_id, status, error_class, status_code, substr(error_message,1,240), count(*) from provider_calls group by 1,2,3,4,5,6,7 order by 1,2,3"):
+            print('KEYSTAT', r, flush=True)
+    except Exception as e: print('KEYSTAT unavailable', e)
 main()
