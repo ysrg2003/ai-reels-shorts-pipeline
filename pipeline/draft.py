@@ -49,13 +49,13 @@ def main():
     providers = os.environ.get('AI_ROUTER_PROVIDERS', 'nvidia')
     err = ''
     try:
-        for attempt in range(4):
+        for attempt in range(int(os.environ.get('DRAFT_ATTEMPTS', '8'))):
             user = 'Topic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
             try:
-                spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'default'), providers=providers, operation='reels_topic_spec',
+                spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'default'), providers=(providers if attempt % 2 == 0 or not os.environ.get('AI_ROUTER_FALLBACK') else os.environ['AI_ROUTER_FALLBACK']), operation='reels_topic_spec',
                                             system_prompt=SYSTEM.replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
-            except AllProvidersFailed as e: print('router failed:', str(e)[:400]); return 4
+            except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
             spec['id'] = idea['id']; spec = norm(spec, idea)
             try:
                 assert spec['source_url'].startswith(ALLOWED), 'source not on allowlist'
