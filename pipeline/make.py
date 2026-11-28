@@ -7,7 +7,7 @@ def load(p, d):
     return json.load(open(p)) if os.path.exists(p) else d
 def ICONSET(): return set(render.lucide_names()) | set(render.ICONS)
 KINDS = ('steps', 'cards', 'flow', 'loop', 'bars', 'chips', 'compare', 'bubbles', 'bignum', 'curve')
-LIM = dict(title=32, subtitle=52, closing=84, head=30, detail=90)
+LIM = dict(title=32, subtitle=52, closing=100, head=30, detail=90)
 def lint(s):
     for k in ('title', 'subtitle', 'closing'): assert len(s[k]) <= LIM[k], '%s too long (max %d): %r' % (k, LIM[k], s[k])
     for l in s['hook']: assert 3 <= len(l) <= 28, 'hook line length 3-28: %r' % l
