@@ -803,5 +803,74 @@
   "source_url": "https://aws.amazon.com/what-is/data-science/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-a-chatbot",
+  "file": "out/what-is-a-chatbot.mp4",
+  "duration_s": 14.375,
+  "yt_title": "What is a chatbot and how does it work?",
+  "description": "Discover how chatbots use natural language processing and large language models to converse with users.\nSource: AWS, What a chatbot is https://aws.amazon.com/what-is/chatbot/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "stripes",
+   "font": "sora",
+   "groove": "A",
+   "pitch": "high",
+   "bpm": 96
+  },
+  "audio": {
+   "events": 90,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/chatbot/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-transfer-learning",
+  "file": "out/what-is-transfer-learning.mp4",
+  "duration_s": 11.786,
+  "yt_title": "What is Transfer Learning in AI?",
+  "description": "Transfer learning reuses pre-trained models to adapt to new tasks faster and at a fraction of the cost.\nSource: AWS, What transfer learning is https://aws.amazon.com/what-is/transfer-learning/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "dots",
+   "font": "lexend",
+   "groove": "C",
+   "pitch": "high",
+   "bpm": 112
+  },
+  "audio": {
+   "events": 82,
+   "grid_dev_ms": 0.071,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/transfer-learning/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-ai-hallucination",
+  "file": "out/what-is-ai-hallucination.mp4",
+  "duration_s": 9.844,
+  "yt_title": "What is an AI Hallucination?",
+  "description": "Learn why foundation models produce incorrect or misleading outputs and how to identify them.\nSource: AWS, What AI hallucination is https://aws.amazon.com/what-is/ai-hallucinations/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "rose",
+   "bg": "stripes",
+   "font": "lexend",
+   "groove": "C",
+   "pitch": "mid",
+   "bpm": 128
+  },
+  "audio": {
+   "events": 83,
+   "grid_dev_ms": 0.088,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/ai-hallucinations/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]

@@ -8577,5 +8577,1157 @@
    "#Shorts"
   ],
   "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 316,
+     "h": 120,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "rect",
+     "x": 38,
+     "y": 184,
+     "w": 72,
+     "h": 36,
+     "r": 18,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "bot",
+     "x": 74,
+     "y": 202,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       118,
+       202
+      ],
+      [
+       152,
+       202
+      ]
+     ],
+     "sw": 3,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.3
+    },
+    {
+     "type": "rect",
+     "x": 160,
+     "y": 184,
+     "w": 72,
+     "h": 36,
+     "r": 18,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 196,
+     "y": 202,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       240,
+       202
+      ],
+      [
+       274,
+       202
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.3
+    },
+    {
+     "type": "circle",
+     "x": 302,
+     "y": 202,
+     "r": 22,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "sparkles",
+     "x": 302,
+     "y": 202,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "bar",
+     "x": 38,
+     "y": 252,
+     "w": 284,
+     "h": 6,
+     "value": 0.85,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "ball",
+     "pts": [
+      [
+       54,
+       252
+      ],
+      [
+       182,
+       252
+      ],
+      [
+       310,
+       252
+      ]
+     ],
+     "smooth": false,
+     "at": [
+      0,
+      1,
+      2
+     ],
+     "r": 6,
+     "color": "acc",
+     "beat": 0
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       177,
+       337
+      ],
+      [
+       183,
+       337
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       262,
+       384
+      ],
+      [
+       180,
+       388
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 294,
+     "w": 152,
+     "h": 87,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 163,
+     "y": 305,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Program for conversation with users",
+     "x": 98,
+     "y": 338,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 186,
+     "y": 294,
+     "w": 152,
+     "h": 87,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 305,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Using natural language processing",
+     "x": 262,
+     "y": 338,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 391,
+     "w": 316,
+     "h": 113,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 402,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "sparkles",
+     "x": 54,
+     "y": 442,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "ring",
+     "x": 289,
+     "y": 446,
+     "r": 33,
+     "value": 0.9,
+     "color": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.7
+    },
+    {
+     "type": "text",
+     "t": "Powered by a large language model",
+     "x": 80,
+     "y": 442,
+     "size": 13,
+     "w": 600,
+     "maxw": 166,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 490,
+     "w": 242,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 405,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.015
+   }
+  },
+  "id": "what-is-a-chatbot",
+  "hook": [
+   "What is a chatbot?",
+   "Learn how they converse."
+  ],
+  "title": "Chatbot Basics",
+  "subtitle": "How conversational bots work",
+  "closing": "Chatbots are programs that converse using voice or text.",
+  "yt_title": "What is a chatbot and how does it work?",
+  "description": "Discover how chatbots use natural language processing and large language models to converse with users.",
+  "layout": "side-by-side-then-result",
+  "must_contain": [
+   "a chatbot is a program or application that users can converse with using voice or text.",
+   "contemporary chatbots use natural language processing (nlp) to understand users and can respond to complex questions with great depth and accuracy.",
+   "a chatbot can be powered by a large language model (llm) , pre-trained on large volumes of human language data."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/chatbot/",
+  "source_name": "AWS, What a chatbot is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 316,
+     "h": 120,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "rect",
+     "x": 42,
+     "y": 204,
+     "w": 70,
+     "h": 40,
+     "r": 8,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 77,
+     "y": 224,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       117,
+       224
+      ],
+      [
+       157,
+       224
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "circle",
+     "x": 182,
+     "y": 224,
+     "r": 20,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "zap",
+     "x": 182,
+     "y": 224,
+     "k": 0.9,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       207,
+       224
+      ],
+      [
+       247,
+       224
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 247,
+     "y": 204,
+     "w": 70,
+     "h": 40,
+     "r": 8,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "trending-down",
+     "x": 282,
+     "y": 224,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "sparks",
+     "x": 282,
+     "y": 224,
+     "n": 6,
+     "spread": 20,
+     "beat": 2
+    },
+    {
+     "type": "ball",
+     "pts": [
+      [
+       77,
+       224
+      ],
+      [
+       182,
+       224
+      ],
+      [
+       282,
+       224
+      ]
+     ],
+     "smooth": true,
+     "at": [
+      0,
+      1,
+      2
+     ],
+     "r": 5,
+     "color": "txt"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       187,
+       360
+      ],
+      [
+       185,
+       362
+      ],
+      [
+       147,
+       364
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       147,
+       434
+      ],
+      [
+       181,
+       436
+      ],
+      [
+       180,
+       438
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 35,
+     "y": 294,
+     "w": 303,
+     "h": 63,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 305,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 67,
+     "y": 326,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Pre-trained on one task",
+     "x": 93,
+     "y": 326,
+     "size": 13,
+     "w": 600,
+     "maxw": 231,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 367,
+     "w": 249,
+     "h": 63,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 260,
+     "y": 378,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "zap",
+     "x": 54,
+     "y": 398,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Retains fundamental knowledge",
+     "x": 80,
+     "y": 398,
+     "size": 13,
+     "w": 600,
+     "maxw": 177,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 47,
+     "y": 441,
+     "w": 267,
+     "h": 63,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 303,
+     "y": 452,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "trending-down",
+     "x": 79,
+     "y": 472,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Fraction of the cost",
+     "x": 105,
+     "y": 472,
+     "size": 13,
+     "w": 600,
+     "maxw": 195,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "sparks",
+     "x": 293,
+     "y": 455,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-transfer-learning",
+  "hook": [
+   "What is transfer",
+   "learning strategy?"
+  ],
+  "title": "Transfer Learning",
+  "subtitle": "Adapt models faster",
+  "closing": "Fine-tune existing models for new tasks at a fraction of the cost.",
+  "yt_title": "What is Transfer Learning in AI?",
+  "description": "Transfer learning reuses pre-trained models to adapt to new tasks faster and at a fraction of the cost.",
+  "layout": "vertical-flow",
+  "must_contain": [
+   "transfer learning (tl) is a machine learning (ml) technique where a model pre-trained on one task is fine-tuned for a new, related task.",
+   "in tl, a pre-trained model retains fundamental knowledge of tasks, features, weights, and functions, allowing it to adapt to new tasks faster.",
+   "you can adapt existing models to your requirements at a fraction of the cost."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/transfer-learning/",
+  "source_name": "AWS, What transfer learning is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 316,
+     "h": 120,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "rect",
+     "x": 38,
+     "y": 184,
+     "w": 80,
+     "h": 60,
+     "r": 8,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 78,
+     "y": 214,
+     "k": 1.1,
+     "color": "sub",
+     "beat": 0,
+     "anim": "fade",
+     "loop": "pulse"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       130,
+       214
+      ],
+      [
+       154,
+       214
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "circle",
+     "x": 192,
+     "y": 214,
+     "r": 26,
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "shield-check",
+     "x": 192,
+     "y": 214,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       226,
+       214
+      ],
+      [
+       250,
+       214
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 258,
+     "y": 184,
+     "w": 64,
+     "h": 60,
+     "r": 8,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "search",
+     "x": 290,
+     "y": 214,
+     "k": 1.1,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "bar",
+     "x": 268,
+     "y": 234,
+     "w": 44,
+     "h": 4,
+     "value": 0.8,
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 290,
+     "y": 214,
+     "n": 6,
+     "spread": 16,
+     "beat": 2
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       164
+      ],
+      [
+       180,
+       195
+      ],
+      [
+       180,
+       226
+      ],
+      [
+       180,
+       257
+      ],
+      [
+       180,
+       288
+      ],
+      [
+       180,
+       319
+      ],
+      [
+       180,
+       349
+      ],
+      [
+       180,
+       380
+      ],
+      [
+       180,
+       411
+      ],
+      [
+       180,
+       442
+      ],
+      [
+       180,
+       473
+      ],
+      [
+       180,
+       504
+      ]
+     ],
+     "sw": 2,
+     "color": "sub",
+     "dash": true,
+     "beat": 0
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 294,
+     "w": 148,
+     "h": 210,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "sub",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 159,
+     "y": 305,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 96,
+     "y": 313,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       44,
+       484
+      ],
+      [
+       65,
+       487
+      ],
+      [
+       86,
+       479
+      ],
+      [
+       106,
+       472
+      ],
+      [
+       127,
+       472
+      ],
+      [
+       148,
+       483
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.7
+    },
+    {
+     "type": "text",
+     "t": "Incorrect or misleading output",
+     "x": 96,
+     "y": 396,
+     "size": 12,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 294,
+     "w": 148,
+     "h": 100,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 305,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "shield-check",
+     "x": 264,
+     "y": 313,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Incomplete or false output",
+     "x": 264,
+     "y": 359,
+     "size": 12,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 404,
+     "w": 148,
+     "h": 100,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 415,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "search",
+     "x": 264,
+     "y": 423,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Identify the type",
+     "x": 264,
+     "y": 469,
+     "size": 12,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 418,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.015
+   }
+  },
+  "id": "what-is-ai-hallucination",
+  "hook": [
+   "What is AI error?",
+   "Spot the output."
+  ],
+  "title": "AI Hallucinations",
+  "subtitle": "Understanding model errors",
+  "closing": "An AI hallucination is an incorrect or misleading output.",
+  "yt_title": "What is an AI Hallucination?",
+  "description": "Learn why foundation models produce incorrect or misleading outputs and how to identify them.",
+  "layout": "before-after",
+  "must_contain": [
+   "an ai hallucination is an incorrect or misleading output generated by a foundation model (fm) in response to a user query.",
+   "limitations in the fm's algorithm can result in an ai hallucination\u2014incomplete, unrelated, or just false output.",
+   "identifying the type of hallucination that occurs is the first step toward developing a strategy to mitigate them."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/ai-hallucinations/",
+  "source_name": "AWS, What AI hallucination is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
  }
 ]
