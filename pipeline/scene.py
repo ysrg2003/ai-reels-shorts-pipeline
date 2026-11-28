@@ -12,7 +12,7 @@ ANIMS = ('fade', 'rise', 'slide-left', 'slide-right', 'pop', 'draw', 'type')
 LOOPS = ('none', 'pulse', 'float')
 COLORS = ('acc', 'acc_soft', 'txt', 'sub', 'glow', 'panel', 'base')
 SAFE = (14, 158, 346, 528)
-MAXEL = 36
+MAXEL = 80
 
 def colors(P):
     return dict(acc=P['acc'], acc_soft=mix_c(P['acc'], P['base'], .45), txt=P['txt'], sub=P['sub'], glow=P['glow'],

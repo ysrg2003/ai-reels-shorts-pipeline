@@ -25,19 +25,21 @@ Choose a coherent look that fits the topic and differs from a plain default; eve
 
 
 HERO_TYPES = ('line', 'circle', 'rect', 'ring', 'icon', 'bar', 'ball', 'sparks', 'stack')
-HERO_RULES = """HERO RULES (checked by code; a hero that breaks one is rejected with the exact reason):
-"hero" = {"elements": [6 to 16 elements]}. The box is 316 x 120; every shape must lie fully inside it with 4 px to spare (no text at all: the words are in the cards). Each element: "type" in %s, "beat" (integer 0..beats-1, when it appears; at least two elements on beat 0 and use every beat), optional "anim" (fade|rise|slide-left|slide-right|pop|draw|type), "dur", "delay", "loop" (pulse|float). Colours are names only: acc, acc_soft, txt, sub, glow, panel, base.
-Shapes: line {pts:[[x,y]...2-12], smooth (true = curve), sw 2-6, color, dash, arrow} (anim draw draws it over time); circle {x,y,r,fill or stroke}; rect {x,y,w,h,r,fill,stroke} (top-left corner); ring {x,y,r,value 0-1,color,stroke}; icon {name from the brief icons, x,y centre, k scale 0.6-1.6, color}; bar {x,y,w,h,value 0-1}; ball {pts (a path), smooth, at:[beats, 2-5 integers], r 4-12, color} (a ball that moves along the path); sparks {x,y,n,spread}; stack {x,y,w,h,n 2-5} (documents).
-Draw a picture that EXPLAINS this topic, not a decoration: use at least 3 different shape types and at least one motion (a line that draws, a ball that moves, a loop). Think of a visual metaphor: a curve with a ball rolling down for learning by iteration; small pills or tokens in a row feeding into a circle; a stack of documents with a lens; a ring that fills for a share; bars that grow for volume; nodes joined by lines for a network; a shield or lock icon over a frame for protection. Keep it uncluttered and centred; shapes may overlap in a meaningful way (a lens over a stack) but keep at least 8 px between separate things.
-Examples (coordinates inside the box; "ICON" stands for one of your brief icons):
-%s""" % (HERO_TYPES, "\n".join(json.dumps(x, separators=(',', ':')) for x in [
- {"elements": [{"type": "line", "pts": [[16, 24], [70, 64], [130, 100], [190, 104], [250, 92], [300, 56]], "smooth": True, "sw": 4, "color": "acc_soft", "beat": 0, "anim": "draw", "dur": .9}, {"type": "ball", "pts": [[30, 34], [75, 68], [135, 98], [190, 104]], "smooth": True, "at": [0, 1, 2], "r": 8, "beat": 0}, {"type": "circle", "x": 190, "y": 102, "r": 10, "stroke": "acc", "beat": 2, "anim": "pop"}, {"type": "sparks", "x": 190, "y": 86, "n": 8, "spread": 18, "beat": 2}, {"type": "icon", "name": "ICON", "x": 270, "y": 30, "k": 1.0, "color": "acc", "beat": 1, "anim": "pop", "loop": "float"}, {"type": "bar", "x": 16, "y": 112, "w": 100, "h": 4, "value": .7, "beat": 1, "anim": "draw"}]},
- {"elements": [{"type": "rect", "x": 14, "y": 18, "w": 60, "h": 26, "r": 13, "fill": "panel", "stroke": "acc", "beat": 0, "anim": "pop"}, {"type": "rect", "x": 82, "y": 18, "w": 44, "h": 26, "r": 13, "fill": "panel", "stroke": "acc", "beat": 0, "anim": "pop", "delay": .1}, {"type": "rect", "x": 134, "y": 18, "w": 72, "h": 26, "r": 13, "fill": "panel", "stroke": "acc", "beat": 1, "anim": "pop"}, {"type": "rect", "x": 40, "y": 60, "w": 54, "h": 26, "r": 13, "fill": "panel", "stroke": "acc_soft", "beat": 1, "anim": "pop", "delay": .1}, {"type": "line", "pts": [[214, 31], [240, 31], [240, 70], [258, 70]], "sw": 3, "color": "acc", "arrow": True, "beat": 2, "anim": "draw"}, {"type": "circle", "x": 284, "y": 70, "r": 24, "fill": "panel", "stroke": "acc", "beat": 2, "anim": "pop"}, {"type": "icon", "name": "ICON", "x": 284, "y": 70, "k": .9, "color": "acc", "beat": 2, "anim": "pop", "loop": "pulse"}]},
- {"elements": [{"type": "stack", "x": 20, "y": 14, "w": 70, "h": 70, "n": 4, "fill": "panel", "stroke": "acc_soft", "beat": 0, "anim": "rise"}, {"type": "circle", "x": 128, "y": 80, "r": 22, "stroke": "acc", "beat": 0, "anim": "pop"}, {"type": "line", "pts": [[144, 96], [158, 108]], "sw": 5, "color": "acc", "beat": 1, "anim": "draw", "dur": .4}, {"type": "icon", "name": "ICON", "x": 128, "y": 80, "k": .7, "color": "acc", "beat": 1, "anim": "pop"}, {"type": "line", "pts": [[160, 60], [215, 40]], "sw": 2, "color": "acc_soft", "arrow": True, "beat": 2, "anim": "draw"}, {"type": "circle", "x": 240, "y": 36, "r": 12, "fill": "acc", "beat": 2, "anim": "pop"}, {"type": "circle", "x": 270, "y": 76, "r": 8, "fill": "acc_soft", "beat": 2, "anim": "pop", "delay": .1}, {"type": "circle", "x": 224, "y": 90, "r": 6, "fill": "acc_soft", "beat": 2, "anim": "pop", "delay": .2}]}]))
+from . import motifs as _mt
+HERO_RULES = """HERO MOTIF (the picture of THIS topic, drawn by code from a motif you choose): "hero": {"motif": NAME, "icon": one of the brief icons, "p": {parameters}}. NAME is one of the motifs below; pick the one whose picture explains THIS topic best, and set p so the picture shows the topic's own numbers or shape. Motifs:
+%s
+Motifs listed in "Motifs you may NOT use now" are rejected by code.""" % "\n".join("- %s: %s" % (k, v) for k, v in _mt.DOC.items())
+RECENT_MOTIFS = []
+
+def hero_from(st, b):
+    h = st.get('hero') or {}
+    ic = h.get('icon') if h.get('icon') in b['icons'] else b['icons'][0]
+    import zlib
+    return {'elements': _mt.make(h.get('motif'), h.get('p'), ic, b['beats'], zlib.crc32(b.get('id', 'x').encode()) % 9973)}
 
 def check_hero(h, b):
     e = []; W, H = HERO_BOX[2], HERO_BOX[3]; M = 4; nb = b['beats']
-    if not (isinstance(h, dict) and isinstance(h.get('elements'), list) and 6 <= len(h['elements']) <= 16): return ['hero must be {"elements": [6 to 16 elements]}']
+    if not (isinstance(h, dict) and isinstance(h.get('elements'), list) and 6 <= len(h['elements']) <= 80): return ['hero must be {"elements": [6 to 80 elements]}']
     from . import scene as scn
     kinds = set(); motion = False; beats = set()
     def inside(x0, y0, x1, y1): return x0 >= M and y0 >= M and x1 <= W - M and y1 <= H - M
@@ -101,7 +103,7 @@ def hero_elements(h):
 
 def style_system():
     if not HEROZ: return _STYLE_BASE
-    return _STYLE_BASE.replace('Nothing else is allowed in the JSON.', '- "hero": the picture of THIS topic, drawn by you inside a box 316 wide and 120 tall (coordinates are inside the box: x 0..316, y 0..120). See HERO RULES below.\nNothing else is allowed in the JSON.\n\n') + HERO_RULES
+    return _STYLE_BASE.replace('Nothing else is allowed in the JSON.', '- "hero": {"motif": NAME, "icon": a brief icon, "p": {...}} (see HERO MOTIF below).\nNothing else is allowed in the JSON.\n\n') + HERO_RULES
 
 def style_prompt(b):
     n = len(b['texts'])
@@ -117,7 +119,13 @@ def check_style(s, b):
     if not (isinstance(cm, list) and len(cm) == n and all(m in MOTIFS for m in cm)): e.append('card_motifs must be a list of exactly %d values from %s; you gave %s' % (n, MOTIFS, json.dumps(cm)[:80]))
     for k, allowed in (('card_fill', FILLS), ('card_stroke', STROKES), ('anim', ANIMS), ('connector', CONNS), ('loop', LOOPS), ('accent', ACCENTS), ('ball', BALLS)):
         if s.get(k) not in allowed: e.append('%s must be one of %s; you gave %s' % (k, allowed, json.dumps(s.get(k))[:30]))
-    if HEROZ: e += check_hero(s.get('hero'), b)
+    if HEROZ:
+        h = s.get('hero')
+        if not isinstance(h, dict) or h.get('motif') not in _mt.MOTIFS: e.append('hero.motif must be one of %s' % list(_mt.MOTIFS))
+        elif h['motif'] in RECENT_MOTIFS: e.append('hero motif %r was used in a recent video; choose another of %s' % (h['motif'], [m for m in _mt.MOTIFS if m not in RECENT_MOTIFS]))
+        elif h.get('icon') not in b['icons']: e.append('hero.icon must be one of %s' % b['icons'])
+        elif not isinstance(h.get('p', {}), dict): e.append('hero.p must be an object')
+        else: e += check_hero(hero_from(s, b), b)
     c = s.get('camera')
     if not (isinstance(c, (int, float)) and not isinstance(c, bool) and 0 <= c <= .04): e.append('camera must be a number 0..0.04')
     return e
@@ -200,7 +208,7 @@ def build(b, st, seed):
     if HEROZ: Y0 = HERO_Y0
     try: C, ex = _cards(layout, n, rng)
     finally: Y0 = y0_save
-    els = hero_elements(st['hero']) if HEROZ else []
+    els = hero_elements(hero_from(st, b)) if HEROZ else []
     K = 316 / 332.0; mx = lambda x: 22 + (x - 14) * K   # keep 22 px side margins so the slow zoom never touches the edge
     C = [(mx(x), y, w * K, h, ic) for (x, y, w, h, ic) in C]
     if 'stack' in ex: a, b_, c, d = ex['stack']; ex['stack'] = (mx(a), b_, c * K, d)
@@ -260,6 +268,7 @@ def build(b, st, seed):
     for k, (o, (x, y, w, h, ic)) in enumerate(zip(order, C)):
         bt = o['beat']; x, y, w, h = round(x), round(y), round(w), round(h)
         sk = stroke if not (layout == 'before-after' and x < 100) else 'sub'
+        if HEROZ and bt > 0: els.append(dict(type='rect', x=round(x, 1), y=round(y, 1), w=round(w, 1), h=round(h, 1), r=10, stroke='sub', beat=0, anim='fade'))
         els.append(dict(type='rect', x=x, y=y, w=w, h=h, r=10, fill=fill, stroke=sk, beat=bt, anim=an))
         els.append(dict(type='circle', x=x + w - 11, y=y + 11, r=4, fill='acc', beat=bt, anim='pop'))
         big = h >= 96

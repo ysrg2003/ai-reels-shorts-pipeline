@@ -152,13 +152,14 @@ def main():
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
             if bf and SK:
                 from . import skeleton
+                skeleton.RECENT_MOTIFS[:] = [x.get('hero_motif') for x in q[-3:] if isinstance(x, dict) and x.get('hero_motif')]
                 try:
                     st = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_style', system_prompt=skeleton.style_system(),
-                                              user_prompt=skeleton.style_prompt(bf) + (('Previous style was rejected by code: ' + err) if err else ''))
+                                              user_prompt=skeleton.style_prompt(bf) + 'Motifs you may NOT use now: %s.\n' % (', '.join(skeleton.RECENT_MOTIFS) or 'none') + (('Previous style was rejected by code: ' + err) if err else ''))
                 except AllProvidersFailed as e: print('router failed (style):', str(e)[:160]); err = 'provider error'; continue
                 se = skeleton.check_style(st, bf)
                 if se: err = 'style rejected: ' + '; '.join(se)[:400]; print('attempt', attempt + 1, 'rejected:', err[:300]); continue
-                spec = {'template': 'scene', 'beats': bf['beats'], 'scene': skeleton.build(dict(bf, id=idea['id']), st, idea['id'] + str(attempt))}
+                spec = {'template': 'scene', 'beats': bf['beats'], 'scene': skeleton.build(dict(bf, id=idea['id']), st, idea['id'] + str(attempt)), 'hero_motif': (st.get('hero') or {}).get('motif')}
             else:
               try:
                   pv, mdl = MODELS[attempt % len(MODELS)]
