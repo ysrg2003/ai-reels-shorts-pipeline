@@ -4,6 +4,10 @@ import json, os, re, sys
 from . import sourcecheck
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/machine-learning/', 'https://help.openai.com/', 'https://www.ibm.com/think/topics/', 'https://cloud.google.com/discover/what-is', 'https://learn.microsoft.com/')
+# Probed live through the router (README usage, explicit provider+model): these answered a JSON task in 1-6 s.
+# Avoided: google_gemini gemini-3.7-flash (hangs), gemini-3-flash (404), huggingface (needs pre-paid credits),
+# several openrouter ':free' slugs (now paid-only) and nvidia models past end of life.
+MODELS = [('google_gemini', 'gemini-3.5-flash'), ('nvidia', 'nvidia/nemotron-3-ultra-550b-a55b'), ('google_gemini', 'gemini-2.5-flash'), ('openrouter', 'google/gemma-4-31b-it:free'), ('google_gemini', 'gemini-2.5-flash-lite'), ('openrouter', 'openrouter/free')]
 SYSTEM = """You design 10-second English explainer Shorts about AI for a USA/English/Europe audience. You choose the facts, the scene layout and the icons. Return ONE JSON object, nothing else.
 Keys: id (kebab-case); hook (exactly 2 lines, 3-26 characters each: a curious question or claim, typed on screen); title (<=24 chars); subtitle (<=32); icon (optional hero icon name); template; items (3 or 4 objects); closing (<=46); source_name; source_url; quote_ids (2-4 integers: the numbers of the SOURCE SENTENCES listed below that support every claim shown; do not write quotes yourself); yt_title; description (<=300 chars, no links); hashtags (exactly 3, first #AI, last #Shorts).
 template picks the scene layout. Choose the one that fits the idea (do not always use steps):
@@ -89,7 +93,8 @@ def main():
             user = 'SOURCE SENTENCES (pick quote_ids from these, and only state facts they support):\n' + listing + '\nTopic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
             try:
-                spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'default'), providers=(providers if attempt % 2 == 0 or not os.environ.get('AI_ROUTER_FALLBACK') else os.environ['AI_ROUTER_FALLBACK']), operation='reels_topic_spec',
+                pv, mdl = MODELS[attempt % len(MODELS)]
+                spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'default'), provider=pv, model=mdl, operation='reels_topic_spec',
                                             system_prompt=SYSTEM.replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
             except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
             spec['id'] = idea['id']
@@ -115,8 +120,8 @@ def main():
             except Exception as e:
                 err = 'invalid spec: %s: %s' % (type(e).__name__, e)
                 if 'HTTPError' in err: err += ' (source_url does not load; use the preferred source page)'
-            if not err: q.append(spec); json.dump(q, open(ROOT + '/topics/queue.json', 'w'), indent=1); print('drafted + verified', spec['id'], spec['template']); return 0
-            print('attempt', attempt + 1, 'rejected:', err[:300])
+            if not err: q.append(spec); json.dump(q, open(ROOT + '/topics/queue.json', 'w'), indent=1); print('drafted + verified', spec['id'], spec['template'], 'by', MODELS[attempt % len(MODELS)][1]); return 0
+            print('attempt', attempt + 1, MODELS[attempt % len(MODELS)][1], 'rejected:', err[:300])
     finally: router.close()
     return 2
 if __name__ == '__main__': sys.exit(main())
