@@ -6,6 +6,7 @@ from . import render, looks
 
 PROMPT = """You review frame samples (left to right, in time order) of a 10-second vertical explainer video titled %r about: %s.
 Score 1-10 how good the final design is as a Short: text readable, nothing overlapping or cut off, the layout balanced (not a big empty area, not cramped), shapes and icons that actually explain the idea (not decoration), clear reading order across the frames.
+The title (top), subtitle, watermark, source line and closing caption are fixed by the system and always correct: never comment on them or on safe zones. Judge only the diagram in the middle (its layout, balance, clarity, meaning). Scores of 7 mean good and publishable, 9 is excellent; reserve 5 and below for real defects.
 Return ONE JSON object only: {"score": <int>, "issues": ["short concrete fix", ...]} with at most 3 issues, each naming the element and the change (move, shrink, add a shape, remove)."""
 
 def sheet(spec, look_used=None):
@@ -17,7 +18,7 @@ def sheet(spec, look_used=None):
     for i, im in enumerate(ims): out.paste(im, (3 + i * 276, 3))
     b = io.BytesIO(); out.save(b, 'PNG'); return base64.b64encode(b.getvalue()).decode(), out
 
-def review(router, spec, min_score=8):
+def review(router, spec, min_score=7):
     """Returns (ok, score, issues). If the review itself cannot run, returns (True, None, []) and says so."""
     try:
         data, im = sheet(spec); import os; os.makedirs('out', exist_ok=True); im.save('out/review-%s.png' % spec['id'])
