@@ -6,7 +6,7 @@ OUT = os.path.join(ROOT, 'out'); MANI = os.path.join(ROOT, 'manifest.json')
 def load(p, d):
     return json.load(open(p)) if os.path.exists(p) else d
 def ICONSET(): return set(render.lucide_names()) | set(render.ICONS)
-KINDS = ('steps', 'cards', 'flow', 'loop', 'bars', 'chips', 'compare', 'bubbles', 'bignum')
+KINDS = ('steps', 'cards', 'flow', 'loop', 'bars', 'chips', 'compare', 'bubbles', 'bignum', 'curve')
 LIM = dict(title=24, subtitle=32, closing=46, head=24, detail=78)
 def lint(s):
     for k in ('title', 'subtitle', 'closing'): assert len(s[k]) <= LIM[k], '%s too long (max %d): %r' % (k, LIM[k], s[k])

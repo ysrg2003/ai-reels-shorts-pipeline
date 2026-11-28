@@ -12,6 +12,7 @@ specs = {
  'chips': dict(items=[dict(head='AI', detail='x'), dict(head=' reads', detail='x'), dict(head=' tok', detail='x'), dict(head='ens', detail='Chips split text into pieces.')]),
  'compare': dict(items=[dict(head='Speed', left='Slow and careful', right='Fast and rough'), dict(head='Cost', left='Higher', right='Lower'), dict(head='Use', left='Hard tasks', right='Quick tasks')], columns=['Big model', 'Small model']),
  'bubbles': dict(items=[dict(side='user', detail='Summarize this contract.'), dict(side='ai', detail='Here is a short summary in three bullets.'), dict(side='user', detail='Add the deadlines too.')]),
+ 'curve': dict(items=IT, curve_label='loss'),
  'bignum': dict(items=[dict(head='75%', detail='of something measured'), dict(head='Point one', detail='detail'), dict(head='Point two', detail='detail')])}
 ims = []
 for i, (k, extra) in enumerate(specs.items()):

@@ -257,6 +257,27 @@ class Video:
             ee = ease((t - tt) / .33); y = 372 + (j - 1) * 46
             d.text((180 * S, y * S), it['head'], font=font(self.ff, 14, 700), fill=dim(P['txt'], ee), anchor='mm')
             d.text((180 * S, (y + 16) * S), it['detail'], font=font(self.ff, 9.5, 400), fill=dim(P['sub'], ee), anchor='mm')
+    def t_curve(self, d, t):
+        """U-shaped curve with a ball stepping to the bottom, one step per item (e.g. gradient descent, training, converging)."""
+        P = self.P; its = self.s['items']; n = len(its); drop = self.tl['drop']
+        cy = lambda x: 205 + 190 * (1 - ((x - 180) / 140) ** 2) * 0.62 + 0
+        e = ease((t - drop) / .6); xs = list(range(30, 331, 3)); m = int(len(xs) * e)
+        d.line([(x * S, cy(x) * S) for x in xs[:max(2, m)]], fill=dim(P['acc'], .9), width=7, joint='curve')
+        d.text((50 * S, 175 * S), self.s.get('curve_label', 'error'), font=font(self.ff, 10, 600), fill=dim(P['sub'], e), anchor='mm')
+        BALL = [52, 98, 135, 162, 178]; k = sum(1 for tt in self.tl['items'] if t >= tt); pos = BALL[0]
+        if k > 0:
+            prev = BALL[k - 1]; tt = self.tl['items'][k - 1]; nxt = BALL[min(k, 4)]
+            pos = prev + (nxt - prev) * ease((t - tt) / .3)
+        for j in range(min(k, 4)): d.ellipse([(BALL[j] - 4) * S, (cy(BALL[j]) - 4) * S, (BALL[j] + 4) * S, (cy(BALL[j]) + 4) * S], fill=dim(P['acc'], .55))
+        b = ease((t - drop - .3) / .3); Y = mix(P['acc'], (255, 214, 90), .8)
+        d.ellipse([(pos - 11) * S, (cy(pos) - 24) * S, (pos + 11) * S, (cy(pos) - 2) * S], fill=dim(Y, b))
+        for j, it in enumerate(its):
+            tt = self.tl['items'][j]
+            if t < tt: continue
+            ee = ease((t - tt) / .33); y = 408 + j * 30
+            d.ellipse([34 * S, (y - 12) * S, 58 * S, (y + 12) * S], outline=dim(P['acc'], ee), width=4)
+            d.text((46 * S, y * S), str(j + 1), font=font(self.ff, 12, 800), fill=dim(Y, ee), anchor='mm')
+            d.text((70 * S + int((1 - ee) * 30 * S), y * S), it['head'], font=font(self.ff, 14.5, 600), fill=dim(P['txt'], ee), anchor='lm')
     def _rows(self, n):
         return [200 + k * (300 // n) for k in range(n)]
     def t_steps(self, d, t):

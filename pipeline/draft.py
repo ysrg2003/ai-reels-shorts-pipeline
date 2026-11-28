@@ -15,6 +15,7 @@ template picks the scene layout. Choose the one that fits the idea (do not alway
 - chips: pieces of text as chips, e.g. tokens. item {head (the piece), detail (caption shown after the piece appears)}
 - compare: two columns, top-level "columns": [A, B]. item {head (row label), left, right (<=78)}
 - bubbles: chat. item {side: "user"|"ai", detail}
+- curve: a curve with a ball stepping down it, one step per item; for processes that iterate toward a better result. optional top-level "curve_label" (<=10 chars). item {head<=30, detail}
 - bignum: item 0 = {head: the big figure, detail: what it measures}, other items = {head, detail}. The figure must be in a must_contain quote.
 Icons (optional, vary them): {ICONS}.
 Rules: every claim on screen must be backed by a must_contain quote from the page; no figure that is not in a quote; no medical, legal or financial advice; no brand rankings. source_url must start with one of the allowed prefixes. Keep wording simple, concrete, factual.
