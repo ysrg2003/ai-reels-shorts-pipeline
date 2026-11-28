@@ -73,7 +73,7 @@ def norm(spec, idea=None):
     if isinstance(spec.get('items'), list) and len(spec['items']) > 4: spec['items'] = spec['items'][:4]
     if idea:
         spec['source_url'] = idea['source_url']
-        spec.setdefault('source_name', idea.get('source_name') or 'Source')
+        spec.setdefault('source_name', idea.get('source_name') or ((('AWS' if 'aws.amazon.com' in idea['source_url'] else 'Source') + ', ' + idea['topic']) if idea.get('topic') else 'Source'))
     sc = spec.get('scene')
     if isinstance(sc, dict) and isinstance(sc.get('elements'), list):
         try:  # harmless shape slip: the beat count must match the beats the elements use (3 or 4); never touches claims
@@ -148,7 +148,7 @@ def main():
                 except AllProvidersFailed as e: print('router failed (style):', str(e)[:160]); err = 'provider error'; continue
                 se = skeleton.check_style(st, bf)
                 if se: err = 'style rejected: ' + '; '.join(se)[:400]; print('attempt', attempt + 1, 'rejected:', err[:300]); continue
-                spec = {'template': 'scene', 'beats': bf['beats'], 'scene': skeleton.build(bf, st, idea['id'] + str(attempt))}
+                spec = {'template': 'scene', 'beats': bf['beats'], 'scene': skeleton.build(dict(bf, id=idea['id']), st, idea['id'] + str(attempt))}
             else:
               try:
                   pv, mdl = MODELS[attempt % len(MODELS)]

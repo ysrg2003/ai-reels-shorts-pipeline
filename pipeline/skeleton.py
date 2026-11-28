@@ -51,7 +51,7 @@ def _cards(layout, n, rng):
         for (y, h), k in zip(_rows(n, wts, 30), pat):
             if k == 2:
                 w = rng.choice((156, 160)); gap = 332 - 2 * w
-                C += [(14, y, w, h, True), (14 + w + gap, y, w, h, True)]
+                C += [(14, y, w, h, False), (14 + w + gap, y, w, h, False)]
             else:
                 w = rng.choice((286, 304, 332)); C.append((180 - w / 2, y, w, h, True))
     elif layout == 'before-after':
@@ -64,11 +64,10 @@ def _cards(layout, n, rng):
         for (y, h) in _rows(n, [1] * n, 14): C.append((x, y, w, h, True))
         ex['stack'] = (16, Y0 + 24, 76, rng.choice((190, 210)))
     elif layout == 'radial':
-        if n == 3: spots = [(180 - 100, Y0, 200, 84), (14, 440, 160, 84), (186, 440, 160, 84)]
-        elif n == 4: spots = [(180 - 115, Y0, 230, 84), (14, 300, 122, 90), (224, 300, 122, 90), (180 - 115, 440, 230, 84)]
-        else: spots = [(180 - 115, Y0, 230, 80), (14, 300, 122, 90), (224, 300, 122, 90), (14, 440, 160, 84), (186, 440, 160, 84)]
-        for (x, y, w, h) in spots: C.append((x, y, w, h, w >= 150))
-        ex['ring'] = (180, 345 if n > 3 else 330, 40 if n > 3 else 46)
+        if n == 3: spots = [(180 - 100, Y0, 200, 84), (14, 440, 160, 84), (186, 440, 160, 84)]; ex['ring'] = (180, 330, 46)
+        elif n == 4: spots = [(14, 250, 160, 112), (186, 250, 160, 112), (14, 380, 160, 130), (186, 380, 160, 130)]; ex['ring'] = (180, 204, 32)
+        else: spots = [(14, 250, 160, 84), (186, 250, 160, 84), (30, 346, 300, 66), (14, 424, 160, 86), (186, 424, 160, 86)]; ex['ring'] = (180, 204, 32)
+        for (x, y, w, h) in spots: C.append((x, y, w, h, w >= 200))
     else:  # curve-with-ball
         pts = []; rows = _rows(n, [1] * n, 10)
         xs = [78, 282, 78, 282, 78] if rng.random() < .5 else [282, 78, 282, 78, 282]
@@ -79,7 +78,9 @@ def _cards(layout, n, rng):
     return C, ex
 
 def build(b, st, seed):
-    from . import render
+    from . import render, looks, scene as scn
+    from PIL import Image, ImageDraw
+    probe = ImageDraw.Draw(Image.new('RGB', (8, 8))); ff_ = looks.pick(b['id'], [])['font']
     rng = random.Random(seed); n = len(b['texts']); layout = b['layout']
     order = sorted(b['texts'], key=lambda o: o['beat'])
     C, ex = _cards(layout, n, rng); els = []
@@ -114,6 +115,7 @@ def build(b, st, seed):
         els.append(dict(type='ring', x=rx, y=ry, r=rr, value=.75, color='acc', stroke='glow', beat=beats[0], anim='draw', dur=.9))
         els.append(dict(type='icon', name=b['icons'][0], x=rx, y=ry, k=1.3, color='acc', beat=beats[0], anim='pop', **({'loop': st['loop']} if st['loop'] != 'none' else {})))
         for k, (x, y, w, h, _) in enumerate(C):
+            if n > 3 and k > 1: break
             cx, cy = x + w / 2, y + h / 2; dx, dy = rx - cx, ry - cy; d = math.hypot(dx, dy) or 1
             # from the ring edge to the card edge along the centre line
             ta = min((w / 2 + 4) / abs(dx) if dx else 9e9, (h / 2 + 4) / abs(dy) if dy else 9e9)
@@ -141,10 +143,16 @@ def build(b, st, seed):
             tx, anchor, mw = x + 58, 'lm', w - 58 - 14
         else:
             tx, anchor, mw = x + w / 2, 'mm', w - 24
-            if layout in ('before-after', 'curve-with-ball', 'radial') and h >= 70:
+            if h >= 100:
                 els.append(dict(type='icon', name=st['card_icons'][k], x=round(x + w / 2), y=y + 19, k=.8, color='acc', beat=bt, anim='pop', **({'loop': st['loop']} if st['loop'] != 'none' else {})))
-        ty = (y + h / 2 - (6 if h >= 70 else 0)) if ic else ((y + 36 + y + h - 6) / 2 if h >= 70 else y + h / 2)
-        els.append(dict(type='text', t=o['t'].strip(), x=round(tx), y=round(ty), size=13 if ic else 11, w=600, maxw=round(mw), anchor=anchor, color='txt', beat=bt, anim=an if an != 'slide-left' else 'rise'))
+        ty = (y + h / 2 - (6 if h >= 70 else 0)) if ic else ((y + 36 + y + h - 6) / 2 if h >= 100 else y + h / 2)
+        avail = (h - 16) if ic else (h - 42 if h >= 100 else h - 12)
+        sz = None
+        for cand in ((13, 12, 11, 10.5) if ic else (12, 11, 10.5, 10)):
+            ln = render.wrap(probe, o['t'].strip(), scn.font(ff_, cand, 600), mw)
+            if len(ln) <= 3 and len(ln) * cand * 1.25 <= avail: sz = cand; break
+        assert sz, 'text %r does not fit its card (%d lines) in layout %s: card too small' % (o['t'][:30], len(ln), layout)
+        els.append(dict(type='text', t=o['t'].strip(), x=round(tx), y=round(ty), size=sz, w=600, maxw=round(mw), anchor=anchor, color='txt', beat=bt, anim=an if an != 'slide-left' else 'rise'))
         if h >= 76 and ic: els.append(dict(type='bar', x=x + 58, y=y + h - 14, w=w - 58 - 16, h=5, value=round((k + 1) / n, 2), fill='acc', stroke='glow', beat=bt, anim='draw'))
     # moving ball hops from card to card
     if layout in ('curve-with-ball', 'stack-and-search'):  # only where the ball's path cannot cross text

@@ -2,14 +2,14 @@ import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from PIL import Image
 from pipeline import skeleton, brief, render, looks, make, richness
-T = ["Learns from labeled examples", "Maps inputs to outputs", "Predicts unknown inputs", "Improves with feedback", "Works at scale"]
+T = ["Derive meaningful information from visual inputs", "Algorithms identify common patterns in images", "Accurately detect elements in new images", "Mimic the human brain's ability", "Extends capabilities to specific domains"]
 ICONS = ['brain', 'database', 'target']
 ICONS = [i for i in ICONS if i in make.ICONSET()] or ['sparkles']
 rows = []; bad = 0
 for layout in brief.LAYOUTS:
     for n, nb in ((3, 3), (4, 4), (5, 4)):
         bt = [0, 1, 2, 3, 3][:n] if nb == 4 else [0, 1, 2]
-        b = dict(layout=layout, beats=nb, icons=ICONS, texts=[dict(t=T[i], quote_id=0, beat=bt[i]) for i in range(n)])
+        b = dict(id='t-%s-%d' % (layout, n), layout=layout, beats=nb, icons=ICONS, texts=[dict(t=T[i], quote_id=0, beat=bt[i]) for i in range(n)])
         st = dict(card_icons=[ICONS[i % len(ICONS)] for i in range(n)], card_fill='panel', card_stroke='acc', anim='rise', connector='arrow', loop='pulse', accent='sparks', ball='acc', camera=.04)
         assert not skeleton.check_style(st, b)
         spec = dict(id='t-%s-%d' % (layout, n), template='scene', beats=nb, hook=['A question?', 'An answer.'], title='Title', subtitle='Sub', closing='Closing line.', source_name='s', source_url='https://x.y', must_contain=[], yt_title='x', description='x', hashtags=['#a', '#b', '#c'], items=[])
