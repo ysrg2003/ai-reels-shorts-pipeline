@@ -96,7 +96,7 @@ def norm(spec, idea=None):
     except Exception: pass
     if idea and not spec.get('source_url'): spec['source_url'] = idea['source_url']
     return spec
-def used_layouts(q): return [x.get('layout', '') for x in q[-3:] if isinstance(x, dict)] or ['none']
+def used_layouts(q): return [x.get('layout', '') for x in q[-(2 if brief.HERO else 3):] if isinstance(x, dict)] or ['none']
 def icons():
     try:
         from . import render
@@ -153,7 +153,7 @@ def main():
             if bf and SK:
                 from . import skeleton
                 try:
-                    st = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_style', system_prompt=skeleton.STYLE_SYSTEM,
+                    st = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_style', system_prompt=skeleton.style_system(),
                                               user_prompt=skeleton.style_prompt(bf) + (('Previous style was rejected by code: ' + err) if err else ''))
                 except AllProvidersFailed as e: print('router failed (style):', str(e)[:160]); err = 'provider error'; continue
                 se = skeleton.check_style(st, bf)

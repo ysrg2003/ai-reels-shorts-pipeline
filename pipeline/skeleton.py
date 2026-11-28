@@ -1,7 +1,10 @@
 """Layout skeletons: CODE places every card, connector, marker and ball so the 370 px content area is always filled and nothing overlaps.
 The model (stage 2) chooses only the per-video style inside the skeleton: which icon sits on which card, colours, entrance animation, connector style, loop motion, accent, camera.
 Geometry is jittered from a seed (card widths, side, row heights), so skeletons differ per video and per attempt. Brief texts are placed verbatim."""
-import json, random, math
+import json, os, random, math
+HEROZ = os.environ.get("HERO_ZONE", "1") == "1"
+HERO_BOX = (22, 164, 316, 120)   # x, y, w, h of the text-free illustration zone; cards use y300..504 when it is on
+HERO_Y0 = 294
 
 Y0, Y1 = 164, 504            # usable band inside the safe area y158..528
 FILLS = ('panel', 'glow'); STROKES = ('acc', 'acc_soft', 'glow', 'sub')
@@ -9,7 +12,7 @@ ANIMS = ('rise', 'pop', 'slide-left', 'fade'); CONNS = ('arrow', 'dash', 'curve'
 MOTIFS = ('bars', 'dots', 'wave', 'nodes', 'ring', 'none')
 ACCENTS = ('sparks', 'none'); BALLS = ('acc', 'txt')
 
-STYLE_SYSTEM = """STAGE 2 of 2: choose the STYLE of a scene whose geometry is already fixed by code. You do not place anything; you only choose from these closed lists. Return ONE JSON object, nothing else.
+_STYLE_BASE = """STAGE 2 of 2: choose the STYLE of a scene whose geometry is already fixed by code. You do not place anything; you only choose from these closed lists. Return ONE JSON object, nothing else.
 Keys (all validated by code):
 - "card_icons": a list with exactly N icon names, one per card in order, each chosen from the brief icons, picking the icon that best matches that card's text.
 - "card_motifs": a list with exactly N small drawn diagrams, one per card, each one of %s (bars = comparison or growth, dots = data points or a grid, wave = a signal or sequence, nodes = a network or connections, ring = a share or progress, none). Pick what illustrates that card's text; wide cards show it, narrow cards ignore it.
@@ -20,10 +23,90 @@ Keys (all validated by code):
 - "camera": slow zoom, a number from 0 to 0.04.
 Choose a coherent look that fits the topic and differs from a plain default; every value must come from the lists. Nothing else is allowed in the JSON.""" % (MOTIFS, FILLS, STROKES, ANIMS, CONNS, LOOPS, ACCENTS, BALLS)
 
+
+HERO_TYPES = ('line', 'circle', 'rect', 'ring', 'icon', 'bar', 'ball', 'sparks', 'stack')
+HERO_RULES = """HERO RULES (checked by code; a hero that breaks one is rejected with the exact reason):
+"hero" = {"elements": [6 to 16 elements]}. The box is 316 x 120; every shape must lie fully inside it with 4 px to spare (no text at all: the words are in the cards). Each element: "type" in %s, "beat" (integer 0..beats-1, when it appears; at least two elements on beat 0 and use every beat), optional "anim" (fade|rise|slide-left|slide-right|pop|draw|type), "dur", "delay", "loop" (pulse|float). Colours are names only: acc, acc_soft, txt, sub, glow, panel, base.
+Shapes: line {pts:[[x,y]...2-12], smooth (true = curve), sw 2-6, color, dash, arrow} (anim draw draws it over time); circle {x,y,r,fill or stroke}; rect {x,y,w,h,r,fill,stroke} (top-left corner); ring {x,y,r,value 0-1,color,stroke}; icon {name from the brief icons, x,y centre, k scale 0.6-1.6, color}; bar {x,y,w,h,value 0-1}; ball {pts (a path), smooth, at:[beats, 2-5 integers], r 4-12, color} (a ball that moves along the path); sparks {x,y,n,spread}; stack {x,y,w,h,n 2-5} (documents).
+Draw a picture that EXPLAINS this topic, not a decoration: use at least 3 different shape types and at least one motion (a line that draws, a ball that moves, a loop). Think of a visual metaphor: a curve with a ball rolling down for learning by iteration; small pills or tokens in a row feeding into a circle; a stack of documents with a lens; a ring that fills for a share; bars that grow for volume; nodes joined by lines for a network; a shield or lock icon over a frame for protection. Keep it uncluttered and centred; shapes may overlap in a meaningful way (a lens over a stack) but keep at least 8 px between separate things.
+Examples (coordinates inside the box; "ICON" stands for one of your brief icons):
+%s""" % (HERO_TYPES, "\n".join(json.dumps(x, separators=(',', ':')) for x in [
+ {"elements": [{"type": "line", "pts": [[16, 24], [70, 64], [130, 100], [190, 104], [250, 92], [300, 56]], "smooth": True, "sw": 4, "color": "acc_soft", "beat": 0, "anim": "draw", "dur": .9}, {"type": "ball", "pts": [[30, 34], [75, 68], [135, 98], [190, 104]], "smooth": True, "at": [0, 1, 2], "r": 8, "beat": 0}, {"type": "circle", "x": 190, "y": 102, "r": 10, "stroke": "acc", "beat": 2, "anim": "pop"}, {"type": "sparks", "x": 190, "y": 86, "n": 8, "spread": 18, "beat": 2}, {"type": "icon", "name": "ICON", "x": 270, "y": 30, "k": 1.0, "color": "acc", "beat": 1, "anim": "pop", "loop": "float"}, {"type": "bar", "x": 16, "y": 112, "w": 100, "h": 4, "value": .7, "beat": 1, "anim": "draw"}]},
+ {"elements": [{"type": "rect", "x": 14, "y": 18, "w": 60, "h": 26, "r": 13, "fill": "panel", "stroke": "acc", "beat": 0, "anim": "pop"}, {"type": "rect", "x": 82, "y": 18, "w": 44, "h": 26, "r": 13, "fill": "panel", "stroke": "acc", "beat": 0, "anim": "pop", "delay": .1}, {"type": "rect", "x": 134, "y": 18, "w": 72, "h": 26, "r": 13, "fill": "panel", "stroke": "acc", "beat": 1, "anim": "pop"}, {"type": "rect", "x": 40, "y": 60, "w": 54, "h": 26, "r": 13, "fill": "panel", "stroke": "acc_soft", "beat": 1, "anim": "pop", "delay": .1}, {"type": "line", "pts": [[214, 31], [240, 31], [240, 70], [258, 70]], "sw": 3, "color": "acc", "arrow": True, "beat": 2, "anim": "draw"}, {"type": "circle", "x": 284, "y": 70, "r": 24, "fill": "panel", "stroke": "acc", "beat": 2, "anim": "pop"}, {"type": "icon", "name": "ICON", "x": 284, "y": 70, "k": .9, "color": "acc", "beat": 2, "anim": "pop", "loop": "pulse"}]},
+ {"elements": [{"type": "stack", "x": 20, "y": 14, "w": 70, "h": 70, "n": 4, "fill": "panel", "stroke": "acc_soft", "beat": 0, "anim": "rise"}, {"type": "circle", "x": 128, "y": 80, "r": 22, "stroke": "acc", "beat": 0, "anim": "pop"}, {"type": "line", "pts": [[144, 96], [158, 108]], "sw": 5, "color": "acc", "beat": 1, "anim": "draw", "dur": .4}, {"type": "icon", "name": "ICON", "x": 128, "y": 80, "k": .7, "color": "acc", "beat": 1, "anim": "pop"}, {"type": "line", "pts": [[160, 60], [215, 40]], "sw": 2, "color": "acc_soft", "arrow": True, "beat": 2, "anim": "draw"}, {"type": "circle", "x": 240, "y": 36, "r": 12, "fill": "acc", "beat": 2, "anim": "pop"}, {"type": "circle", "x": 270, "y": 76, "r": 8, "fill": "acc_soft", "beat": 2, "anim": "pop", "delay": .1}, {"type": "circle", "x": 224, "y": 90, "r": 6, "fill": "acc_soft", "beat": 2, "anim": "pop", "delay": .2}]}]))
+
+def check_hero(h, b):
+    e = []; W, H = HERO_BOX[2], HERO_BOX[3]; M = 4; nb = b['beats']
+    if not (isinstance(h, dict) and isinstance(h.get('elements'), list) and 6 <= len(h['elements']) <= 16): return ['hero must be {"elements": [6 to 16 elements]}']
+    from . import scene as scn
+    kinds = set(); motion = False; beats = set()
+    def inside(x0, y0, x1, y1): return x0 >= M and y0 >= M and x1 <= W - M and y1 <= H - M
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    for i, el in enumerate(h['elements']):
+        tag = 'hero element %d' % i
+        if not isinstance(el, dict) or el.get('type') not in HERO_TYPES: e.append('%s: type must be one of %s' % (tag, HERO_TYPES)); continue
+        t = el['type']; kinds.add(t)
+        bt = el.get('beat', 0)
+        if not (isinstance(bt, int) and not isinstance(bt, bool) and 0 <= bt < nb): e.append('%s: beat must be an integer 0..%d' % (tag, nb - 1)); continue
+        beats.add(bt)
+        if el.get('anim') is not None and el['anim'] not in scn.ANIMS: e.append('%s: anim must be one of %s' % (tag, scn.ANIMS))
+        if el.get('loop') is not None and el['loop'] not in scn.LOOPS: e.append('%s: loop must be one of %s' % (tag, scn.LOOPS))
+        for k in ('color', 'fill', 'stroke'):
+            if el.get(k) is not None and el[k] not in scn.COLORS: e.append('%s: %s must be one of %s' % (tag, k, scn.COLORS))
+        if el.get('anim') == 'draw' or el.get('loop') or t == 'ball': motion = True
+        try:
+            if t in ('circle', 'ring'):
+                x, y, r = el['x'], el['y'], el['r']
+                if not all(num(v) for v in (x, y, r)) or not 2 <= r <= 60 or not inside(x - r, y - r, x + r, y + r): e.append('%s (%s) must be inside the box: x,y,r numbers, r 2-60, the whole circle within 4..%d x 4..%d' % (tag, t, W - M, H - M))
+                if t == 'ring' and not (num(el.get('value', 1)) and 0 <= el.get('value', 1) <= 1): e.append('%s: ring value 0..1' % tag)
+            elif t in ('rect', 'bar'):
+                x, y, w, hh = el['x'], el['y'], el['w'], el['h']
+                if not all(num(v) for v in (x, y, w, hh)) or w < 3 or hh < 3 or not inside(x, y, x + w, y + hh): e.append('%s (%s) must be inside the box: x,y,w,h numbers (w,h >= 3), within 4..%d x 4..%d' % (tag, t, W - M, H - M))
+                if t == 'bar' and not (num(el.get('value', 1)) and 0 <= el.get('value', 1) <= 1): e.append('%s: bar value 0..1' % tag)
+            elif t == 'stack':
+                x, y, w, hh, n = el['x'], el['y'], el['w'], el['h'], el.get('n', 3)
+                if not all(num(v) for v in (x, y, w, hh, n)) or not 2 <= n <= 5 or not inside(x, y, x + w + (int(n) - 1) * 9, y + hh + (int(n) - 1) * 7): e.append('%s (stack) must be inside the box including its offset copies (+9 px right and +7 px down per extra document)' % tag)
+            elif t == 'icon':
+                x, y, k = el['x'], el['y'], el.get('k', 1)
+                if el.get('name') not in b['icons']: e.append('%s: icon name must be one of the brief icons %s' % (tag, b['icons']))
+                if not all(num(v) for v in (x, y, k)) or not .6 <= k <= 1.6 or not inside(x - 17 * k, y - 17 * k, x + 17 * k, y + 17 * k): e.append('%s (icon) must be inside the box: k 0.6-1.6, icon is 34*k px wide' % tag)
+            elif t == 'sparks':
+                x, y, sp = el['x'], el['y'], el.get('spread', 30)
+                if not all(num(v) for v in (x, y, sp)) or not inside(x - sp - 4, y - sp - 4, x + sp + 4, y + sp + 4): e.append('%s (sparks) must be inside the box including its spread' % tag)
+            elif t in ('line', 'ball'):
+                pts = el['pts']
+                if not (isinstance(pts, list) and 2 <= len(pts) <= 12 and all(isinstance(q, list) and len(q) == 2 and num(q[0]) and num(q[1]) for q in pts)): e.append('%s (%s): pts must be 2-12 [x,y] pairs' % (tag, t)); continue
+                if not all(inside(q[0], q[1], q[0], q[1]) for q in pts): e.append('%s (%s): every point must be inside 4..%d x 4..%d' % (tag, t, W - M, H - M))
+                if t == 'ball':
+                    at = el.get('at')
+                    if not (isinstance(at, list) and 2 <= len(at) <= 5 and all(isinstance(a, int) and 0 <= a < nb for a in at)): e.append('%s (ball): at must list 2-5 beat numbers' % tag)
+                    if not (num(el.get('r', 8)) and 4 <= el.get('r', 8) <= 12): e.append('%s (ball): r 4-12' % tag)
+        except KeyError as ex: e.append('%s (%s): missing field %s' % (tag, t, ex))
+    if len(kinds) < 3: e.append('hero needs at least 3 different shape types (has %d)' % len(kinds))
+    if not motion: e.append('hero needs at least one motion: a line with anim draw, a ball, or a loop')
+    if sum(1 for el in h['elements'] if isinstance(el, dict) and el.get('beat', 0) == 0) < 2: e.append('at least two hero elements must be on beat 0')
+    if beats != set(range(nb)): e.append('use every beat 0..%d in the hero (used %s)' % (nb - 1, sorted(beats)))
+    return e[:6]
+
+def hero_elements(h):
+    """Absolute scene elements for the zone: a panel behind, then the model's drawing offset into the box."""
+    ox, oy, W, H = HERO_BOX; out = [dict(type='rect', x=ox, y=oy, w=W, h=H, r=12, fill='panel', stroke='glow', beat=0, anim='fade')]
+    for el in h['elements']:
+        el = json.loads(json.dumps(el))
+        if 'pts' in el: el['pts'] = [[round(q[0] + ox, 1), round(q[1] + oy, 1)] for q in el['pts']]
+        else:
+            el['x'] = round(el['x'] + ox, 1); el['y'] = round(el['y'] + oy, 1)
+        out.append(el)
+    return out
+
+def style_system():
+    if not HEROZ: return _STYLE_BASE
+    return _STYLE_BASE.replace('Nothing else is allowed in the JSON.', '- "hero": the picture of THIS topic, drawn by you inside a box 316 wide and 120 tall (coordinates are inside the box: x 0..316, y 0..120). See HERO RULES below.\nNothing else is allowed in the JSON.\n\n') + HERO_RULES
+
 def style_prompt(b):
     n = len(b['texts'])
     cards = [o['t'] for o in sorted(b['texts'], key=lambda o: o['beat'])]
-    return 'Layout (fixed by code): %s. N = %d cards in order: %s. Brief icons: %s.\n' % (b['layout'], n, json.dumps(cards), json.dumps(b['icons']))
+    return 'Layout (fixed by code): %s. N = %d cards in order: %s. Brief icons: %s. Topic title: %s; hero beats: use beats 0..%d.\n' % (b['layout'], n, json.dumps(cards), json.dumps(b['icons']), b.get('title', ''), b['beats'] - 1)
 
 def check_style(s, b):
     e = []; n = len(b['texts'])
@@ -34,6 +117,7 @@ def check_style(s, b):
     if not (isinstance(cm, list) and len(cm) == n and all(m in MOTIFS for m in cm)): e.append('card_motifs must be a list of exactly %d values from %s; you gave %s' % (n, MOTIFS, json.dumps(cm)[:80]))
     for k, allowed in (('card_fill', FILLS), ('card_stroke', STROKES), ('anim', ANIMS), ('connector', CONNS), ('loop', LOOPS), ('accent', ACCENTS), ('ball', BALLS)):
         if s.get(k) not in allowed: e.append('%s must be one of %s; you gave %s' % (k, allowed, json.dumps(s.get(k))[:30]))
+    if HEROZ: e += check_hero(s.get('hero'), b)
     c = s.get('camera')
     if not (isinstance(c, (int, float)) and not isinstance(c, bool) and 0 <= c <= .04): e.append('camera must be a number 0..0.04')
     return e
@@ -62,6 +146,7 @@ def motif(kind, x, y, w, h, bt, rng):
     return E
 
 def _rows(n, weights, gap=22):
+    if HEROZ: gap = min(gap, 10)
     tot = Y1 - Y0 - gap * (len(weights) - 1); sw = sum(weights); y = Y0; out = []
     for w in weights:
         h = tot * w / sw; out.append((y, h)); y += h + gap
@@ -110,7 +195,12 @@ def build(b, st, seed):
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8))); ff_ = looks.pick(b['id'], [])['font']
     rng = random.Random(seed); n = len(b['texts']); layout = b['layout']
     order = sorted(b['texts'], key=lambda o: o['beat'])
-    C, ex = _cards(layout, n, rng); els = []
+    global Y0
+    y0_save = Y0
+    if HEROZ: Y0 = HERO_Y0
+    try: C, ex = _cards(layout, n, rng)
+    finally: Y0 = y0_save
+    els = hero_elements(st['hero']) if HEROZ else []
     K = 316 / 332.0; mx = lambda x: 22 + (x - 14) * K   # keep 22 px side margins so the slow zoom never touches the edge
     C = [(mx(x), y, w * K, h, ic) for (x, y, w, h, ic) in C]
     if 'stack' in ex: a, b_, c, d = ex['stack']; ex['stack'] = (mx(a), b_, c * K, d)
@@ -185,14 +275,14 @@ def build(b, st, seed):
             if h >= 100:
                 els.append(dict(type='icon', name=st['card_icons'][k], x=round(x + w / 2), y=y + 19, k=.8, color='acc', beat=bt, anim='pop', **({'loop': st['loop']} if st['loop'] != 'none' else {})))
         ty = (y + h / 2 - (6 if h >= 70 else 0)) if ic else ((y + 36 + y + h - 6 - (36 if mot else 0)) / 2 if h >= 100 else y + h / 2)
-        avail = (h - 16) if ic else ((h - 42 - (36 if mot else 0)) if h >= 100 else h - 12)
+        avail = (h - 10) if ic else ((h - 42 - (36 if mot else 0)) if h >= 100 else h - 10)
         sz = None
-        for cand in ((13, 12, 11, 10.5) if ic else (12, 11, 10.5, 10)):
+        for cand in ((13, 12, 11, 10.5, 10) if ic else (12, 11, 10.5, 10)):
             ln = render.wrap(probe, o['t'].strip(), scn.font(ff_, cand, 600), mw)
             if len(ln) <= 3 and len(ln) * cand * 1.25 <= avail: sz = cand; break
         if not sz and mot:  # no room beside the diagram: drop the diagram on this card, give the text the full width
-            mot = None; mw = (w - 58 - 14) if ic else (w - 24); avail = (h - 16) if ic else ((h - 42) if h >= 100 else h - 12)
-            for cand in ((13, 12, 11, 10.5) if ic else (12, 11, 10.5, 10)):
+            mot = None; mw = (w - 58 - 14) if ic else (w - 24); avail = (h - 10) if ic else ((h - 42) if h >= 100 else h - 10)
+            for cand in ((13, 12, 11, 10.5, 10) if ic else (12, 11, 10.5, 10)):
                 ln = render.wrap(probe, o['t'].strip(), scn.font(ff_, cand, 600), mw)
                 if len(ln) <= 3 and len(ln) * cand * 1.25 <= avail: sz = cand; break
         assert sz, 'text %r does not fit its card (%d lines) in layout %s: card too small' % (o['t'][:30], len(ln), layout)

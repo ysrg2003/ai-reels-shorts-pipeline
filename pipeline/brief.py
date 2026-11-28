@@ -1,10 +1,20 @@
 """Locked per-video brief: stage 1 of drafting. The model fills ONLY constrained fields (quote ids, layout name, beat plan, short texts tied to quotes, icon names).
 Code validates the brief BEFORE any scene is drawn. Stage 2 (the scene) may then only use the brief's texts verbatim, its beats, its layout and its icons.
 ENFORCED = checked by code below. Everything else in the prompts is only requested."""
-import json, re
+import json, os, re
 from . import sourcecheck
 
-LAYOUTS = ('vertical-flow', 'side-by-side-then-result', 'curve-with-ball', 'radial', 'stack-and-search', 'before-after')
+HERO = os.environ.get('HERO_ZONE', '1') == '1'   # illustration zone on top: only the row-based layouts fit under it, max 4 texts
+LAYOUTS = ('vertical-flow', 'side-by-side-then-result', 'before-after') if HERO else ('vertical-flow', 'side-by-side-then-result', 'curve-with-ball', 'radial', 'stack-and-search', 'before-after')
+MAXT = 4 if HERO else 5
+def stem_in(w, qw):
+    """A word counts as in the quote if it is there, differs by a plural s, or shares a stem (conversation / converse, increase / increasing)."""
+    if w in qw or w.rstrip('s') in qw or (w + 's') in qw: return True
+    for q in qw:
+        k = 0
+        while k < min(len(w), len(q)) and w[k] == q[k]: k += 1
+        if k >= 5 and k >= .7 * min(len(w), len(q)): return True
+    return False
 STOP = set('the a an and or of to in on for with from is are was were be been that this it its as by at into than then can will not no more most each any all one two use used using also which their there these those have has had how what why when who you your they them our we'.split())
 
 def words(t): return [w for w in re.findall(r"[a-z0-9']+", sourcecheck.norm(t)) if w not in STOP and len(w) > 2]
@@ -15,7 +25,7 @@ Fields (every one is validated by code):
 - "quote_ids": 2-4 sentence numbers from the SOURCE SENTENCES list (integers).
 - "layout": exactly one of %s.
 - "beats": 3 or 4 (integer).
-- "texts": a list of 3-5 on-screen texts, each {"t": 2-7 words, "quote_id": one of your quote_ids, "beat": integer 0..beats-1}. Every word of substance in "t" must come from that quoted sentence (paraphrase only by shortening; no new facts, no numbers that are not in the quote). At most 2 texts per beat; beat 0 must have at least 1.
+- "texts": a list of 3-4 on-screen texts, each {"t": 2-7 words, "quote_id": one of your quote_ids, "beat": integer 0..beats-1}. Every word of substance in "t" must come from that quoted sentence (paraphrase only by shortening; no new facts, no numbers that are not in the quote). At most 2 texts per beat; beat 0 must have at least 1.
 - "icons": 1-3 icon names from this list only: {ICONS}.
 - "hook": exactly 2 lines, each 3-26 characters (a curious question or claim).
 - "title": at most 24 characters. "subtitle": at most 32 characters. "closing": a one-line takeaway, at most 70 characters, supported by a quote.
@@ -34,7 +44,7 @@ def check(b, sents, iconset):
     nb = b.get('beats')
     if nb not in (3, 4): errs.append('beats must be 3 or 4'); nb = 3
     tx = b.get('texts')
-    if not (isinstance(tx, list) and 3 <= len(tx) <= 5): errs.append('texts must be a list of 3-5 items'); tx = []
+    if not (isinstance(tx, list) and 3 <= len(tx) <= MAXT): errs.append('texts must be a list of 3-%d items' % MAXT); tx = []
     per = {}
     for k, o in enumerate(tx):
         if not (isinstance(o, dict) and isinstance(o.get('t'), str)): errs.append('texts[%d] must be {t, quote_id, beat}' % k); continue
@@ -44,7 +54,7 @@ def check(b, sents, iconset):
         if qi not in ids: errs.append('texts[%d] quote_id must be one of quote_ids %s' % (k, ids))
         else:
             qw = set(words(sents[qi])); tw = words(t)
-            miss = [w for w in tw if w not in qw and w.rstrip('s') not in qw and (w + 's') not in qw]
+            miss = [w for w in tw if not stem_in(w, qw)]
             if tw and len(miss) / len(tw) > .34: errs.append('texts[%d] %r uses words not in quote %d (%s): shorten using the quote words' % (k, t[:30], qi, ', '.join(miss[:4])))
             for x in nums(t):
                 if x not in sents[qi]: errs.append('texts[%d] number %s is not in quote %d' % (k, x, qi))
@@ -61,7 +71,7 @@ def check(b, sents, iconset):
     if not (isinstance(b.get('description'), str) and 10 <= len(b['description']) <= 300): errs.append('description must be 10-300 characters')
     if isinstance(b.get('closing'), str) and ids:
         cw = words(b['closing']); qw = set(sum((words(sents[i]) for i in ids), []))
-        miss = [w for w in cw if w not in qw and w.rstrip('s') not in qw and (w + 's') not in qw]
+        miss = [w for w in cw if not stem_in(w, qw)]
         if cw and len(miss) / len(cw) > .4: errs.append('closing uses words not in your quotes (%s)' % ', '.join(miss[:4]))
         for x in nums(b['closing']):
             if not any(x in sents[i] for i in ids): errs.append('closing number %s is not in the quotes' % x)

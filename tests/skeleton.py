@@ -5,14 +5,21 @@ from pipeline import skeleton, brief, render, looks, make, richness
 T = ["Derive meaningful information from visual inputs", "Algorithms identify common patterns in images", "Accurately detect elements in new images", "Mimic the human brain's ability", "Extends capabilities to specific domains"]
 ICONS = ['brain', 'database', 'target']
 ICONS = [i for i in ICONS if i in make.ICONSET()] or ['sparkles']
+import re
+ex = skeleton.HERO_RULES.split('%s' % 'Examples (coordinates inside the box; "ICON" stands for one of your brief icons):')[1].strip().split('\n')
+HEROES = [json.loads(x.replace('"ICON"', '"%s"' % ICONS[0])) for x in ex]
 rows = []; bad = 0
 for layout in brief.LAYOUTS:
-    for n, nb in ((3, 3), (4, 4), (5, 4)):
+    for n, nb in ((3, 3), (4, 4), (4, 3)):
         if layout == 'curve-with-ball' and n < 4: continue
-        bt = [0, 1, 2, 3, 3][:n] if nb == 4 else [0, 1, 2]
+        bt = [0, 1, 2, 3, 3][:n] if nb == 4 else [0, 1, 2, 2][:n]
         b = dict(id='t-%s-%d' % (layout, n), layout=layout, beats=nb, icons=ICONS, texts=[dict(t=T[i], quote_id=0, beat=bt[i]) for i in range(n)])
         st = dict(card_icons=[ICONS[i % len(ICONS)] for i in range(n)], card_motifs=[['bars','dots','wave','nodes','ring'][i%5] for i in range(n)], card_fill='panel', card_stroke='acc', anim='rise', connector='arrow', loop='pulse', accent='sparks', ball='acc', camera=.04)
-        assert not skeleton.check_style(st, b)
+        hero = json.loads(json.dumps(HEROES[(len(rows)) % 3]))
+        if nb == 4: hero['elements'][-1]['beat'] = 3
+        st['hero'] = hero
+        errs = skeleton.check_style(st, b)
+        assert not errs, errs
         spec = dict(id='t-%s-%d' % (layout, n), template='scene', beats=nb, hook=['A question?', 'An answer.'], title='Title', subtitle='Sub', closing='Closing line.', source_name='s', source_url='https://x.y', must_contain=[], yt_title='x', description='x', hashtags=['#a', '#b', '#c'], items=[])
         spec['scene'] = skeleton.build(b, st, 7)
         try:
@@ -25,7 +32,7 @@ for layout in brief.LAYOUTS:
             rows.append(v.frame(tl['dur'] - .05).convert('RGB').resize((180, 320)))
         except AssertionError as e: bad += 1; print('%-28s n=%d VALIDATE FAIL %s' % (layout, n, str(e)[:160]))
 if rows:
-    W = 6; cols = 9; sheet = Image.new('RGB', (180 * 9, 320 * 2))
+    sheet = Image.new('RGB', (180 * 9, 320 * 2))
     for i, im in enumerate(rows[:18]): sheet.paste(im, ((i % 9) * 180, (i // 9) * 320))
     sheet.save('/downloads/skeleton-sheet.png')
 print('validate failures', bad)
