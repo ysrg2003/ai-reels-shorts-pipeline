@@ -7,6 +7,7 @@ ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/mac
 # Probed live through the router (README usage, explicit provider+model): these answered a JSON task in 1-6 s.
 # Avoided: google_gemini gemini-3.7-flash (hangs), gemini-3-flash (404), huggingface (needs pre-paid credits),
 # several openrouter ':free' slugs (now paid-only) and nvidia models past end of life.
+BRIEF = os.environ.get('LOCKED_BRIEF', '1') == '1'
 MODELS_ENV = os.environ.get('DRAFT_MODELS')
 CHAIN_MODE = os.environ.get('DRAFT_USE_CHAIN', '1') == '1'  # default: the router's own multi-key/model failover; no hand-rolled model list
 TARGET = int(os.environ.get('REVIEW_TARGET', '7')); FLOOR = int(os.environ.get('REVIEW_FLOOR', '6'))
@@ -94,6 +95,7 @@ def norm(spec, idea=None):
     except Exception: pass
     if idea and not spec.get('source_url'): spec['source_url'] = idea['source_url']
     return spec
+def used_layouts(q): return [x.get('layout', '') for x in q[-3:] if isinstance(x, dict)] or ['none']
 def icons():
     try:
         from . import render
@@ -120,9 +122,22 @@ def main():
     err = ''; best = (-1, None)
     sents = sentences(idea['source_url'])
     listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents))
+    bf = None
+    if BRIEF:
+        from . import brief
+        iset = make.ICONSET(); berr = ''
+        for ba in range(int(os.environ.get('BRIEF_ATTEMPTS', '6'))):
+            try:
+                b = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_brief', system_prompt=brief.PROMPT.replace('{ICONS}', icons()) % (brief.LAYOUTS,),
+                                         user_prompt='SOURCE SENTENCES:\n' + listing + '\nTopic: %s\nRecently used layouts (prefer another): %s\n%s' % (idea['topic'], ', '.join(used_layouts(q)), ('Previous brief was rejected by code: ' + berr) if berr else ''))
+            except AllProvidersFailed as e: print('router failed (brief):', str(e)[:160]); berr = 'provider error'; continue
+            berrs = brief.check(b, sents, iset)
+            if not berrs: bf = b; print('brief locked:', json.dumps({k: b[k] for k in ('layout', 'beats', 'quote_ids')}), [o['t'] for o in b['texts']]); break
+            berr = '; '.join(berrs)[:600]; print('brief attempt', ba + 1, 'rejected:', berr[:300])
+        if bf is None: print('no valid brief: nothing drawn'); router.close(); return 2
     try:
         for attempt in range(int(os.environ.get('DRAFT_ATTEMPTS', '10'))):
-            user = 'SOURCE SENTENCES (pick quote_ids from these, and only state facts they support):\n' + listing + '\nTopic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
+            user = (brief.lock_prompt(bf) if bf else '') + 'SOURCE SENTENCES (pick quote_ids from these, and only state facts they support):\n' + listing + '\nTopic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
             try:
                 pv, mdl = MODELS[attempt % len(MODELS)]
@@ -131,6 +146,9 @@ def main():
                                             system_prompt=SYSTEM.replace('{SCENES}', scene_examples()).replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
             except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
             spec['id'] = idea['id']
+            if bf:
+                for k in ('hook', 'title', 'subtitle', 'closing', 'yt_title', 'description', 'quote_ids'): spec[k] = bf[k]
+                spec['template'] = 'scene'; spec['layout'] = bf['layout']; spec.pop('items', None)
             try:
                 raw_ids = None
                 raw_ids = spec.get('quote_ids', spec.get('quote_id', spec.get('must_contain')))
@@ -147,6 +165,10 @@ def main():
                 assert len(spec['must_contain']) >= 2
             except Exception as e: err = 'quote_ids must be a JSON array of 2-4 sentence numbers from 0 to %d (got %r)' % (len(sents) - 1, str(raw_ids)[:80]); print('attempt', attempt + 1, 'rejected:', err[:150]); continue
             spec = norm(spec, idea)
+            if bf:
+                spec['beats'] = spec.get('beats') if isinstance(spec.get('beats'), int) else bf['beats']
+                ce = brief.conform(spec, bf)
+                if ce: err = 'scene departs from the locked brief: ' + '; '.join(ce); print('attempt', attempt + 1, 'rejected:', err[:300]); continue
             try:
                 assert spec['source_url'].startswith(ALLOWED), 'source not on allowlist'
                 make.validate(spec); err = '; '.join(sourcecheck.check(spec))
