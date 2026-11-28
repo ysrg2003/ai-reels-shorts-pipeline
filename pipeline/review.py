@@ -1,6 +1,6 @@
 """Visual review: render sample frames of a scene video and have a vision model (via ai-provider-router) score them.
 Geometric gates catch overlap and overflow; this catches 'legal but ugly or meaningless'. A failed review is fed back to the drafter."""
-import base64, io, json, re
+import base64, io, json, os, re
 from PIL import Image
 from . import render, looks
 
@@ -19,23 +19,26 @@ def sheet(spec, look_used=None):
     for i, im in enumerate(ims): out.paste(im, (3 + i * 276, 3))
     b = io.BytesIO(); out.save(b, 'PNG'); return base64.b64encode(b.getvalue()).decode(), out
 
-def review(router, spec, min_score=7):
+REVIEWERS = [('google_gemini', 'gemini-3.6-flash'), ('openrouter', 'google/gemma-4-31b-it:free'), ('google_gemini', 'gemini-3.5-flash'), ('nvidia', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning'), ('google_gemini', 'gemini-2.5-flash')]
+if os.environ.get('REVIEW_MODELS'): REVIEWERS = [tuple(x) for x in json.loads(os.environ['REVIEW_MODELS'])]
+def ask(router, spec, data, pv, mdl):
+    r = router.complete_auto(user_prompt=PROMPT % (spec.get('title') or spec.get('hook'), spec.get('topic') or spec.get('subtitle') or ''), output_type='text', operation='reels_visual_review',
+                             image_data=data, image_mime_type='image/png', provider=pv, model=mdl)
+    txt = next((r[k] for k in ('text', 'content', 'output', 'response', 'result') if isinstance(r.get(k), str) and r.get(k)), '') or json.dumps(r, default=str)
+    txt = txt.replace('\\"', '"').replace('\\n', ' ')
+    j = json.loads(re.search(r'\{[^{}]*"score"[^{}]*(?:\[[^\]]*\])?[^{}]*\}', txt, re.S).group(0))
+    return int(j['score']), [str(x)[:160] for x in j.get('issues', [])][:3]
+
+def review(router, spec, min_score=7, avoid=None):
     """Returns (ok, score, issues). If the review cannot run it returns (False, None, ...): a video is never accepted unreviewed."""
     try:
         data, im = sheet(spec); import os; os.makedirs('out', exist_ok=True); im.save('out/review-%s.png' % spec['id'])
-        r = None; errs = []
-        for mdl in ('gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.6-flash', 'gemini-2.5-flash-lite'):
-            try:
-                r = router.complete_auto(user_prompt=PROMPT % (spec.get('title') or spec.get('hook'), spec.get('topic') or spec.get('subtitle') or ''), output_type='text', operation='reels_visual_review',
-                                         image_data=data, image_mime_type='image/png', provider='google_gemini', model=mdl)
-                break
-            except Exception as e: errs.append('%s: %s' % (mdl, str(e)[:260].replace('\n', ' ')))
-        if r is None: raise RuntimeError(' | '.join(errs))
-        txt = next((r[k] for k in ('text', 'content', 'output', 'response', 'result') if isinstance(r.get(k), str) and r.get(k)), '') or json.dumps(r, default=str)
-        if not re.search(r'\{.*"score".*\}', txt, re.S): print('review raw keys:', list(r)[:8], txt[:300])
-        txt = txt.replace('\\"', '"').replace('\\n', ' ')
-        j = json.loads(re.search(r'\{[^{}]*"score"[^{}]*(?:\[[^\]]*\])?[^{}]*\}', txt, re.S).group(0))
-        score = int(j['score']); issues = [str(x)[:160] for x in j.get('issues', [])][:3]
+        errs = []; score = None
+        for pv, mdl in REVIEWERS:
+            if avoid and (pv, mdl) == tuple(avoid): continue
+            try: score, issues = ask(router, spec, data, pv, mdl); print('reviewed by', pv, mdl, score); break
+            except Exception as e: errs.append('%s: %s' % (mdl, str(e)[:200].replace('\n', ' ')))
+        if score is None: raise RuntimeError(' | '.join(errs))
         return score >= min_score, score, issues
     except Exception as e:
         print('visual review unavailable:', type(e).__name__, str(e)[:900]); return False, None, ['review unavailable']

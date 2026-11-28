@@ -7,8 +7,10 @@ ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/mac
 # Probed live through the router (README usage, explicit provider+model): these answered a JSON task in 1-6 s.
 # Avoided: google_gemini gemini-3.7-flash (hangs), gemini-3-flash (404), huggingface (needs pre-paid credits),
 # several openrouter ':free' slugs (now paid-only) and nvidia models past end of life.
+MODELS_ENV = os.environ.get('DRAFT_MODELS')
 TARGET = int(os.environ.get('REVIEW_TARGET', '9')); FLOOR = int(os.environ.get('REVIEW_FLOOR', '8'))
 MODELS = [('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-2.5-flash'), ('openrouter', 'google/gemma-4-31b-it:free'), ('google_gemini', 'gemini-2.5-flash-lite'), ('openrouter', 'openrouter/free'), ('nvidia', 'nvidia/nemotron-3-ultra-550b-a55b')]
+if MODELS_ENV: MODELS = [tuple(x) for x in json.loads(MODELS_ENV)]
 def scene_examples():
     L = json.load(open(ROOT + '/topics/scene_examples.json'))
     return json.dumps([{k: e[k] for k in ('hook', 'title', 'subtitle', 'beats', 'scene')} for e in L], separators=(',', ':'))
@@ -143,7 +145,7 @@ def main():
                 except Exception as e: err = 'render failed: %s: %s' % (type(e).__name__, str(e)[:150])
             if not err and spec.get('template') == 'scene' and os.environ.get('REVIEW', '1') == '1':
                 from . import review
-                ok, score, issues = review.review(router, spec, min_score=0)
+                ok, score, issues = review.review(router, spec, min_score=0, avoid=MODELS[attempt % len(MODELS)])
                 print('visual review', spec['id'], 'score', score, issues)
                 if score is None: err = 'visual review unavailable (not accepting an unreviewed video)'; print('attempt', attempt + 1, 'rejected:', err); continue
                 if score is not None and score > best[0]: best = (score, spec)

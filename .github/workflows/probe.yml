@@ -1,0 +1,42 @@
+name: Probe providers
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python -m pip install numpy pillow cairosvg
+      - run: python scripts/fetch_assets.py
+      - run: |
+          git clone --depth 1 https://github.com/ysrg2003/ai-provider-router.git ai-provider-router
+          python -m pip install ./ai-provider-router
+      - name: Reviewer calibration (approved-style scenes vs a deliberately weak one)
+        env:
+          AI_ROUTER_GEMINI_KEYS_JSON: ${{ secrets.AI_ROUTER_GEMINI_KEYS_JSON }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: timeout 1500 python -u -m pipeline.probe_review || echo "probe rc=$?"
+      - name: Drafter probe (one attempt each, same task, no review)
+        env:
+          AI_ROUTER_GEMINI_KEYS_JSON: ${{ secrets.AI_ROUTER_GEMINI_KEYS_JSON }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          REVIEW: '0'
+          DRAFT_ATTEMPTS: '1'
+        run: |
+          for m in '["nvidia","nvidia/nemotron-3-ultra-550b-a55b"]' '["openrouter","nvidia/nemotron-3-ultra-550b-a55b:free"]' '["openrouter","poolside/laguna-s-2.1:free"]' '["openrouter","cohere/north-mini-code:free"]' '["openrouter","google/gemma-4-31b-it:free"]' '["openrouter","nvidia/nemotron-3.5-lightning:free"]' '["openrouter","openrouter/free"]' '["google_gemini","gemini-3.6-flash"]' '["google_gemini","gemini-3.5-flash"]' '["google_gemini","gemini-2.5-flash"]' '["huggingface","openai/gpt-oss-120b:fastest"]'; do
+            for k in 1 2; do
+              echo '[]' > topics/queue.json; s=$(date +%s)
+              out=$(DRAFT_MODELS="[$m]" timeout 240 python -u -m pipeline.draft 2>&1 | grep -E "drafted \+|rejected|router failed" | head -2 | cut -c1-240); e=$(date +%s)
+              echo "DRAFTER $m try$k $((e-s))s :: ${out:-timeout/none}"
+            done
+          done
