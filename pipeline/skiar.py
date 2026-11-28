@@ -261,8 +261,11 @@ def frame(sp, t):
 def audio_wav(sp, path):
     spc = importlib.util.spec_from_file_location('audio', os.path.join(ROOT, 'pipeline', 'audio.py')); au = importlib.util.module_from_spec(spc); spc.loader.exec_module(au)
     au.D = os.path.join(ROOT, 'assets', 'fd'); ev = events(sp)
+    gk, pk = sp.get('groove', 'B'), sp.get('pitch', 'mid')
+    if sp.get('audio'):
+        from . import skiaudio; gk, pk = skiaudio.apply(au, sp['audio'])
     tl = dict(beat=.4, g16=.1, drop=ev['drop'], brk=3.0, items=ev['accents'], dur=10.0, char_times=ev['taps'])
-    return au.build(tl, sp.get('groove', 'B'), sp.get('pitch', 'mid'), path)
+    return au.build(tl, gk, pk, path)
 
 def render(sp, out, keyframes=()):
     wav = out + '.wav'; stats = audio_wav(sp, wav); tmp = out + '.v.mp4'
