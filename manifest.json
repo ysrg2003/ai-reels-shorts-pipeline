@@ -297,5 +297,51 @@
   "source_url": "https://aws.amazon.com/what-is/generative-ai/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-a-large-language-model",
+  "file": "out/what-is-a-large-language-model.mp4",
+  "duration_s": 13.75,
+  "yt_title": "What is a Large Language Model (LLM)?",
+  "description": "Discover how large deep learning models process vast data to generate natural human language content.\nSource: AWS, What is a Large Language Model? https://aws.amazon.com/what-is/large-language-model/\n#AI #LLM #Shorts",
+  "look": {
+   "palette": "slate",
+   "bg": "scan",
+   "font": "rubik",
+   "groove": "A",
+   "pitch": "high",
+   "bpm": 96
+  },
+  "audio": {
+   "events": 83,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/large-language-model/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-mlops",
+  "file": "out/what-is-mlops.mp4",
+  "duration_s": 11.786,
+  "yt_title": "What is MLOps? Machine Learning Operations Explained",
+  "description": "MLOps is a set of practices that automate and simplify machine learning workflows and deployments, standardizing processes across the lifecycle.\nSource: AWS, What is MLOps? https://aws.amazon.com/what-is/mlops/\n#AI #MLOps #Shorts",
+  "look": {
+   "palette": "violet",
+   "bg": "scan",
+   "font": "lexend",
+   "groove": "D",
+   "pitch": "mid",
+   "bpm": 112
+  },
+  "audio": {
+   "events": 87,
+   "grid_dev_ms": 0.071,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/mlops/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]

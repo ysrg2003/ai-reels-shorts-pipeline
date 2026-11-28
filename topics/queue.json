@@ -2353,5 +2353,352 @@
    "it can learn human language, programming languages, art, chemistry, biology, or any complex subject matter.",
    "it reuses what it knows to solve new problems."
   ]
+ },
+ {
+  "id": "what-is-a-large-language-model",
+  "hook": [
+   "What are LLMs?",
+   "Inside deep learning."
+  ],
+  "title": "Large Language Models",
+  "subtitle": "How AI understands language",
+  "icon": "brain",
+  "template": "scene",
+  "closing": "Large language models can perform completely different tasks.",
+  "source_name": "AWS, What is a Large Language Model?",
+  "source_url": "https://aws.amazon.com/what-is/large-language-model/",
+  "yt_title": "What is a Large Language Model (LLM)?",
+  "description": "Discover how large deep learning models process vast data to generate natural human language content.",
+  "hashtags": [
+   "#AI",
+   "#LLM",
+   "#Shorts"
+  ],
+  "scene": {
+   "camera": {
+    "push": 0.03
+   },
+   "elements": [
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 180,
+     "w": 140,
+     "h": 120,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 100,
+     "y": 215,
+     "k": 1.2,
+     "beat": 0,
+     "anim": "pop",
+     "color": "acc"
+    },
+    {
+     "type": "text",
+     "t": "large language models are deep learning models",
+     "x": 100,
+     "y": 260,
+     "size": 11,
+     "w": 120,
+     "maxw": 120,
+     "color": "txt",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 180,
+     "w": 140,
+     "h": 120,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 260,
+     "y": 215,
+     "k": 1.2,
+     "beat": 1,
+     "anim": "pop",
+     "color": "acc"
+    },
+    {
+     "type": "text",
+     "t": "one model can perform completely different tasks",
+     "x": 260,
+     "y": 260,
+     "size": 11,
+     "w": 120,
+     "maxw": 120,
+     "color": "txt",
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       100,
+       315
+      ],
+      [
+       180,
+       350
+      ],
+      [
+       260,
+       315
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc_soft",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 60,
+     "y": 380,
+     "w": 240,
+     "h": 100,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "sparkles",
+     "x": 95,
+     "y": 430,
+     "k": 1.1,
+     "beat": 2,
+     "anim": "pop",
+     "color": "acc"
+    },
+    {
+     "type": "text",
+     "t": "produce content based on input prompts",
+     "x": 200,
+     "y": 430,
+     "size": 12,
+     "w": 160,
+     "maxw": 160,
+     "color": "txt",
+     "beat": 2,
+     "anim": "fade"
+    },
+    {
+     "type": "sparks",
+     "x": 180,
+     "y": 430,
+     "n": 6,
+     "spread": 60,
+     "beat": 2
+    }
+   ]
+  },
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "route": "creative",
+  "layout": "side-by-side-then-result",
+  "must_contain": [
+   "large language models, also known as llms, are very large deep learning models that are pre-trained on vast amounts of data.",
+   "one model can perform completely different tasks such as answering questions, summarizing documents, translating languages and completing sentences.",
+   "llms can be used for generative ai (artificial intelligence) to produce content based on input prompts in human language."
+  ],
+  "beats": 3,
+  "items": []
+ },
+ {
+  "id": "what-is-mlops",
+  "hook": [
+   "What is MLOps?",
+   "Streamline AI workflows"
+  ],
+  "title": "Understanding MLOps",
+  "subtitle": "Practices for machine learning",
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "camera": {
+    "push": 0.03
+   },
+   "elements": [
+    {
+     "type": "rect",
+     "x": 45,
+     "y": 170,
+     "w": 270,
+     "h": 85,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "workflow",
+     "x": 75,
+     "y": 212,
+     "k": 1.1,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "automate and simplify workflows",
+     "x": 125,
+     "y": 212,
+     "size": 11,
+     "maxw": 170,
+     "color": "txt",
+     "beat": 0,
+     "anim": "fade",
+     "anchor": "lm"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       255
+      ],
+      [
+       180,
+       285
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 1,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "rect",
+     "x": 45,
+     "y": 290,
+     "w": 270,
+     "h": 85,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 75,
+     "y": 332,
+     "k": 1.1,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "unifies development with deployment",
+     "x": 125,
+     "y": 332,
+     "size": 11,
+     "maxw": 170,
+     "color": "txt",
+     "beat": 1,
+     "anim": "fade",
+     "anchor": "lm"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       375
+      ],
+      [
+       180,
+       405
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "rect",
+     "x": 45,
+     "y": 410,
+     "w": 270,
+     "h": 85,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "layers",
+     "x": 75,
+     "y": 452,
+     "k": 1.1,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "standardize processes across lifecycle",
+     "x": 125,
+     "y": 452,
+     "size": 11,
+     "maxw": 170,
+     "color": "txt",
+     "beat": 2,
+     "anim": "fade",
+     "anchor": "lm"
+    }
+   ]
+  },
+  "closing": "MLOps automates and simplifies machine learning workflows.",
+  "source_name": "AWS, What is MLOps?",
+  "source_url": "https://aws.amazon.com/what-is/mlops/",
+  "yt_title": "What is MLOps? Machine Learning Operations Explained",
+  "description": "MLOps is a set of practices that automate and simplify machine learning workflows and deployments, standardizing processes across the lifecycle.",
+  "hashtags": [
+   "#AI",
+   "#MLOps",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "route": "creative",
+  "layout": "vertical-flow",
+  "must_contain": [
+   "machine learning operations (mlops) are a set of practices that automate and simplify machine learning (ml) workflows and deployments.",
+   "mlops is an ml culture and practice that unifies ml application development (dev) with ml system deployment and operations (ops).",
+   "your organization can use mlops to automate and standardize processes across the ml lifecycle."
+  ],
+  "items": []
  }
 ]
