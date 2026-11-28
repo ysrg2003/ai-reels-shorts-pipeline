@@ -17,7 +17,7 @@ jobs:
       - run: python -m pip install numpy pillow cairosvg skia-python
       - run: python scripts/fetch_assets.py
       - run: |
-          git clone --depth 1 https://github.com/ysrg2003/ai-provider-router.git ai-provider-router
+          git clone https://github.com/ysrg2003/ai-provider-router.git ai-provider-router && git -C ai-provider-router checkout d67ed485039dfe79267f99afa4781a78754dd900
           python -m pip install ./ai-provider-router
       - name: Model-designed videos
         env:
