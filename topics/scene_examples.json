@@ -418,5 +418,330 @@
    "#x",
    "#Shorts"
   ]
+ },
+ {
+  "id": "ex-orbit",
+  "hook": [
+   "Why does it answer?",
+   "It scores options."
+  ],
+  "title": "Ranking answers",
+  "subtitle": "Many options, one pick",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.03
+   },
+   "elements": [
+    {
+     "type": "ring",
+     "x": 180,
+     "y": 300,
+     "r": 95,
+     "value": 1,
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.9
+    },
+    {
+     "type": "circle",
+     "x": 180,
+     "y": 300,
+     "r": 26,
+     "fill": "acc_soft",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 180,
+     "y": 300,
+     "k": 1.2,
+     "beat": 0,
+     "anim": "pop",
+     "color": "acc"
+    },
+    {
+     "type": "chip",
+     "t": "Option A",
+     "x": 85,
+     "y": 215,
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "chip",
+     "t": "Option B",
+     "x": 275,
+     "y": 215,
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.15
+    },
+    {
+     "type": "chip",
+     "t": "Option C",
+     "x": 85,
+     "y": 385,
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.3
+    },
+    {
+     "type": "chip",
+     "t": "Option D",
+     "x": 275,
+     "y": 385,
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.45
+    },
+    {
+     "type": "ball",
+     "pts": [
+      [
+       85,
+       235
+      ],
+      [
+       180,
+       300
+      ],
+      [
+       275,
+       235
+      ],
+      [
+       180,
+       300
+      ]
+     ],
+     "smooth": true,
+     "at": [
+      1,
+      2,
+      3
+     ],
+     "r": 8,
+     "beat": 1
+    },
+    {
+     "type": "text",
+     "t": "Each option gets a score",
+     "x": 180,
+     "y": 440,
+     "size": 12,
+     "color": "sub",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 60,
+     "y": 465,
+     "w": 240,
+     "h": 10,
+     "value": 0.85,
+     "beat": 3,
+     "anim": "draw",
+     "dur": 0.8
+    },
+    {
+     "type": "text",
+     "t": "Best score is the output",
+     "x": 180,
+     "y": 497,
+     "size": 12,
+     "color": "acc",
+     "beat": 3,
+     "anim": "pop"
+    },
+    {
+     "type": "sparks",
+     "x": 180,
+     "y": 300,
+     "n": 8,
+     "spread": 50,
+     "beat": 3
+    }
+   ]
+  },
+  "closing": "The highest score wins the answer.",
+  "source_name": "example",
+  "source_url": "https://example.invalid",
+  "must_contain": [],
+  "yt_title": "x",
+  "description": "x",
+  "hashtags": [
+   "#AI",
+   "#x",
+   "#Shorts"
+  ]
+ },
+ {
+  "id": "ex-stack",
+  "hook": [
+   "Where does it look?",
+   "In your files."
+  ],
+  "title": "Retrieval",
+  "subtitle": "Find, then answer",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "elements": [
+    {
+     "type": "stack",
+     "x": 40,
+     "y": 200,
+     "w": 100,
+     "h": 120,
+     "n": 4,
+     "beat": 0,
+     "anim": "slide-left"
+    },
+    {
+     "type": "text",
+     "t": "Your documents",
+     "x": 100,
+     "y": 345,
+     "size": 11,
+     "color": "sub",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       165,
+       260
+      ],
+      [
+       215,
+       260
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 1,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "rect",
+     "x": 225,
+     "y": 215,
+     "w": 100,
+     "h": 90,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "search",
+     "x": 275,
+     "y": 250,
+     "k": 1.2,
+     "beat": 1,
+     "anim": "pop",
+     "color": "acc"
+    },
+    {
+     "type": "text",
+     "t": "Search",
+     "x": 275,
+     "y": 285,
+     "size": 11,
+     "color": "txt",
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       275,
+       310
+      ],
+      [
+       275,
+       380
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "ball",
+     "pts": [
+      [
+       275,
+       312
+      ],
+      [
+       275,
+       378
+      ]
+     ],
+     "at": [
+      2,
+      3
+     ],
+     "r": 7,
+     "beat": 2
+    },
+    {
+     "type": "chip",
+     "t": "Top 3 passages",
+     "x": 275,
+     "y": 400,
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 40,
+     "y": 430,
+     "w": 280,
+     "h": 60,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 3,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Answer grounded in your files",
+     "x": 180,
+     "y": 460,
+     "size": 12,
+     "color": "txt",
+     "beat": 3,
+     "anim": "type"
+    }
+   ]
+  },
+  "closing": "It reads your documents first.",
+  "source_name": "example",
+  "source_url": "https://example.invalid",
+  "must_contain": [],
+  "yt_title": "x",
+  "description": "x",
+  "hashtags": [
+   "#AI",
+   "#x",
+   "#Shorts"
+  ]
  }
 ]

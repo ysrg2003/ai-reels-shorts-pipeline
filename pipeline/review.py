@@ -4,10 +4,11 @@ import base64, io, json, re
 from PIL import Image
 from . import render, looks
 
-PROMPT = """You review frame samples (left to right, in time order) of a 10-second vertical explainer video titled %r about: %s.
-Score 1-10 how good the final design is as a Short: text readable, nothing overlapping or cut off, the layout balanced (not a big empty area, not cramped), shapes and icons that actually explain the idea (not decoration), clear reading order across the frames.
-The title (top), subtitle, watermark, source line and closing caption are fixed by the system and always correct: never comment on them or on safe zones. Judge only the diagram in the middle (its layout, balance, clarity, meaning). Scores of 7 mean good and publishable, 9 is excellent; reserve 5 and below for real defects.
-Return ONE JSON object only: {"score": <int>, "issues": ["short concrete fix", ...]} with at most 3 issues, each naming the element and the change (move, shrink, add a shape, remove)."""
+PROMPT = """You are a strict art director reviewing frame samples (left to right, in time order) of a 10-second vertical explainer Short titled %r about: %s.
+Rate ONLY the diagram in the middle. The title, subtitle, watermark, source line and closing caption are fixed by the system: never comment on them or on safe zones.
+Calibration (be harsh, most videos are 5-7): 5 = plain boxes and text, something faint, empty or unclear. 7 = clean and readable but sparse or generic. 8 = clear focal diagram that explains the idea, balanced, good use of the space. 9 = 8 plus secondary detail that carries meaning (a path with a moving ball, token chips, stacked documents, a drawn curve), visible build-up across the frames and nothing faint or decorative. 10 = polished like a motion-design reel: strong focal object, layered detail, clear reading order, every element earns its place.
+Penalise: large empty areas, faint or low-contrast elements, text touching a shape edge, icons that name nothing, identical-looking boxes with arrows only, nothing that moves or builds.
+Return ONE JSON object only: {"score": <int>, "issues": ["short concrete fix naming the element and the change", ...]} with at most 3 issues."""
 
 def sheet(spec, look_used=None):
     look = look_used or looks.pick(spec['id'], [])

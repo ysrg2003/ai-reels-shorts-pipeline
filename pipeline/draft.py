@@ -7,7 +7,11 @@ ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/mac
 # Probed live through the router (README usage, explicit provider+model): these answered a JSON task in 1-6 s.
 # Avoided: google_gemini gemini-3.7-flash (hangs), gemini-3-flash (404), huggingface (needs pre-paid credits),
 # several openrouter ':free' slugs (now paid-only) and nvidia models past end of life.
+TARGET = int(os.environ.get('REVIEW_TARGET', '9')); FLOOR = int(os.environ.get('REVIEW_FLOOR', '8'))
 MODELS = [('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-2.5-flash'), ('openrouter', 'google/gemma-4-31b-it:free'), ('google_gemini', 'gemini-2.5-flash-lite'), ('openrouter', 'openrouter/free'), ('nvidia', 'nvidia/nemotron-3-ultra-550b-a55b')]
+def scene_examples():
+    L = json.load(open(ROOT + '/topics/scene_examples.json'))
+    return json.dumps([{k: e[k] for k in ('hook', 'title', 'subtitle', 'beats', 'scene')} for e in L], separators=(',', ':'))
 SYSTEM = """You design 10-second English explainer Shorts about AI for a USA/English/Europe audience. You choose the facts, the scene layout and the icons. Return ONE JSON object, nothing else.
 Keys: id (kebab-case); hook (exactly 2 lines, 3-26 characters each: a curious question or claim, typed on screen); title (<=24 chars); subtitle (<=32); icon (optional hero icon name); template; items (3 or 4 objects; leave out when template is scene); closing (<=46); source_name; source_url; quote_ids (2-4 integers: the numbers of the SOURCE SENTENCES listed below that support every claim shown; do not write quotes yourself); yt_title; description (<=300 chars, no links); hashtags (exactly 3, first #AI, last #Shorts).
 
@@ -18,7 +22,7 @@ Colors are names only: acc, acc_soft, txt, sub, glow, panel, base.
 Types: text {t<=70 chars,x,y (center),size 7-30,w 400-800,color,maxw (wraps, 3 lines max),anchor "mm"|"lm"}; chip {t,x,y,size,fill,stroke}; rect {x,y,w,h,r,fill,stroke (top-left corner)}; circle {x,y,r,fill,stroke}; line {pts:[[x,y]...2-12],smooth(true = curve),sw,color,dash,arrow}; use anim draw to draw it over time; icon {name,x,y,k (scale),color}; stack {x,y,w,h,n 2-5} (stack of documents); bar {x,y,w,h,value 0-1,anim draw}; ring {x,y,r,value 0-1}; ball {pts (a path), at:[beat numbers, 2-5], r}: a ball that moves along the path, one stage per listed beat; sparks {x,y,n,spread}.
 Text boxes must not overlap each other and must stay inside the content area (checked; overlapping or out-of-area text is rejected with the element number). Keep text short, plain, and backed by the source sentences. Spread elements over at least 3 beats. Include at least one non-text shape.
 Composition rules: the title and subtitle occupy y<158, so nothing may start above y156; elements must span from y<=260 to y>=430; a text label never sits inside a box edge or under another shape's outline; one clear focal diagram per video using most of the content area (no empty bottom half, no cramped corner); a visible reading order over the beats (left to right or top to bottom); every shape means something (a path the ball follows, chips for real pieces, an arrow for a real flow); at most 4 text blocks of 3-7 words each; size 11-13 for labels, up to 18 for one key phrase; icons only where they name a real thing; vary the layout from previous videos (vertical flow, horizontal flow, curve, grid, radial, before/after).
-Three valid example scenes (study the style, do not copy): [{"hook":["Why retrain?","It learns by trial."],"title":"Gradient descent","subtitle":"Small steps downhill","beats":4,"scene":{"camera":{"push":0.04},"elements":[{"type":"line","pts":[[40,200],[90,330],[150,430],[210,470],[270,440],[320,360]],"smooth":true,"sw":4,"color":"acc_soft","beat":0,"anim":"draw","dur":0.9},{"type":"ball","pts":[[60,230],[100,340],[160,430],[210,468]],"smooth":true,"at":[0,1,2,3],"r":9,"beat":0},{"type":"text","t":"Start: high error","x":120,"y":200,"size":11,"color":"sub","beat":0,"anim":"rise"},{"type":"text","t":"Step by step","x":250,"y":250,"size":12,"w":700,"color":"txt","beat":1,"anim":"rise"},{"type":"chip","t":"Lower loss each step","x":250,"y":295,"beat":2,"anim":"pop"},{"type":"text","t":"Minimum reached","x":210,"y":500,"size":12,"w":700,"color":"acc","beat":3,"anim":"pop"},{"type":"sparks","x":210,"y":468,"n":8,"spread":36,"beat":3}]},"closing":"Training repeats small corrections."},{"hook":["How does AI read?","It splits text."],"title":"Tokens","subtitle":"Text becomes pieces","beats":4,"scene":{"elements":[{"type":"chip","t":"Un","x":90,"y":220,"beat":0,"anim":"pop"},{"type":"chip","t":"believ","x":170,"y":220,"beat":0,"anim":"pop","delay":0.12},{"type":"chip","t":"able","x":258,"y":220,"beat":0,"anim":"pop","delay":0.24},{"type":"text","t":"One word, three tokens","x":180,"y":262,"size":12,"color":"sub","beat":1,"anim":"rise"},{"type":"line","pts":[[180,285],[180,330]],"sw":3,"color":"acc","beat":1,"anim":"draw","arrow":true},{"type":"rect","x":50,"y":340,"w":260,"h":70,"r":14,"fill":"panel","stroke":"acc","beat":2,"anim":"rise"},{"type":"icon","name":"cpu","x":88,"y":375,"k":1.1,"beat":2,"anim":"pop","color":"acc"},{"type":"text","t":"The model reads numbers, not words","x":212,"y":375,"size":11,"w":600,"maxw":150,"color":"txt","beat":2,"anim":"fade"},{"type":"bar","x":50,"y":450,"w":260,"h":10,"value":0.7,"beat":3,"anim":"draw","dur":0.8},{"type":"text","t":"Context window fills up","x":180,"y":482,"size":11,"color":"sub","beat":3,"anim":"rise"}]},"closing":"Tokens are how models count text."},{"hook":["Chat with files?","Retrieval finds them."],"title":"RAG","subtitle":"Find, then answer","beats":4,"scene":{"elements":[{"type":"stack","x":40,"y":190,"w":110,"h":90,"n":4,"beat":0},{"type":"text","t":"Your documents","x":95,"y":320,"size":11,"color":"sub","beat":0,"anim":"rise"},{"type":"line","pts":[[165,235],[205,235]],"sw":3,"color":"acc","beat":1,"anim":"draw","arrow":true},{"type":"circle","x":258,"y":235,"r":34,"stroke":"acc","fill":"panel","beat":1,"anim":"pop"},{"type":"icon","name":"search","x":258,"y":235,"k":1.1,"beat":1,"anim":"pop"},{"type":"text","t":"Retrieve the best match","x":258,"y":290,"size":11,"maxw":120,"color":"txt","beat":1,"anim":"fade"},{"type":"line","pts":[[258,330],[258,372]],"sw":3,"color":"acc","beat":2,"anim":"draw","arrow":true},{"type":"rect","x":60,"y":380,"w":240,"h":84,"r":14,"fill":"panel","stroke":"acc","beat":2,"anim":"rise"},{"type":"text","t":"Answer grounded in your files","x":180,"y":422,"size":12,"w":700,"maxw":200,"color":"txt","beat":3,"anim":"type"},{"type":"sparks","x":180,"y":422,"n":6,"spread":90,"beat":3}]},"closing":"Facts first, then the reply."}]
+Five valid example scenes (study the style: moving ball on a path, chips, stacked documents, a ring, flow arrows; do not copy): {SCENES}
 Fallback only if a scene keeps failing: template picks a stock layout. Choose the one that fits the idea (do not always use steps):
 - steps: numbered list. item {head<=24, detail<=78, icon?}
 - cards: stacked cards. item {head, detail, icon?}
@@ -95,7 +99,7 @@ def main():
     import random; idea = random.choice(todo); used_t = [x['template'] for x in q[-3:]] + []
     router = AIRouter(config_dir=os.environ.get('AI_ROUTER_CONFIG_DIR', 'ai-provider-router/config'), state_db=os.environ.get('AI_ROUTER_STATE_DB', '/tmp/ai_router.db'))
     providers = os.environ.get('AI_ROUTER_PROVIDERS', 'nvidia')
-    err = ''
+    err = ''; best = (-1, None)
     sents = sentences(idea['source_url'])
     listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents))
     try:
@@ -105,7 +109,7 @@ def main():
             try:
                 pv, mdl = MODELS[attempt % len(MODELS)]
                 spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'default'), provider=pv, model=mdl, operation='reels_topic_spec',
-                                            system_prompt=SYSTEM.replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
+                                            system_prompt=SYSTEM.replace('{SCENES}', scene_examples()).replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
             except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
             spec['id'] = idea['id']
             try:
@@ -139,11 +143,17 @@ def main():
                 except Exception as e: err = 'render failed: %s: %s' % (type(e).__name__, str(e)[:150])
             if not err and spec.get('template') == 'scene' and os.environ.get('REVIEW', '1') == '1':
                 from . import review
-                ok, score, issues = review.review(router, spec)
+                ok, score, issues = review.review(router, spec, min_score=0)
                 print('visual review', spec['id'], 'score', score, issues)
-                if not ok: err = 'visual review score %s/10: %s' % (score, '; '.join(issues))
+                if score is not None and score > best[0]: best = (score, spec)
+                if score is not None and score < TARGET and attempt < int(os.environ.get('DRAFT_ATTEMPTS', '8')) - 1:
+                    err = 'visual review score %s/10 (need %d+): %s' % (score, TARGET, '; '.join(issues))
+                elif best[1] is not None and best[0] >= FLOOR: spec = best[1]; print('accepting best candidate, score', best[0])
+                elif score is not None: err = 'best visual review score %s below floor %d' % (best[0], FLOOR)
             if not err: q.append(spec); json.dump(q, open(ROOT + '/topics/queue.json', 'w'), indent=1); print('drafted + verified', spec['id'], spec['template'], 'by', MODELS[attempt % len(MODELS)][1]); return 0
             print('attempt', attempt + 1, MODELS[attempt % len(MODELS)][1], 'rejected:', err[:300])
+        if best[1] is not None and best[0] >= FLOOR:
+            q.append(best[1]); json.dump(q, open(ROOT + '/topics/queue.json', 'w'), indent=1); print('drafted + verified (best candidate, score %d)' % best[0], best[1]['id'], best[1]['template']); return 0
     finally: router.close()
     return 2
 if __name__ == '__main__': sys.exit(main())

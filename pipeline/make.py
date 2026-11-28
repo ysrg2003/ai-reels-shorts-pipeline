@@ -47,6 +47,12 @@ def overflow_check(v):
     t = v.tl['dur'] - .05; diff = np.abs(np.asarray(v.frame(t).convert('RGB'), dtype=np.int16) - bg).sum(2) > 40
     body = diff[150 * S:600 * S].sum()
     if body < 2000 * S: raise SystemExit('RENDER CHECK FAILED: body nearly empty for ' + v.s['id'])
+    if v.s['template'] == 'scene':
+        # composition: no empty horizontal band in the content area at the final frame (central columns only, so box outlines do not count)
+        BAND, THR = 100, 120
+        for y0 in range(165, 525 - BAND, 15):
+            if diff[y0 * S:(y0 + BAND) * S, 60 * S:300 * S].sum() < THR * S:
+                raise SystemExit('RENDER CHECK FAILED: empty band y%d-%d at the final frame (unbalanced composition: spread or enlarge the diagram) for %s' % (y0, y0 + BAND, v.s['id']))
 def main():
     queue = load(os.path.join(ROOT, 'topics', 'queue.json'), []); mani = load(MANI, [])
     FAILED = os.path.join(ROOT, 'topics', 'failed.json'); failed = load(FAILED, [])
