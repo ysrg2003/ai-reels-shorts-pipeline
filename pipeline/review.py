@@ -19,7 +19,7 @@ def sheet(spec, look_used=None):
     for i, im in enumerate(ims): out.paste(im, (3 + i * 276, 3))
     b = io.BytesIO(); out.save(b, 'PNG'); return base64.b64encode(b.getvalue()).decode(), out
 
-REVIEWERS = [('google_gemini', 'gemini-3.6-flash'), ('openrouter', 'google/gemma-4-31b-it:free'), ('google_gemini', 'gemini-3.5-flash'), ('nvidia', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning'), ('google_gemini', 'gemini-2.5-flash')]
+REVIEWERS = [('google_gemini', 'gemini-3.6-flash'), ('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-2.5-flash'), ('google_gemini', 'gemini-3.5-flash-lite'), ('google_gemini', 'gemini-2.5-flash-lite')]  # only the Gemini adapter sends images; key failover happens inside the router
 if os.environ.get('REVIEW_MODELS'): REVIEWERS = [tuple(x) for x in json.loads(os.environ['REVIEW_MODELS'])]
 def ask(router, spec, data, pv, mdl):
     r = router.complete_auto(user_prompt=PROMPT % (spec.get('title') or spec.get('hook'), spec.get('topic') or spec.get('subtitle') or ''), output_type='text', operation='reels_visual_review',

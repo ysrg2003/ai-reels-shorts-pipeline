@@ -8,6 +8,7 @@ ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/mac
 # Avoided: google_gemini gemini-3.7-flash (hangs), gemini-3-flash (404), huggingface (needs pre-paid credits),
 # several openrouter ':free' slugs (now paid-only) and nvidia models past end of life.
 MODELS_ENV = os.environ.get('DRAFT_MODELS')
+CHAIN_MODE = os.environ.get('DRAFT_USE_CHAIN', '1') == '1'  # default: the router's own multi-key/model failover; no hand-rolled model list
 TARGET = int(os.environ.get('REVIEW_TARGET', '9')); FLOOR = int(os.environ.get('REVIEW_FLOOR', '8'))
 MODELS = [('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-2.5-flash'), ('openrouter', 'google/gemma-4-31b-it:free'), ('google_gemini', 'gemini-2.5-flash-lite'), ('openrouter', 'openrouter/free'), ('nvidia', 'nvidia/nemotron-3-ultra-550b-a55b')]
 if MODELS_ENV: MODELS = [tuple(x) for x in json.loads(MODELS_ENV)]
@@ -110,7 +111,8 @@ def main():
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
             try:
                 pv, mdl = MODELS[attempt % len(MODELS)]
-                spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'default'), provider=pv, model=mdl, operation='reels_topic_spec',
+                kw = {} if (CHAIN_MODE and not MODELS_ENV) else dict(provider=pv, model=mdl)
+                spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative' if CHAIN_MODE else 'default'), **kw, operation='reels_topic_spec',
                                             system_prompt=SYSTEM.replace('{SCENES}', scene_examples()).replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
             except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
             spec['id'] = idea['id']
@@ -145,7 +147,7 @@ def main():
                 except Exception as e: err = 'render failed: %s: %s' % (type(e).__name__, str(e)[:150])
             if not err and spec.get('template') == 'scene' and os.environ.get('REVIEW', '1') == '1':
                 from . import review
-                ok, score, issues = review.review(router, spec, min_score=0, avoid=MODELS[attempt % len(MODELS)])
+                ok, score, issues = review.review(router, spec, min_score=0, avoid=(MODELS[attempt % len(MODELS)] if (MODELS_ENV or not CHAIN_MODE) else None))
                 print('visual review', spec['id'], 'score', score, issues)
                 if score is None: err = 'visual review unavailable (not accepting an unreviewed video)'; print('attempt', attempt + 1, 'rejected:', err); continue
                 if score is not None and score > best[0]: best = (score, spec)
