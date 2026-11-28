@@ -527,5 +527,74 @@
   "source_url": "https://aws.amazon.com/what-is/supervised-learning/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-speech-recognition",
+  "file": "out/what-is-speech-recognition.mp4",
+  "duration_s": 9.844,
+  "yt_title": "How Speech Recognition Works",
+  "description": "Discover how speech recognition technology automatically converts recorded audio into digital text using artificial intelligence.\nSource: AWS, What speech recognition is https://aws.amazon.com/what-is/speech-recognition/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "gradient",
+   "font": "outfit",
+   "groove": "B",
+   "pitch": "low",
+   "bpm": 128
+  },
+  "audio": {
+   "events": 90,
+   "grid_dev_ms": 0.088,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/speech-recognition/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-data-labeling",
+  "file": "out/what-is-data-labeling.mp4",
+  "duration_s": 13.125,
+  "yt_title": "How Data Labeling Powers Machine Learning",
+  "description": "Discover how human-labeled data helps machine learning models learn patterns and make correct predictions.\nSource: AWS, What data labeling is https://aws.amazon.com/what-is/data-labeling/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "glow",
+   "font": "rubik",
+   "groove": "A",
+   "pitch": "mid",
+   "bpm": 96
+  },
+  "audio": {
+   "events": 82,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/data-labeling/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-unsupervised-learning",
+  "file": "out/what-is-unsupervised-learning.mp4",
+  "duration_s": 15.0,
+  "yt_title": "What is Unsupervised Machine Learning?",
+  "description": "Unsupervised learning models discover patterns and insights within unlabeled datasets without human intervention.\nSource: AWS, What unsupervised learning is https://aws.amazon.com/what-is/unsupervised-learning/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "slate",
+   "bg": "stripes",
+   "font": "manrope",
+   "groove": "A",
+   "pitch": "mid",
+   "bpm": 96
+  },
+  "audio": {
+   "events": 92,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/unsupervised-learning/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]

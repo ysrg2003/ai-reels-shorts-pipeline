@@ -4653,5 +4653,751 @@
    "#Shorts"
   ],
   "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "stack",
+     "x": 23.903614457831324,
+     "y": 188,
+     "w": 72.33734939759036,
+     "h": 210,
+     "n": 4,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "mic",
+     "x": 72.07228915662651,
+     "y": 450,
+     "k": 1.5,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       122.24096385542168,
+       293
+      ],
+      [
+       145.5421686746988,
+       216
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       122.24096385542168,
+       293
+      ],
+      [
+       145.5421686746988,
+       334
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       122.24096385542168,
+       293
+      ],
+      [
+       145.5421686746988,
+       452
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 150,
+     "y": 164,
+     "w": 188,
+     "h": 104,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "mic",
+     "x": 182,
+     "y": 210,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Converts recorded audio",
+     "x": 208,
+     "y": 210,
+     "size": 13,
+     "w": 600,
+     "maxw": 116,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 208,
+     "y": 254,
+     "w": 114,
+     "h": 5,
+     "value": 0.33,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 150,
+     "y": 282,
+     "w": 188,
+     "h": 104,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 293,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 182,
+     "y": 328,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "To digital text",
+     "x": 208,
+     "y": 328,
+     "size": 13,
+     "w": 600,
+     "maxw": 116,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 208,
+     "y": 372,
+     "w": 114,
+     "h": 5,
+     "value": 0.67,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 150,
+     "y": 400,
+     "w": 188,
+     "h": 104,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 411,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 182,
+     "y": 446,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Uses artificial intelligence",
+     "x": 208,
+     "y": 446,
+     "size": 13,
+     "w": 600,
+     "maxw": 116,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 208,
+     "y": 490,
+     "w": 114,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "ball",
+     "pts": [
+      [
+       182,
+       216
+      ],
+      [
+       182,
+       334
+      ],
+      [
+       182,
+       452
+      ]
+     ],
+     "smooth": false,
+     "at": [
+      0,
+      1,
+      2
+     ],
+     "r": 7,
+     "color": "acc",
+     "beat": 0
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 414,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-speech-recognition",
+  "hook": [
+   "What is audio text?",
+   "Speech to text"
+  ],
+  "title": "Speech Recognition",
+  "subtitle": "Converting audio to text",
+  "closing": "Speech recognition technology automatically converts audio to text.",
+  "yt_title": "How Speech Recognition Works",
+  "description": "Discover how speech recognition technology automatically converts recorded audio into digital text using artificial intelligence.",
+  "layout": "stack-and-search",
+  "must_contain": [
+   "speech recognition technology automatically converts recorded audio to digital text.",
+   "but now, speech recognition technology uses artificial intelligence to convert speech to text with improved accuracy and speed."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/speech-recognition/",
+  "source_name": "AWS, What speech recognition is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       177,
+       231
+      ],
+      [
+       183,
+       231
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       262,
+       302
+      ],
+      [
+       180,
+       326
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 152,
+     "h": 135,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 163,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "user",
+     "x": 98,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Require a human to label",
+     "x": 98,
+     "y": 246,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 186,
+     "y": 164,
+     "w": 152,
+     "h": 135,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 262,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Model learns from data",
+     "x": 262,
+     "y": 246,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 329,
+     "w": 316,
+     "h": 175,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 340,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "target",
+     "x": 54,
+     "y": 410,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Trained model makes predictions",
+     "x": 80,
+     "y": 410,
+     "size": 13,
+     "w": 600,
+     "maxw": 244,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 490,
+     "w": 242,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 343,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-data-labeling",
+  "hook": [
+   "How do models learn?",
+   "Data labeling."
+  ],
+  "title": "Data Labeling",
+  "subtitle": "How models learn from data",
+  "closing": "Labeled sets of data help the model learn to make correct decisions.",
+  "yt_title": "How Data Labeling Powers Machine Learning",
+  "description": "Discover how human-labeled data helps machine learning models learn patterns and make correct predictions.",
+  "layout": "side-by-side-then-result",
+  "must_contain": [
+   "for supervised learning to work, you need a labeled set of data that the model can learn from to make correct decisions.",
+   "the machine learning model uses human-provided labels to learn the underlying patterns in a process called \"model training.\" the result is a trained model that can be used to make predictions on new data.",
+   "the majority of models created today require a human to manually label data in a way that allows the model to learn how to make correct decisions."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/data-labeling/",
+  "source_name": "AWS, What data labeling is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       277,
+       217
+      ],
+      [
+       83,
+       334
+      ],
+      [
+       277,
+       451
+      ]
+     ],
+     "smooth": true,
+     "sw": 4,
+     "color": "acc_soft",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.9
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 168,
+     "w": 152,
+     "h": 99,
+     "r": 10,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 163,
+     "y": 179,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Learns from unlabeled data",
+     "x": 98,
+     "y": 218,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 186,
+     "y": 285,
+     "w": 152,
+     "h": 99,
+     "r": 10,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 296,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Discover patterns and insights",
+     "x": 262,
+     "y": 334,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 401,
+     "w": 152,
+     "h": 99,
+     "r": 10,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 163,
+     "y": 412,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Identify relationships within vast datasets",
+     "x": 98,
+     "y": 450,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "ball",
+     "pts": [
+      [
+       277,
+       217
+      ],
+      [
+       83,
+       334
+      ],
+      [
+       277,
+       451
+      ]
+     ],
+     "smooth": true,
+     "at": [
+      0,
+      1,
+      2
+     ],
+     "r": 7,
+     "color": "glow",
+     "beat": 0
+    },
+    {
+     "type": "sparks",
+     "x": 154,
+     "y": 415,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-unsupervised-learning",
+  "hook": [
+   "What is unsupervised ml?",
+   "Learn from raw data."
+  ],
+  "title": "Unsupervised ML",
+  "subtitle": "Discovering patterns",
+  "closing": "Unsupervised learning discovers patterns within unlabeled datasets.",
+  "yt_title": "What is Unsupervised Machine Learning?",
+  "description": "Unsupervised learning models discover patterns and insights within unlabeled datasets without human intervention.",
+  "layout": "curve-with-ball",
+  "must_contain": [
+   "unsupervised learning is a type of machine learning (ml) training method that learns from the data in an unlabeled data set without human supervision or intervention.",
+   "unsupervised machine learning models discover patterns and insights within the data without explicit instruction.",
+   "unsupervised learning techniques are used to identify patterns or relationships within vast datasets."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/unsupervised-learning/",
+  "source_name": "AWS, What unsupervised learning is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
  }
 ]
