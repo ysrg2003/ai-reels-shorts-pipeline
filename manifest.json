@@ -757,5 +757,51 @@
   "source_url": "https://aws.amazon.com/what-is/predictive-analytics/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-big-data",
+  "file": "out/what-is-big-data.mp4",
+  "duration_s": 12.692,
+  "yt_title": "Understanding Big Data Challenges and Flows",
+  "description": "Learn how big data handles increasing volume, velocity, and variety to deliver actionable insights.\nSource: AWS, What big data is https://aws.amazon.com/what-is/big-data/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "rose",
+   "bg": "dots",
+   "font": "figtree",
+   "groove": "A",
+   "pitch": "high",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 85,
+   "grid_dev_ms": 0.069,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/big-data/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-data-science",
+  "file": "out/what-is-data-science.mp4",
+  "duration_s": 13.269,
+  "yt_title": "What is Data Science and How Does It Work?",
+  "description": "Data science is a multidisciplinary approach that combines mathematics, statistics, and AI to analyze large amounts of data.\nSource: AWS, What data science is https://aws.amazon.com/what-is/data-science/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "scan",
+   "font": "rubik",
+   "groove": "A",
+   "pitch": "high",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 89,
+   "grid_dev_ms": 0.046,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/data-science/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]
