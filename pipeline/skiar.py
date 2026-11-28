@@ -99,6 +99,17 @@ class Ctx:
             a = i * 2 * math.pi / n + .3; d = r * eo3(u); s.c.drawCircle(x + d * math.cos(a), y + d * math.sin(a), 2.2 * (1 - u) + .4, s.P(Color=col(s.L['acc'], 230 * (1 - u))))
         s.c.drawCircle(x, y, 6 + r * .8 * eo3(u), s.P(Style=skia.Paint.kStroke_Style, StrokeWidth=1.8, Color=col(s.L['acc'], 200 * (1 - u))))
 
+def _rgb(h): h = h.lstrip('#'); return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+def _hex(c): return '#%02x%02x%02x' % tuple(int(max(0, min(255, v))) for v in c)
+def _mix(a, b, f): return _hex([x + (y - x) * f for x, y in zip(_rgb(a), _rgb(b))])
+def _lum(h): r, g, b = [v / 255 for v in _rgb(h)]; return .2126 * r + .7152 * g + .0722 * b
+def make_look(acc, acc2, bg):
+    """A per-video look from 3 model-chosen hex colours. Contrast is guaranteed here: accents are lifted until bright, the background is darkened until dark."""
+    while _lum(acc) < .38: acc = _mix(acc, '#ffffff', .12)
+    while _lum(acc2) < .22: acc2 = _mix(acc2, '#ffffff', .12)
+    while _lum(bg) > .05: bg = _mix(bg, '#000000', .2)
+    return dict(acc=acc, acc2=acc2, bg=(_mix(bg, '#000000', .25), _mix(bg, acc2, .16), _mix(bg, '#000000', .4)), card=(_mix(bg, acc, .2), _mix(bg, acc, .1)), panel=_mix(bg, acc2, .1), dim=_mix(bg, '#ffffff', .32), sub=_mix(acc, '#ffffff', .55))
+
 # ---------------------------------------------------------------- motifs: plan(spec) -> times, draw(ctx, spec)
 def funnel_geom(sp):
     r = random.Random(sp['id']); n = sp['mp'].get('n', 18); keep = sp['mp'].get('keep', 5); dots = []
@@ -214,7 +225,7 @@ def events(sp):
     return dict(taps=taps, accents=acc, drop=pl['drop'])
 
 def frame(sp, t):
-    L = LOOKS[sp['look']]; surf = skia.Surface(W * S, H * S); c = surf.getCanvas(); c.scale(S, S)
+    L = sp['look'] if isinstance(sp['look'], dict) else LOOKS[sp['look']]; surf = skia.Surface(W * S, H * S); c = surf.getCanvas(); c.scale(S, S)
     p = skia.Paint(); p.setShader(skia.GradientShader.MakeLinear([(0, 0), (0, H)], [col(L['bg'][0]), col(L['bg'][1]), col(L['bg'][2])], [0, .5, 1])); c.drawRect(skia.Rect(0, 0, W, H), p)
     zz = 1 + .025 * t / 10; c.translate(W / 2, H / 2); c.scale(zz, zz); c.translate(-W / 2, -H / 2)
     x = Ctx(c, L, t); L = dict(L); L['bg'] = L['bg']; x.L = L

@@ -1,0 +1,55 @@
+"""Model-designed video for the skia renderer. The model (via ai-provider-router) chooses everything per video: facts (as quote ids from the live source),
+motif, motif parameters, colours, drum groove/pitch, card texts and icons, title, closing, caption. CODE validates every field before anything is drawn:
+brief.check (words/numbers must come from the quoted sentences), enum/range checks for the design, contrast-safe look, then sourcecheck against the live page.
+Offline/dispatch-only: nothing here publishes or spends. Free-tier providers through the router only."""
+import json, os, re
+from . import brief, sourcecheck, skiplan, skiar
+MOTIFS = ('funnel', 'curve', 'layers')
+HEX = re.compile(r'^#[0-9a-fA-F]{6}$')
+PROMPT = """You are the art director and fact editor for ONE 10-second English explainer Short about AI, for a USA/English/Europe audience. Return ONE JSON object only.
+You decide the visual design from the topic. The renderer draws a hero animation in a panel, three cards, a closing line and a source line. Fields (all validated by code):
+- "quote_ids": 2-4 integers, numbers from the SOURCE SENTENCES list. Every on-screen claim must come from these sentences.
+- "motif": exactly one of funnel (many items are filtered down to the few that matter: filtering, selection, cleaning, retrieval, ranking), curve (a value improves or falls step by step toward a goal: training, optimisation, error reduction, convergence), layers (stacked stages that pass a signal through, one after another: pipelines, networks, architectures, stacks). Pick the one that explains THIS topic best.
+- "mp": funnel {"n": 14-20 items, "keep": 3-6 kept}; layers {"hi": 0-3, the stage to highlight}; curve {}.
+- "design": {"acc": hex, "acc2": hex, "bg": hex} three colours "#rrggbb" for this video: acc bright main accent, acc2 second accent, bg a very dark base. Choose a mood that fits the topic and differs from the colours of recent videos.
+- "groove": "A"|"B"|"C" and "pitch": "low"|"mid"|"high" (drum audio character).
+- "texts": exactly 3 card texts, each {"t": 2-7 words, "quote_id": one of quote_ids, "beat": 0,1,2 in order}. Every word of substance must come from that quoted sentence; no number that is not in it.
+- "icons": exactly 3 names (one per card) from: {ICONS}.
+- "hook": 2 lines of 3-26 characters. "title": <=24 chars. "subtitle": <=32 chars. "closing": one line <=70 chars supported by the quotes.
+- "yt_title": <=70 chars. "description": 1-2 plain sentences (10-300 chars) supported by the quotes. "hashtags": 1-3 relevant tags, each starting with # (no #viral, no trend tags).
+Cards should tell a 3-step story (start, change, result). Keep wording simple and concrete."""
+def check_design(d, avoid_motifs=()):
+    e = []
+    if d.get('motif') not in MOTIFS: e.append('motif must be one of %s' % (MOTIFS,))
+    elif d['motif'] in avoid_motifs: e.append('motif %r was used in the last videos: choose another that still fits the topic' % d['motif'])
+    mp = d.get('mp') if isinstance(d.get('mp'), dict) else {}
+    if d.get('motif') == 'funnel' and not (isinstance(mp.get('n'), int) and 14 <= mp['n'] <= 20 and isinstance(mp.get('keep'), int) and 3 <= mp['keep'] <= 6): e.append('funnel mp needs n 14-20 and keep 3-6 (integers)')
+    if d.get('motif') == 'layers' and not (isinstance(mp.get('hi'), int) and 0 <= mp['hi'] <= 3): e.append('layers mp needs hi 0-3')
+    ds = d.get('design')
+    if not (isinstance(ds, dict) and all(isinstance(ds.get(k), str) and HEX.match(ds[k]) for k in ('acc', 'acc2', 'bg'))): e.append('design needs hex colours acc, acc2, bg like "#38d6ff"')
+    if d.get('groove') not in ('A', 'B', 'C'): e.append('groove must be A, B or C')
+    if d.get('pitch') not in ('low', 'mid', 'high'): e.append('pitch must be low, mid or high')
+    tg = d.get('hashtags')
+    if not (isinstance(tg, list) and 1 <= len(tg) <= 3 and all(isinstance(x, str) and re.match(r'^#[A-Za-z0-9]{2,30}$', x) and x.lower() not in ('#viral', '#fyp', '#trending') for x in tg)): e.append('hashtags: 1-3 tags like #GradientDescent')
+    return e
+def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=6, log=print):
+    from ai_router import AllProvidersFailed
+    listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents)); err = ''; iset = set(skiplan.TABLER)
+    for a in range(attempts):
+        try:
+            d = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=PROMPT.replace('{ICONS}', ', '.join(skiplan.TABLER)),
+                                     user_prompt='SOURCE SENTENCES:\n%s\nTopic: %s\nMotifs you may NOT use now: %s\nColours of recent videos (do not reuse): %s\n%s' % (listing, topic['topic'], ', '.join(avoid_motifs) or 'none', ', '.join(recent_colors) or 'none', ('Previous answer was rejected by code: ' + err) if err else ''))
+        except AllProvidersFailed as ex: log('router failed:', str(ex)[:200]); err = 'provider error'; continue
+        if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
+        d.setdefault('layout', 'vertical-flow'); d['beats'] = 3
+        errs = brief.check(d, sents, iset) + check_design(d, avoid_motifs)
+        if len(d.get('icons') or []) != 3 or len(d.get('texts') or []) != 3: errs.append('exactly 3 texts and 3 icons')
+        if not errs: log('design accepted on attempt', a + 1, '| motif', d['motif']); return d
+        err = '; '.join(errs)[:700]; log('attempt', a + 1, 'rejected by code:', err[:300])
+    return None
+def build(topic, d, sents):
+    h = abs(hash(topic['id'])) % 97
+    sp = dict(id=topic['id'], look=skiar.make_look(d['design']['acc'], d['design']['acc2'], d['design']['bg']), motif=d['motif'], mp=d.get('mp') or {}, title=d['title'], subtitle=d['subtitle'], closing=d['closing'],
+              cards=[dict(t=o['t'], icon=i) for o, i in zip(d['texts'], d['icons'])], source='Source: ' + topic['source_name'], groove=d['groove'], pitch=d['pitch'])
+    sp['gate'] = dict(source_url=topic['source_url'], must_contain=[sents[i] for i in d['quote_ids']], items=[dict(head=o['t']) for o in d['texts']], hook=d['hook'], title=d['title'], subtitle=d['subtitle'], closing=d['closing'])
+    return sp

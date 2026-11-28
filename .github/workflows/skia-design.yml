@@ -1,0 +1,32 @@
+name: Skia design test (offline artifacts only, never publishes)
+on:
+  workflow_dispatch:
+    inputs:
+      topics: {description: 'space-separated id=url|Source name', required: true}
+permissions:
+  contents: read
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python -m pip install numpy pillow cairosvg skia-python
+      - run: python scripts/fetch_assets.py
+      - run: |
+          git clone --depth 1 https://github.com/ysrg2003/ai-provider-router.git ai-provider-router
+          python -m pip install ./ai-provider-router
+      - name: Model-designed videos
+        env:
+          AI_ROUTER_GEMINI_KEYS_JSON: ${{ secrets.AI_ROUTER_GEMINI_KEYS_JSON }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TOPICS: ${{ inputs.topics }}
+        run: python -u tests/skia_design_run.py $TOPICS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: skia-out, path: skia-out, retention-days: 3}
