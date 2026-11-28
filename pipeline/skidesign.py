@@ -54,9 +54,9 @@ def check_design(d, avoid_motifs=(), recent_audio=()):
     tg = d.get('hashtags')
     if not (isinstance(tg, list) and 1 <= len(tg) <= 3 and all(isinstance(x, str) and re.match(r'^#[A-Za-z0-9]{2,30}$', x) and x.lower() not in ('#viral', '#fyp', '#trending') for x in tg)): e.append('hashtags: 1-3 tags like #GradientDescent')
     return e
-def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=6, log=print, recent_audio=()):
+def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=10, log=print, recent_audio=()):
     from ai_router import AllProvidersFailed
-    listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents)); err = ''; iset = set(skiplan.TABLER)
+    listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents)); err = ''; prev = ''; iset = set(skiplan.TABLER)
     for a in range(attempts):
         try:
             d = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=PROMPT.replace('{ICONS}', ', '.join(skiplan.TABLER)),
@@ -69,7 +69,7 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=6, 
         if not errs: errs = judge(router, d, log, mid_phrase(d, sents))
         if len(d.get('icons') or []) != 3 or len(d.get('texts') or []) != 3: errs.append('exactly 3 texts and 3 icons')
         if not errs: log('design accepted on attempt', a + 1, '| motif', d['motif'], '| answered by', d.get('provider'), d.get('model'), '(route %s)' % d.get('route')); return d
-        err = '; '.join(errs)[:700]; log('attempt', a + 1, 'rejected by code:', err[:300])
+        err = '; '.join(errs)[:700] + ((' | ALSO the previous attempt was rejected for: ' + prev) if prev else ''); prev = '; '.join(errs)[:300]; log('attempt', a + 1, 'rejected by code:', err[:300])
     return None
 def build(topic, d, sents):
     h = abs(hash(topic['id'])) % 97
