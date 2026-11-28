@@ -481,5 +481,51 @@
   "source_url": "https://aws.amazon.com/what-is/prompt-engineering/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-deep-learning",
+  "file": "out/what-is-deep-learning.mp4",
+  "duration_s": 13.846,
+  "yt_title": "What is Deep Learning and How Does it Work?",
+  "description": "Learn how deep learning uses artificial neural networks inspired by the human brain to process data.\nSource: AWS, What deep learning is https://aws.amazon.com/what-is/deep-learning/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "forest",
+   "bg": "gradient",
+   "font": "poppins",
+   "groove": "D",
+   "pitch": "low",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 93,
+   "grid_dev_ms": 0.069,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/deep-learning/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-supervised-learning",
+  "file": "out/what-is-supervised-learning.mp4",
+  "duration_s": 10.312,
+  "yt_title": "What is Supervised Learning in Machine Learning?",
+  "description": "Supervised learning requires labeled data to map inputs to specific outputs and predict unknown inputs.\nSource: AWS, What supervised learning is https://aws.amazon.com/what-is/supervised-learning/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "stripes",
+   "font": "figtree",
+   "groove": "B",
+   "pitch": "low",
+   "bpm": 128
+  },
+  "audio": {
+   "events": 88,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.4
+  },
+  "source_url": "https://aws.amazon.com/what-is/supervised-learning/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]

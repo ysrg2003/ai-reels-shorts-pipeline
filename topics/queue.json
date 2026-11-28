@@ -4141,5 +4141,517 @@
    "#Shorts"
   ],
   "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "ring",
+     "x": 180.0,
+     "y": 330,
+     "r": 46,
+     "value": 0.75,
+     "color": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.9
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 180.0,
+     "y": 330,
+     "k": 1.3,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       252
+      ],
+      [
+       180,
+       280
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       123,
+       436
+      ],
+      [
+       156,
+       374
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       237,
+       436
+      ],
+      [
+       204,
+       374
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 85,
+     "y": 164,
+     "w": 190,
+     "h": 84,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 264,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 117,
+     "y": 200,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Inspired by human brain",
+     "x": 143,
+     "y": 200,
+     "size": 13,
+     "w": 600,
+     "maxw": 118,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 143,
+     "y": 234,
+     "w": 116,
+     "h": 5,
+     "value": 0.33,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 440,
+     "w": 152,
+     "h": 84,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 163,
+     "y": 451,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Neural networks designed",
+     "x": 98,
+     "y": 482,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 186,
+     "y": 440,
+     "w": 152,
+     "h": 84,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 451,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Interconnected biological neurons",
+     "x": 262,
+     "y": 482,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 454,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-deep-learning",
+  "hook": [
+   "What is deep learning?",
+   "AI inspired by minds."
+  ],
+  "title": "Deep Learning",
+  "subtitle": "Inspired by the brain",
+  "closing": "Deep learning is an AI method inspired by the human brain.",
+  "yt_title": "What is Deep Learning and How Does it Work?",
+  "description": "Learn how deep learning uses artificial neural networks inspired by the human brain to process data.",
+  "layout": "radial",
+  "must_contain": [
+   "deep learning is an artificial intelligence (ai) method that teaches computers to process data in a way inspired by the human brain.",
+   "deep learning models are neural networks designed after the human brain.",
+   "a human brain contains millions of interconnected biological neurons that work together to learn and process information."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/deep-learning/",
+  "source_name": "AWS, What deep learning is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       173,
+       264
+      ],
+      [
+       187,
+       275
+      ],
+      [
+       164,
+       286
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       164,
+       388
+      ],
+      [
+       198,
+       399
+      ],
+      [
+       196,
+       410
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 303,
+     "h": 97,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 314,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "database",
+     "x": 54,
+     "y": 206,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Requires labeled data",
+     "x": 80,
+     "y": 206,
+     "size": 13,
+     "w": 600,
+     "maxw": 231,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 247,
+     "w": 229,
+     "h": 5,
+     "value": 0.33,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 289,
+     "w": 284,
+     "h": 97,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 295,
+     "y": 300,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 54,
+     "y": 332,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Learns to map inputs",
+     "x": 80,
+     "y": 332,
+     "size": 13,
+     "w": 600,
+     "maxw": 212,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 372,
+     "w": 210,
+     "h": 5,
+     "value": 0.67,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 54,
+     "y": 413,
+     "w": 284,
+     "h": 97,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 424,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "target",
+     "x": 86,
+     "y": 456,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "t": "Predict outputs for unknown inputs",
+     "x": 112,
+     "y": 456,
+     "size": 13,
+     "w": 600,
+     "maxw": 212,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 112,
+     "y": 496,
+     "w": 210,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 427,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-supervised-learning",
+  "hook": [
+   "What is supervised",
+   "machine learning?"
+  ],
+  "title": "Supervised Learning",
+  "subtitle": "Training with labeled data",
+  "closing": "Supervised learning uses labeled data to predict unknown inputs.",
+  "yt_title": "What is Supervised Learning in Machine Learning?",
+  "description": "Supervised learning requires labeled data to map inputs to specific outputs and predict unknown inputs.",
+  "layout": "vertical-flow",
+  "must_contain": [
+   "supervised learning is a machine learning (ml) training method that requires labeled data.",
+   "the labels indicate the desired output for each input, so the supervised learning model learns to map inputs to specific outputs.",
+   "the goal is to teach the model to generalize so that it can predict outputs for unknown inputs."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/supervised-learning/",
+  "source_name": "AWS, What supervised learning is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
  }
 ]
