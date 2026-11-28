@@ -5,7 +5,7 @@ from . import sourcecheck
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/machine-learning/', 'https://help.openai.com/', 'https://www.ibm.com/think/topics/', 'https://cloud.google.com/discover/what-is', 'https://learn.microsoft.com/')
 SYSTEM = """You design 10-second English explainer Shorts about AI for a USA/English/Europe audience. You choose the facts, the scene layout and the icons. Return ONE JSON object, nothing else.
-Keys: id (kebab-case); hook (exactly 2 lines, 3-18 characters each: a curious question or claim, typed on screen); title (<=24 chars); subtitle (<=32); icon (optional hero icon name); template; items (3 or 4 objects); closing (<=46); source_name; source_url; must_contain (2-4 phrases copied EXACTLY, word for word, from the source page, that support every claim shown); yt_title; description (<=300 chars, no links); hashtags (exactly 3, first #AI, last #Shorts).
+Keys: id (kebab-case); hook (exactly 2 lines, 3-26 characters each: a curious question or claim, typed on screen); title (<=24 chars); subtitle (<=32); icon (optional hero icon name); template; items (3 or 4 objects); closing (<=46); source_name; source_url; must_contain (2-4 phrases copied EXACTLY, word for word, from the source page, that support every claim shown); yt_title; description (<=300 chars, no links); hashtags (exactly 3, first #AI, last #Shorts).
 template picks the scene layout. Choose the one that fits the idea (do not always use steps):
 - steps: numbered list. item {head<=24, detail<=78, icon?}
 - cards: stacked cards. item {head, detail, icon?}

@@ -149,7 +149,8 @@ class Video:
     def bg(self): return self._bg.copy()
     def typed(self, d, t):
         g16 = self.tl['g16']; n = int(max(0, math.floor(t / g16 - 4 + 1e-6) + 1)); c = 0
-        f = font(self.ff, 24, 700); lines = self.s['hook']
+        lines = self.s['hook']; f = font(self.ff, 24, 700)
+        for ln in lines: f = min((f, fit(d, ln, self.ff, 24, 700, 320)), key=lambda z: z.size)
         for li, ln in enumerate(lines):
             vis = ln[:max(0, n - c)]; c += len(ln); y = 290 + li * 36
             x0 = 180 - d.textlength(ln, font=f) / S / 2

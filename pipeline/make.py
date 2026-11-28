@@ -10,7 +10,7 @@ KINDS = ('steps', 'cards', 'flow', 'loop', 'bars', 'chips', 'compare', 'bubbles'
 LIM = dict(title=32, subtitle=52, closing=84, head=30, detail=90)
 def lint(s):
     for k in ('title', 'subtitle', 'closing'): assert len(s[k]) <= LIM[k], '%s too long (max %d): %r' % (k, LIM[k], s[k])
-    for l in s['hook']: assert 3 <= len(l) <= 22, 'hook line length 3-22: %r' % l
+    for l in s['hook']: assert 3 <= len(l) <= 28, 'hook line length 3-28: %r' % l
     for it in s['items']:
         assert len(it['head']) <= LIM['head'], 'head too long: ' + it['head']
         for key in ('detail', 'left', 'right'):
@@ -20,7 +20,7 @@ def lint(s):
     if s['template'] == 'compare': assert len(s.get('columns', [])) == 2
 def validate(s):
     for k in ('id', 'hook', 'title', 'subtitle', 'template', 'items', 'closing', 'source_name', 'source_url', 'must_contain', 'yt_title', 'description', 'hashtags'):
-        if k not in s: raise SystemExit('spec %s missing %s' % (s.get('id'), k))
+        if k not in s: raise AssertionError('spec %s missing %s' % (s.get('id'), k))
     assert s['template'] in KINDS, 'template must be one of %s' % (KINDS,)
     assert 3 <= len(s['items']) <= 4, 'items must be 3 or 4, got %d' % len(s['items'])
     assert len(s['hook']) == 2, 'hook must be a list of exactly 2 strings'
