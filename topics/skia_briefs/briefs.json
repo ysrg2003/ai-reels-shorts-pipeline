@@ -1,0 +1,149 @@
+{
+ "data-cleansing": {
+  "topic": {
+   "id": "data-cleansing",
+   "source_name": "AWS, What is Data Cleansing?",
+   "source_url": "https://aws.amazon.com/what-is/data-cleansing/"
+  },
+  "brief": {
+   "quote_ids": [
+    2,
+    3,
+    9
+   ],
+   "texts": [
+    {
+     "t": "Raw data may contain errors",
+     "quote_id": 2,
+     "beat": 0
+    },
+    {
+     "t": "Remove duplicate and incorrect data",
+     "quote_id": 3,
+     "beat": 1
+    },
+    {
+     "t": "Clean data helps accurate ML models",
+     "quote_id": 9,
+     "beat": 2
+    }
+   ],
+   "icons": [
+    "database",
+    "filter",
+    "chart-line"
+   ],
+   "hook": [
+    "Dirty data?",
+    "Models pay for it."
+   ],
+   "title": "Data Cleansing",
+   "subtitle": "Fix the data before training",
+   "closing": "Clean data helps ML models stay accurate.",
+   "yt_title": "Why ML models need clean data",
+   "description": "Raw data can contain errors. Removing duplicate and incorrect data helps ML models stay accurate."
+  },
+  "tags": [
+   "#DataCleansing",
+   "#AI"
+  ]
+ },
+ "gradient-descent": {
+  "topic": {
+   "id": "gradient-descent",
+   "source_name": "AWS, What is Gradient Descent?",
+   "source_url": "https://aws.amazon.com/what-is/gradient-descent/"
+  },
+  "brief": {
+   "quote_ids": [
+    37,
+    5,
+    20
+   ],
+   "texts": [
+    {
+     "t": "Assign random values as parameters",
+     "quote_id": 37,
+     "beat": 0
+    },
+    {
+     "t": "Adjust parameters to reduce the loss",
+     "quote_id": 5,
+     "beat": 1
+    },
+    {
+     "t": "Minimize the cost function",
+     "quote_id": 20,
+     "beat": 2
+    }
+   ],
+   "icons": [
+    "binary",
+    "trending-down",
+    "target"
+   ],
+   "hook": [
+    "How do models learn?",
+    "One small step at a time."
+   ],
+   "title": "Gradient Descent",
+   "subtitle": "Learning by shrinking the error",
+   "closing": "Iteratively adjusting parameters reduces the loss.",
+   "yt_title": "How gradient descent trains a model",
+   "description": "Gradient descent adjusts model parameters step by step to reduce the loss and minimize the cost function."
+  },
+  "tags": [
+   "#GradientDescent",
+   "#AI"
+  ]
+ },
+ "data-pipeline": {
+  "topic": {
+   "id": "data-pipeline",
+   "source_name": "AWS, What is a Data Pipeline?",
+   "source_url": "https://aws.amazon.com/what-is/data-pipeline/"
+  },
+  "brief": {
+   "quote_ids": [
+    7,
+    26,
+    32
+   ],
+   "texts": [
+    {
+     "t": "Extracts data from a source",
+     "quote_id": 26,
+     "beat": 0
+    },
+    {
+     "t": "Sorting, reformatting and deduplication",
+     "quote_id": 32,
+     "beat": 1
+    },
+    {
+     "t": "Saves it in a destination",
+     "quote_id": 26,
+     "beat": 2
+    }
+   ],
+   "icons": [
+    "database",
+    "stack-2",
+    "target"
+   ],
+   "hook": [
+    "Raw data is messy.",
+    "A pipeline fixes that."
+   ],
+   "title": "Data Pipeline",
+   "subtitle": "From source to destination",
+   "closing": "A pipeline prepares data for analysis.",
+   "yt_title": "What a data pipeline does",
+   "description": "A data pipeline is a series of processing steps that prepare enterprise data for analysis."
+  },
+  "tags": [
+   "#DataPipeline",
+   "#AI"
+  ]
+ }
+}

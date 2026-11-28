@@ -6,7 +6,7 @@ import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 W, H, S, FPS = 360, 640, 2, 30
 HX, HY, HW, HH = 22, 124, 316, 214            # hero box
-CARD_Y = (352, 406, 460); CARD_H = 46
+CARD_Y = (354, 410, 466); CARD_H = 48
 LOOKS = {
   'ocean': dict(acc='#38d6ff', acc2='#7c5cff', bg=('#0b1020', '#141a3a', '#0a0f1e'), card=('#1d2652', '#151b3d'), panel='#10163a', dim='#4a557f', sub='#9aa6c8'),
   'ember': dict(acc='#ffb347', acc2='#ff5e7e', bg=('#160c0c', '#2a1316', '#100808'), card=('#3a1d22', '#2a1318'), panel='#26121a', dim='#7a5560', sub='#d0a8a0'),
@@ -56,6 +56,21 @@ class Ctx:
             a, b = ' '.join(w[:k]), ' '.join(w[k:]); m = max(skia.Font(FB, 11).measureText(a), skia.Font(FB, 11).measureText(b))
             if best is None or m < best[0]: best = (m, [a, b])
         return best[1], 11
+    def wrap(s, tx, maxw, size, minsz=12):
+        """Largest size in [minsz, size] where tx fits in 1 line, else 2 balanced lines at the largest size that fits. Returns (lines, size)."""
+        sz = size
+        while sz >= minsz:
+            if skia.Font(FB, sz).measureText(tx) <= maxw: return [tx], sz
+            sz -= .5
+        w = tx.split(); sz = size
+        while sz >= minsz - 1:
+            best = None
+            for k in range(1, len(w)):
+                a, b = ' '.join(w[:k]), ' '.join(w[k:]); m = max(skia.Font(FB, sz).measureText(a), skia.Font(FB, sz).measureText(b))
+                if best is None or m < best[0]: best = (m, [a, b])
+            if best and best[0] <= maxw: return best[1], sz
+            sz -= .5
+        return best[1], sz
     def icon(s, name, x, y, size, color, a=1.0, sc=1.0):
         if a <= 0 or sc <= 0: return
         s.c.save(); s.c.translate(x, y); s.c.scale(sc, sc); s.c.translate(-size / 2, -size / 2)
@@ -163,29 +178,30 @@ def draw_layers(x, sp):
     c, t, L = x.c, x.t, x.L; hi = sp['mp'].get('hi', 2)
     ip = eo3(pg(t, 1.0, .6)); x.glow(40, 107, 22 * ip, L['acc2'], 70 * ip, 12); x.icon('database', 40, 107, 28, L['acc'], a=ip)
     # beam: top of stack down through the layers, time-keyed to the hits
+    LX = 150
     ky = [(3.9, 8)] + [(LH[i], LY[i]) for i in range(4)] + [(6.1, 196)]
     for i in range(4):
-        sl = eo3(pg(t, 1.0 + .4 * i, .7)); lx = 160 + (1 - sl) * 150 * (1 if i % 2 else -1)
+        sl = eo3(pg(t, 1.0 + .4 * i, .7)); lx = LX + (1 - sl) * 150 * (1 if i % 2 else -1)
         if sl <= 0: continue
         fl = 0 if t < LH[i] else math.exp(-(t - LH[i]) * 3.2); hl = i == hi
-        y = LY[i]; sk = 26; x0, x1 = lx - 78, lx + 78
+        y = LY[i]; sk = 20; x0, x1 = lx - 62, lx + 62
         p = skia.Path(); p.moveTo(x0 + sk, y - 16); p.lineTo(x1 + sk, y - 16); p.lineTo(x1, y + 16); p.lineTo(x0, y + 16); p.close()
-        if fl > .02 or hl and t > LH[i]: x.glow(lx + 12, y, 70, L['acc'], 80 * (fl + (.4 if hl and t > LH[i] else 0)), 14)
+        if fl > .02 or hl and t > LH[i]: x.glow(lx + 10, y, 60, L['acc'], 80 * (fl + (.4 if hl and t > LH[i] else 0)), 14)
         fpt = x.P(); fpt.setShader(skia.GradientShader.MakeLinear([(x0, y), (x1, y)], [col(L['card'][0], 255 * sl), col(L['acc2'] if hl else L['card'][1], (255 if hl else 255) * sl * (.55 if hl else 1))])); c.drawPath(p, fpt)
         c.drawPath(p, x.P(Style=skia.Paint.kStroke_Style, StrokeWidth=1.6, Color=col(L['acc'], (120 + 120 * fl + (90 if hl else 0)) * sl)))
-        for k in range(5): c.drawCircle(lx - 40 + k * 22 + 10, y, 2.2, x.P(Color=col(L['acc'], (90 + 140 * fl) * sl)))
+        for k in range(5): c.drawCircle(lx - 36 + k * 18 + 10, y, 2.2, x.P(Color=col(L['acc'], (90 + 140 * fl) * sl)))
     if t >= 3.9:
         yy = at([(0, k[1]) for k in ky] and [(a, b) for a, b in ky], 0)
         ts = [k[0] for k in ky]; ys = [k[1] for k in ky]
         by = float(np.interp(t, ts, ys)); a = cl(pg(t, 3.9, .15)) * (1 - pg(t, 6.1, .3))
-        if a > 0: x.line([(160, 0), (160, by)], 2, L['acc'], a=70 * a); x.orb(160, by, 6, a)
+        if a > 0: x.line([(LX, 0), (LX, by)], 2, L['acc'], a=70 * a); x.orb(LX, by, 6, a)
     rp = pg(t, 6.2, 1.0)
-    cx, cy = 272, 107
-    x.line(partial([(210, 150), (236, 124), (cx - 28, cy)], eo3(pg(t, 6.0, .5))), 2.2, L['acc'], a=190)
+    cx, cy = 276, 107
+    x.line(partial([(206, 170), (232, 134), (cx - 29, cy + 4)], eo3(pg(t, 6.0, .5))), 2.2, L['acc'], a=190)
     if t > 6.0:
-        c.drawCircle(cx, cy, 30, x.P(Style=skia.Paint.kStroke_Style, StrokeWidth=5, Color=col(L['dim'], 120)))
-        pa = skia.Path(); pa.addArc(skia.Rect(cx - 30, cy - 30, cx + 30, cy + 30), -90, 360 * eio3(rp))
-        ap_ = x.P(Style=skia.Paint.kStroke_Style, StrokeWidth=5, StrokeCap=skia.Paint.kRound_Cap); ap_.setShader(skia.GradientShader.MakeLinear([(cx - 30, cy), (cx + 30, cy)], [col(L['acc']), col(L['acc2'])])); c.drawPath(pa, ap_)
+        c.drawCircle(cx, cy, 28, x.P(Style=skia.Paint.kStroke_Style, StrokeWidth=5, Color=col(L['dim'], 120)))
+        pa = skia.Path(); pa.addArc(skia.Rect(cx - 28, cy - 28, cx + 28, cy + 28), -90, 360 * eio3(rp))
+        ap_ = x.P(Style=skia.Paint.kStroke_Style, StrokeWidth=5, StrokeCap=skia.Paint.kRound_Cap); ap_.setShader(skia.GradientShader.MakeLinear([(cx - 28, cy), (cx + 28, cy)], [col(L['acc']), col(L['acc2'])])); c.drawPath(pa, ap_)
         x.icon('target', cx, cy, 26, L['acc'], a=eo3(pg(t, 6.6, .5)))
     x.burst(cx, cy, 7.2, 40, 12)
 
@@ -202,7 +218,7 @@ def frame(sp, t):
     p = skia.Paint(); p.setShader(skia.GradientShader.MakeLinear([(0, 0), (0, H)], [col(L['bg'][0]), col(L['bg'][1]), col(L['bg'][2])], [0, .5, 1])); c.drawRect(skia.Rect(0, 0, W, H), p)
     zz = 1 + .025 * t / 10; c.translate(W / 2, H / 2); c.scale(zz, zz); c.translate(-W / 2, -H / 2)
     x = Ctx(c, L, t); L = dict(L); L['bg'] = L['bg']; x.L = L
-    u = eo3(pg(t, 0, .6)); x.text(sp['title'], 180, 66 + (1 - u) * 14, 25, L['acc'], a=u); x.text(sp['subtitle'], 180, 92 + (1 - u) * 14, 12, L['sub'], a=u, bold=False)
+    u = eo3(pg(t, 0, .6)); tl_, tsz = x.wrap(sp['title'], 316, 26, 18); x.text(tl_[0] if len(tl_) == 1 else ' '.join(tl_), 180, 66 + (1 - u) * 14, tsz, L['acc'], a=u); x.text(sp['subtitle'], 180, 92 + (1 - u) * 14, 12.5, L['sub'], a=u, bold=False)
     hp = eo3(pg(t, .4, .6))
     if hp > 0:
         g = skia.Paint(); g.setShader(skia.GradientShader.MakeRadial((180, HY + HH / 2), 200, [col(L['acc2'], 70 * hp), col(L['acc2'], 0)])); c.drawRect(skia.Rect(0, HY - 30, W, HY + HH + 30), g)
@@ -225,8 +241,10 @@ def frame(sp, t):
         x.icon(cd['icon'], 50, y + CARD_H / 2, 24, L['acc'], a=cp)
         lines, sz = x.fit(cd['t'], 338 - 22 - 70 - 14, 12.5)
         for i, ln in enumerate(lines): x.text(ln, 76, y + CARD_H / 2 + 4.5 + (i - (len(lines) - 1) / 2) * 14 * (1 if len(lines) > 1 else 0), sz, '#ffffff', a=cp, anchor='l')
-    cp = eo3(pg(t, T_CLOSE, .5)); x.text(sp['closing'], 180, 540 + (1 - cp) * 10, 12.5, '#ffffff', a=cp)
-    sr = eo3(pg(t, T_SRC, .5)); x.text(sp['source'], 180, 563, 8.5, L['sub'], a=sr * .8, bold=False)
+    cp = eo3(pg(t, T_CLOSE, .5)); cl_, csz = x.wrap(sp['closing'], 300, 16, 13.5)
+    for i, ln in enumerate(cl_): x.text(ln, 180, 552 + i * 21 + (1 - cp) * 10 + (0 if len(cl_) > 1 else 8), csz, '#ffffff', a=cp)
+    sr = eo3(pg(t, T_SRC, .5)); sl_, ssz = x.wrap(sp['source'], 316, 10.5, 8.5)
+    for i, ln in enumerate(sl_): x.text(ln, 180, 598 + i * 12, ssz, L['sub'], a=sr * .9, bold=False)
     return surf.makeImageSnapshot()
 
 def audio_wav(sp, path):
