@@ -6,17 +6,19 @@ import json, random, math
 Y0, Y1 = 164, 504            # usable band inside the safe area y158..528
 FILLS = ('panel', 'base', 'glow'); STROKES = ('acc', 'acc_soft', 'glow', 'sub')
 ANIMS = ('rise', 'pop', 'slide-left', 'fade'); CONNS = ('arrow', 'dash', 'curve'); LOOPS = ('pulse', 'float', 'none')
+MOTIFS = ('bars', 'dots', 'wave', 'nodes', 'ring', 'none')
 ACCENTS = ('sparks', 'none'); BALLS = ('acc', 'txt')
 
 STYLE_SYSTEM = """STAGE 2 of 2: choose the STYLE of a scene whose geometry is already fixed by code. You do not place anything; you only choose from these closed lists. Return ONE JSON object, nothing else.
 Keys (all validated by code):
 - "card_icons": a list with exactly N icon names, one per card in order, each chosen from the brief icons, picking the icon that best matches that card's text.
+- "card_motifs": a list with exactly N small drawn diagrams, one per card, each one of %s (bars = comparison or growth, dots = data points or a grid, wave = a signal or sequence, nodes = a network or connections, ring = a share or progress, none). Pick what illustrates that card's text; wide cards show it, narrow cards ignore it.
 - "card_fill": one of %s. "card_stroke": one of %s.
 - "anim": entrance animation, one of %s.
 - "connector": one of %s. "loop": motion on the icons, one of %s.
 - "accent": one of %s (sparks on the last card). "ball": ball colour, one of %s.
 - "camera": slow zoom, a number from 0 to 0.04.
-Choose a coherent look that fits the topic and differs from a plain default; every value must come from the lists. Nothing else is allowed in the JSON.""" % (FILLS, STROKES, ANIMS, CONNS, LOOPS, ACCENTS, BALLS)
+Choose a coherent look that fits the topic and differs from a plain default; every value must come from the lists. Nothing else is allowed in the JSON.""" % (MOTIFS, FILLS, STROKES, ANIMS, CONNS, LOOPS, ACCENTS, BALLS)
 
 def style_prompt(b):
     n = len(b['texts'])
@@ -28,11 +30,36 @@ def check_style(s, b):
     if not isinstance(s, dict): return ['style must be a JSON object']
     ci = s.get('card_icons')
     if not (isinstance(ci, list) and len(ci) == n and all(i in b['icons'] for i in ci)): e.append('card_icons must be a list of exactly %d names from %s; you gave %s' % (n, b['icons'], json.dumps(ci)[:80]))
+    cm = s.get('card_motifs')
+    if not (isinstance(cm, list) and len(cm) == n and all(m in MOTIFS for m in cm)): e.append('card_motifs must be a list of exactly %d values from %s; you gave %s' % (n, MOTIFS, json.dumps(cm)[:80]))
     for k, allowed in (('card_fill', FILLS), ('card_stroke', STROKES), ('anim', ANIMS), ('connector', CONNS), ('loop', LOOPS), ('accent', ACCENTS), ('ball', BALLS)):
         if s.get(k) not in allowed: e.append('%s must be one of %s; you gave %s' % (k, allowed, json.dumps(s.get(k))[:30]))
     c = s.get('camera')
     if not (isinstance(c, (int, float)) and not isinstance(c, bool) and 0 <= c <= .04): e.append('camera must be a number 0..0.04')
     return e
+
+def motif(kind, x, y, w, h, bt, rng):
+    """Small diagram in the box (x,y,w,h). Pure geometry, every element inside the box."""
+    E = []
+    if kind == 'bars':
+        k = 4; bw = (w - 6 * (k - 1)) / k; hs = sorted(rng.sample((.3, .45, .6, .8, 1.0), k))
+        for i in range(k):
+            bh = (h - 4) * hs[i]; E.append(dict(type='rect', x=round(x + i * (bw + 6)), y=round(y + h - bh), w=round(bw), h=round(bh), r=3, fill='acc' if i == k - 1 else 'acc_soft', beat=bt, anim='rise', delay=.08 * i))
+    elif kind == 'dots':
+        for r_ in range(3):
+            for c_ in range(3):
+                hi = (r_ + c_) % 3 == 0
+                E.append(dict(type='circle', x=round(x + w * (c_ + .5) / 3), y=round(y + h * (r_ + .5) / 3), r=4 if hi else 3, fill='acc' if hi else 'acc_soft', beat=bt, anim='pop', delay=.05 * (r_ * 3 + c_)))
+    elif kind == 'wave':
+        pts = [[round(x + w * i / 5), round(y + h / 2 + (h * .32) * math.sin(i * 1.25 + rng.random()))] for i in range(6)]
+        E.append(dict(type='line', pts=pts, smooth=True, sw=3, color='acc', beat=bt, anim='draw', dur=.7))
+    elif kind == 'nodes':
+        P = [(x + w * .2, y + h * .75), (x + w * .5, y + h * .22), (x + w * .8, y + h * .7)]
+        E.append(dict(type='line', pts=[[round(a), round(b)] for a, b in P], sw=2, color='acc_soft', beat=bt, anim='draw', dur=.6))
+        for i, (a, b) in enumerate(P): E.append(dict(type='circle', x=round(a), y=round(b), r=6 if i == 1 else 5, fill='acc', beat=bt, anim='pop', delay=.1 * i))
+    elif kind == 'ring':
+        r_ = min(w, h) / 2 - 2; E.append(dict(type='ring', x=round(x + w / 2), y=round(y + h / 2), r=round(r_), value=round(rng.choice((.6, .7, .8, .9)), 2), color='acc', stroke='glow', beat=bt, anim='draw', dur=.7))
+    return E
 
 def _rows(n, weights, gap=22):
     tot = Y1 - Y0 - gap * (len(weights) - 1); sw = sum(weights); y = Y0; out = []
@@ -141,17 +168,26 @@ def build(b, st, seed):
             kk = 1.2 if big else 1.0
             els.append(dict(type='icon', name=st['card_icons'][k], x=x + 32, y=round(y + h / 2 - (6 if h >= 70 else 0)), k=kk, color='acc', beat=bt, anim='pop', **({'loop': st['loop']} if st['loop'] != 'none' else {})))
             tx, anchor, mw = x + 58, 'lm', w - 58 - 14
+            mot = st['card_motifs'][k] if (w >= 240 and h >= 84 and st['card_motifs'][k] != 'none') else None
+            if mot: mw -= 78
         else:
+            mot = st['card_motifs'][k] if (h >= 122 and st['card_motifs'][k] != 'none') else None; band = True
             tx, anchor, mw = x + w / 2, 'mm', w - 24
             if h >= 100:
                 els.append(dict(type='icon', name=st['card_icons'][k], x=round(x + w / 2), y=y + 19, k=.8, color='acc', beat=bt, anim='pop', **({'loop': st['loop']} if st['loop'] != 'none' else {})))
-        ty = (y + h / 2 - (6 if h >= 70 else 0)) if ic else ((y + 36 + y + h - 6) / 2 if h >= 100 else y + h / 2)
-        avail = (h - 16) if ic else (h - 42 if h >= 100 else h - 12)
+        ty = (y + h / 2 - (6 if h >= 70 else 0)) if ic else ((y + 36 + y + h - 6 - (36 if mot else 0)) / 2 if h >= 100 else y + h / 2)
+        avail = (h - 16) if ic else ((h - 42 - (36 if mot else 0)) if h >= 100 else h - 12)
         sz = None
         for cand in ((13, 12, 11, 10.5) if ic else (12, 11, 10.5, 10)):
             ln = render.wrap(probe, o['t'].strip(), scn.font(ff_, cand, 600), mw)
             if len(ln) <= 3 and len(ln) * cand * 1.25 <= avail: sz = cand; break
+        if not sz and mot:  # no room beside the diagram: drop the diagram on this card, give the text the full width
+            mot = None; mw = (w - 58 - 14) if ic else (w - 24); avail = (h - 16) if ic else ((h - 42) if h >= 100 else h - 12)
+            for cand in ((13, 12, 11, 10.5) if ic else (12, 11, 10.5, 10)):
+                ln = render.wrap(probe, o['t'].strip(), scn.font(ff_, cand, 600), mw)
+                if len(ln) <= 3 and len(ln) * cand * 1.25 <= avail: sz = cand; break
         assert sz, 'text %r does not fit its card (%d lines) in layout %s: card too small' % (o['t'][:30], len(ln), layout)
+        if mot: els += motif(mot, x + w - 84, y + 14, 70, h - 32, bt, rng) if ic else motif(mot, x + 22, y + h - 38, w - 44, 26, bt, rng)
         els.append(dict(type='text', t=o['t'].strip(), x=round(tx), y=round(ty), size=sz, w=600, maxw=round(mw), anchor=anchor, color='txt', beat=bt, anim=an if an != 'slide-left' else 'rise'))
         if h >= 76 and ic: els.append(dict(type='bar', x=x + 58, y=y + h - 14, w=w - 58 - 16, h=5, value=round((k + 1) / n, 2), fill='acc', stroke='glow', beat=bt, anim='draw'))
     # moving ball hops from card to card

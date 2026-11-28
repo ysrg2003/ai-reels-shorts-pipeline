@@ -30,6 +30,7 @@ def check(b, sents, iconset):
     ids = b.get('quote_ids')
     if not (isinstance(ids, list) and 2 <= len(ids) <= 4 and all(isinstance(i, int) and 0 <= i < len(sents) for i in ids)): errs.append('quote_ids must be 2-4 integers between 0 and %d' % (len(sents) - 1)); ids = []
     if b.get('layout') not in LAYOUTS: errs.append('layout must be one of %s' % (LAYOUTS,))
+    if b.get('layout') == 'curve-with-ball' and isinstance(b.get('texts'), list) and len(b['texts']) < 4: errs.append('curve-with-ball needs 4 or 5 texts; with 3 texts choose another layout')
     nb = b.get('beats')
     if nb not in (3, 4): errs.append('beats must be 3 or 4'); nb = 3
     tx = b.get('texts')
