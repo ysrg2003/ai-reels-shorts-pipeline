@@ -254,7 +254,29 @@ def draw_flow(x, sp):
         x.icon(icons[i], px, py, 24, L['acc'], a=cl(pp), sc=pp)
         if t >= arr: x.burst(px, py, arr, 20, 6)
 
-MOTIFS = {'funnel': (plan_funnel, draw_funnel), 'curve': (plan_curve, draw_curve), 'layers': (plan_layers, draw_layers), 'flow': (plan_flow, draw_flow)}
+
+CMP_T = dict(b1=1.0, b2=2.8, ar=5.0, pulse=6.2)
+def plan_compare(sp): return dict(taps=[1.0, 1.3, 1.6, 2.8, 3.1, 3.4], drop=4.0, accents=[CMP_T['b2'] + 1.0, CMP_T['ar'], CMP_T['pulse']])
+def draw_compare(x, sp):
+    c, t, L = x.c, x.t, x.L; mp = sp['mp']; h1, h2 = mp.get('before', 30) / 100.0, mp.get('after', 80) / 100.0
+    base = 184; H_ = 118
+    x.line([(30, base), (300, base)], 2.2, L['sub'], a=190)
+    for k, (cx, hh, tt, hot) in enumerate(((100, h1, CMP_T['b1'], False), (230, h2, CMP_T['b2'], True))):
+        u = eo3(pg(t, tt, 1.1)); hgt = H_ * hh * u
+        if u <= 0: continue
+        r = skia.RRect.MakeRectXY(skia.Rect(cx - 34, base - hgt, cx + 34, base), 8, 8)
+        fp = x.P(); fp.setShader(skia.GradientShader.MakeLinear([(0, base - hgt), (0, base)], [col(L['acc'] if hot else L['dim'], 235 if hot else 150), col(L['acc2'] if hot else L['card'][1], 200 if hot else 120)])); 
+        if hot: x.glow(cx, base - hgt, 40, L['acc'], 80 * u, 14)
+        c.drawRRect(r, fp); c.drawRRect(r, x.P(Style=skia.Paint.kStroke_Style, StrokeWidth=1.6, Color=col(L['acc'] if hot else L['sub'], 200)))
+        ic = 'target' if hot else 'database'; ip = eob(pg(t, tt + .9, .45)); x.icon(ic, cx, base - hgt - 22, 26, L['acc'] if hot else L['sub'], a=cl(ip), sc=ip)
+    ap = eo3(pg(t, CMP_T['ar'], .8))
+    if ap > 0:
+        y1 = base - H_ * h1 - 40; y2 = base - H_ * h2 - 40
+        x.line(partial([(100, y1), (165, min(y1, y2) - 16), (230, y2)], ap), 3, L['acc'], L['acc2'], grad=((100, 40), (230, 40)))
+        if ap > .95: x.burst(230, y2, CMP_T['ar'] + .6, 26, 8)
+    pl = pg(t, CMP_T['pulse'], .6)
+    if pl > 0: x.glow(230, base - H_ * h2, 60 * eo3(pl), L['acc2'], 90 * (1 - pl), 16)
+MOTIFS = {'funnel': (plan_funnel, draw_funnel), 'curve': (plan_curve, draw_curve), 'layers': (plan_layers, draw_layers), 'flow': (plan_flow, draw_flow), 'compare': (plan_compare, draw_compare)}
 T_CARD = (2.0, 4.2, 6.6); T_CLOSE, T_SRC = 8.4, 8.7
 
 def events(sp):
@@ -273,6 +295,8 @@ def sfx_events(sp):
     elif sp['motif'] == 'curve':
         ev += [(1.0, 'sweep', 0)] + [(1.2 + .2 * i, 'tick', i) for i in range(4)] + [(1.6, 'soft', 0), (4.0, 'rise', 0)]
         ev += [(CKT[i], 'ping', i) for i in range(3)] + [(CKT[i], 'sparkle', i) for i in range(3)] + [(6.8, 'icon', 0)]
+    elif sp['motif'] == 'compare':
+        ev += [(CMP_T['b1'], 'rise', 0), (CMP_T['b1'] + .9, 'icon', 0), (CMP_T['b2'], 'rise', 1), (CMP_T['b2'] + 1.0, 'hit', 0), (CMP_T['b2'] + 1.1, 'sparkle', 0), (CMP_T['ar'], 'sweep', 0), (CMP_T['ar'] + .6, 'ping', 0), (CMP_T['pulse'], 'arrive', 0)]
     elif sp['motif'] == 'flow':
         g = flow_geom(sp); ev += [(g['nt'][i], 'pop', i) for i in range(g['n'])] + [(g['nt'][i] + .3, 'tick', i) for i in range(g['n'] - 1)]
         ev += [(3.6, 'sweep', 0)] + [(g['arr'][i], 'ping', i) for i in range(g['n'] - 1)] + [(g['arr'][-1], 'sparkle', 0)]
