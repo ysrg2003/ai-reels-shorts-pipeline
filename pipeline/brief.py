@@ -50,7 +50,7 @@ def check(b, sents, iconset):
         bt = o.get('beat')
         if not (isinstance(bt, int) and 0 <= bt < nb): errs.append('texts[%d] beat must be 0..%d' % (k, nb - 1))
         else: per[bt] = per.get(bt, 0) + 1
-    if per and (per.get(0, 0) < 1 or max(per.values()) > 2): errs.append('beat 0 needs at least 1 text and no beat may have more than 2')
+    if per and (any(per.get(i, 0) < 1 for i in range(nb)) or max(per.values()) > 2): errs.append('every beat 0..%d needs at least 1 text and no beat may have more than 2 (so use at least %d texts)' % (nb - 1, nb))
     ic = b.get('icons')
     if not (isinstance(ic, list) and 1 <= len(ic) <= 3 and all(i in iconset for i in ic)): errs.append('icons must be 1-3 names from the icon list')
     h = b.get('hook')

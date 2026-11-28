@@ -8,6 +8,7 @@ ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/mac
 # Avoided: google_gemini gemini-3.7-flash (hangs), gemini-3-flash (404), huggingface (needs pre-paid credits),
 # several openrouter ':free' slugs (now paid-only) and nvidia models past end of life.
 BRIEF = os.environ.get('LOCKED_BRIEF', '1') == '1'
+SK = os.environ.get('SKELETON', '1') == '1'  # code-built layout skeleton; the model only picks style inside it
 MODELS_ENV = os.environ.get('DRAFT_MODELS')
 CHAIN_MODE = os.environ.get('DRAFT_USE_CHAIN', '1') == '1'  # default: the router's own multi-key/model failover; no hand-rolled model list
 TARGET = int(os.environ.get('REVIEW_TARGET', '7')); FLOOR = int(os.environ.get('REVIEW_FLOOR', '6'))
@@ -139,12 +140,22 @@ def main():
         for attempt in range(int(os.environ.get('DRAFT_ATTEMPTS', '10'))):
             user = (brief.lock_prompt(bf) if bf else '') + 'SOURCE SENTENCES (pick quote_ids from these, and only state facts they support):\n' + listing + '\nTopic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
-            try:
-                pv, mdl = MODELS[attempt % len(MODELS)]
-                kw = {} if (CHAIN_MODE and not MODELS_ENV) else dict(provider=pv, model=mdl)
-                spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative' if CHAIN_MODE else 'default'), **kw, operation='reels_topic_spec',
-                                            system_prompt=SYSTEM.replace('{SCENES}', scene_examples()).replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
-            except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
+            if bf and SK:
+                from . import skeleton
+                try:
+                    st = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_style', system_prompt=skeleton.STYLE_SYSTEM,
+                                              user_prompt=skeleton.style_prompt(bf) + (('Previous style was rejected by code: ' + err) if err else ''))
+                except AllProvidersFailed as e: print('router failed (style):', str(e)[:160]); err = 'provider error'; continue
+                se = skeleton.check_style(st, bf)
+                if se: err = 'style rejected: ' + '; '.join(se)[:400]; print('attempt', attempt + 1, 'rejected:', err[:300]); continue
+                spec = {'template': 'scene', 'beats': bf['beats'], 'scene': skeleton.build(bf, st, idea['id'] + str(attempt))}
+            else:
+              try:
+                  pv, mdl = MODELS[attempt % len(MODELS)]
+                  kw = {} if (CHAIN_MODE and not MODELS_ENV) else dict(provider=pv, model=mdl)
+                  spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative' if CHAIN_MODE else 'default'), **kw, operation='reels_topic_spec',
+                                              system_prompt=SYSTEM.replace('{SCENES}', scene_examples()).replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
+              except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
             spec['id'] = idea['id']
             if bf:
                 for k in ('hook', 'title', 'subtitle', 'closing', 'yt_title', 'description', 'quote_ids'): spec[k] = bf[k]
