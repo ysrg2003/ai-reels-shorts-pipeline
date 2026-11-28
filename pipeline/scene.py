@@ -109,6 +109,13 @@ def validate(sc, ff, n_beats):
             _num(e.get('r', 8), 3, 24, tag + ' r')
     assert any(e['type'] in ('line', 'ball', 'rect', 'circle', 'ring', 'bar', 'stack', 'chip') for e in els), 'scene needs at least one shape, not only text'
     assert len({e.get('beat', 0) for e in els}) >= min(3, n_beats), 'spread the elements over at least %d beats' % min(3, n_beats)
+    def hit(a, b): return a[0] < b[2] - 1 and b[0] < a[2] - 1 and a[1] < b[3] - 1 and b[1] < a[3] - 1
+    for e in els:
+        if e['type'] == 'icon': bb = (e['x'] - 17 * e.get('k', 1), e['y'] - 17 * e.get('k', 1), e['x'] + 17 * e.get('k', 1), e['y'] + 17 * e.get('k', 1)); what = 'icon'
+        elif e['type'] == 'stack': bb = (e['x'] - 14, e['y'] - 14, e['x'] + e['w'] + 14, e['y'] + e['h'] + 14); what = 'stack'
+        else: continue
+        for (j, o) in boxes:
+            if hit(bb, o): raise AssertionError('%s at (%s,%s) overlaps the text of element %d: move one of them' % (what, e['x'], e['y'], j))
     assert min(a for a, _ in ext) <= 260 and max(b for _, b in ext) >= 430, 'use the whole content area: elements must reach from y<=260 down to y>=430 (the bottom third must not be empty)'
     cam = sc.get('camera') or {}
     if cam: _num(cam.get('push', 0), 0, .08, 'camera push')
