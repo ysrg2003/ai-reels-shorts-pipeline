@@ -4,31 +4,52 @@ import json, os, sys
 from . import sourcecheck
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/machine-learning/', 'https://help.openai.com/', 'https://www.ibm.com/think/topics/', 'https://cloud.google.com/discover/what-is', 'https://learn.microsoft.com/')
-SYSTEM = """You write specs for 10-second English explainer Shorts about AI, for a USA/English/Europe audience.
-Return ONE JSON object with keys: id (kebab-case), hook (exactly 2 short lines, a question or hook, <=14 chars each line is NOT required but keep short), title (<=24 chars), subtitle (<=30 chars), template (steps|cards|flow), items (3 or 4 objects with head <=22 chars and detail <=70 chars), closing (<=44 chars), source_name, source_url, must_contain (2-4 EXACT verbatim sentences or phrases copied from the source page that support every claim), yt_title, description (<=300 chars, plain, no links), hashtags (exactly 3, first #AI, last #Shorts).
-Rules: every claim must be supported by a must_contain quote; no figures unless they appear in a quote; never give medical/financial advice; do not mention products as better or worse. source_url must start with one of the allowed prefixes."""
+SYSTEM = """You design 10-second English explainer Shorts about AI for a USA/English/Europe audience. You choose the facts, the scene layout and the icons. Return ONE JSON object, nothing else.
+Keys: id (kebab-case); hook (exactly 2 lines, 3-18 characters each: a curious question or claim, typed on screen); title (<=24 chars); subtitle (<=32); icon (optional hero icon name); template; items (3 or 4 objects); closing (<=46); source_name; source_url; must_contain (2-4 phrases copied EXACTLY, word for word, from the source page, that support every claim shown); yt_title; description (<=300 chars, no links); hashtags (exactly 3, first #AI, last #Shorts).
+template picks the scene layout. Choose the one that fits the idea (do not always use steps):
+- steps: numbered list. item {head<=24, detail<=78, icon?}
+- cards: stacked cards. item {head, detail, icon?}
+- flow: connected pipeline, 3-4 stages. item {head, detail, icon?}
+- loop: cycle diagram, 3-4 nodes, optional top-level "center" (<=12 chars). item {head<=14, detail<=34, icon?}
+- bars: horizontal bars; every number must be in a must_contain quote. item {head, value (number), detail (value text)}
+- chips: pieces of text as chips, e.g. tokens. item {head (the piece), detail (caption shown after the piece appears)}
+- compare: two columns, top-level "columns": [A, B]. item {head (row label), left, right (<=78)}
+- bubbles: chat. item {side: "user"|"ai", detail}
+- bignum: item 0 = {head: the big figure, detail: what it measures}, other items = {head, detail}. The figure must be in a must_contain quote.
+Icons (optional, vary them): {ICONS}.
+Rules: every claim on screen must be backed by a must_contain quote from the page; no figure that is not in a quote; no medical, legal or financial advice; no brand rankings. source_url must start with one of the allowed prefixes. Keep wording simple, concrete, factual."""
+def icons():
+    try:
+        from . import render
+        return ', '.join(render.lucide_names())
+    except Exception: return ''
 def main():
     from ai_router import AIRouter, AllProvidersFailed
+    from . import make
     q = json.load(open(ROOT + '/topics/queue.json')); mp = ROOT + '/manifest.json'
     mani = json.load(open(mp)) if os.path.exists(mp) else []
     have = [x['id'] for x in q] + [x['id'] for x in mani]
     ideas = json.load(open(ROOT + '/topics/ideas.json'))
     todo = [i for i in ideas if i['id'] not in have]
     if not todo: print('no ideas left: extend topics/ideas.json'); return 3
-    idea = todo[0]
+    idea = todo[0]; used_t = [x['template'] for x in q[-3:]] + []
     router = AIRouter(config_dir=os.environ.get('AI_ROUTER_CONFIG_DIR', 'ai-provider-router/config'), state_db=os.environ.get('AI_ROUTER_STATE_DB', '/tmp/ai_router.db'))
+    providers = os.environ.get('AI_ROUTER_PROVIDERS', 'gemini,nvidia,huggingface,groq')
+    err = ''
     try:
-        for attempt in range(3):
-            user = 'Topic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\n%s' % (
-                idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ('Previous attempt failed: ' + err) if attempt else '')
-            try: spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_topic_spec', system_prompt=SYSTEM, user_prompt=user)
-            except AllProvidersFailed as e: print('router failed:', e); return 4
+        for attempt in range(4):
+            user = 'Topic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
+                idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
+            try:
+                spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'default'), providers=providers, operation='reels_topic_spec',
+                                            system_prompt=SYSTEM.replace('{ICONS}', icons()), user_prompt=user)
+            except AllProvidersFailed as e: print('router failed:', str(e)[:400]); return 4
             spec['id'] = idea['id']
             try:
                 assert spec['source_url'].startswith(ALLOWED), 'source not on allowlist'
-                err = '; '.join(sourcecheck.check(spec))
-            except Exception as e: err = str(e)
-            if not err: q.append(spec); json.dump(q, open(ROOT + '/topics/queue.json', 'w'), indent=1); print('drafted + verified', spec['id']); return 0
+                make.validate(spec); err = '; '.join(sourcecheck.check(spec))
+            except Exception as e: err = 'invalid spec: %s: %s' % (type(e).__name__, e)
+            if not err: q.append(spec); json.dump(q, open(ROOT + '/topics/queue.json', 'w'), indent=1); print('drafted + verified', spec['id'], spec['template']); return 0
             print('attempt', attempt + 1, 'rejected:', err[:300])
     finally: router.close()
     return 2

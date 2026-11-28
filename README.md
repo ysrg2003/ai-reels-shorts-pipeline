@@ -23,3 +23,16 @@ Locally: `pip install numpy pillow && python scripts/fetch_assets.py && python -
 
 ## Status
 Rendering and the source gate are tested. Drafting with the router and publishing are not. Publishing (Zernio for Facebook) is not wired yet.
+
+## Open-source parts fetched at run time (nothing licensed is committed)
+| What | Licence | Used for |
+| --- | --- | --- |
+| VCSL Frame Drum samples (sgossner/VCSL) | CC0 1.0 | all audio |
+| Google Fonts (Lexend, Manrope, Sora, Outfit, Rubik, Figtree, Poppins) | SIL OFL 1.1 | on-screen text |
+| Lucide icons (lucide-icons/lucide) | ISC | scene icons (rendered with CairoSVG) |
+| CairoSVG (pip) | LGPL-3.0, used as a library, not bundled | SVG to PNG |
+| NumPy, Pillow (pip) | BSD / HPND | frames and audio |
+| ffmpeg (apt) | LGPL/GPL, used as a program | encoding |
+
+## Template kinds
+steps, cards, flow, loop, bars, chips, compare, bubbles, bignum. `python tests/kinds.py` renders all of them to `tests/kinds.png`.

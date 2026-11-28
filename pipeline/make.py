@@ -5,11 +5,37 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'out'); MANI = os.path.join(ROOT, 'manifest.json')
 def load(p, d):
     return json.load(open(p)) if os.path.exists(p) else d
+def ICONSET(): return set(render.lucide_names()) | set(render.ICONS)
+KINDS = ('steps', 'cards', 'flow', 'loop', 'bars', 'chips', 'compare', 'bubbles', 'bignum')
+LIM = dict(title=24, subtitle=32, closing=46, head=24, detail=78)
+def lint(s):
+    for k in ('title', 'subtitle', 'closing'): assert len(s[k]) <= LIM[k], '%s too long' % k
+    for l in s['hook']: assert 3 <= len(l) <= 18, 'hook line length'
+    for it in s['items']:
+        assert len(it['head']) <= LIM['head'], 'head too long: ' + it['head']
+        for key in ('detail', 'left', 'right'):
+            if key in it: assert len(it[key]) <= LIM['detail'], key + ' too long'
+        if s['template'] == 'bars': float(it['value'])
+        if s['template'] == 'compare': assert 'left' in it and 'right' in it
+    if s['template'] == 'compare': assert len(s.get('columns', [])) == 2
 def validate(s):
     for k in ('id', 'hook', 'title', 'subtitle', 'template', 'items', 'closing', 'source_name', 'source_url', 'must_contain', 'yt_title', 'description', 'hashtags'):
         if k not in s: raise SystemExit('spec %s missing %s' % (s.get('id'), k))
-    assert s['template'] in ('steps', 'cards', 'flow') and 3 <= len(s['items']) <= 4 and len(s['hook']) == 2
+    assert s['template'] in KINDS and 3 <= len(s['items']) <= 4 and len(s['hook']) == 2, 'template/items/hook'
+    if s.get('icon'): assert s['icon'] in ICONSET(), 'icon'
+    for it in s['items']:
+        if it.get('icon'): assert it['icon'] in ICONSET(), 'item icon'
+    lint(s)
     assert s['source_url'].startswith('https://') and len(s['hashtags']) == 3
+def overflow_check(v):
+    """Render-gate: the final frame must leave the side margins and safe zones empty (no text off the canvas)."""
+    import numpy as np
+    t = v.tl['dur'] - .05; im = np.asarray(v.frame(t).convert('RGB'), dtype=np.int16); bg = np.asarray(v.bg(), dtype=np.int16)
+    diff = np.abs(im - bg).sum(2) > 40; S = render.S
+    margin = np.concatenate([diff[:, :10 * S].ravel(), diff[:, -10 * S:].ravel()])
+    if margin.any(): raise SystemExit('RENDER CHECK FAILED: content in side margin (text overflow) for ' + v.s['id'])
+    body = diff[150 * S:600 * S].sum()
+    if body < 2000 * S: raise SystemExit('RENDER CHECK FAILED: body nearly empty for ' + v.s['id'])
 def main():
     queue = load(os.path.join(ROOT, 'topics', 'queue.json'), []); mani = load(MANI, [])
     done = {m['id'] for m in mani}
@@ -25,6 +51,7 @@ def main():
     os.makedirs(OUT, exist_ok=True); wav = '%s/%s.wav' % (OUT, spec['id']); mp4 = '%s/%s.mp4' % (OUT, spec['id'])
     stats = audio.build(tl, look['groove'], look['pitch'], wav)
     v = render.Video(spec, look, tl)
+    overflow_check(v)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (render.CW, render.CH), '-r', str(render.FPS), '-i', '-',
            '-i', wav, '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', mp4]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
