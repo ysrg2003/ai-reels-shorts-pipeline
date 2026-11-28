@@ -66,7 +66,9 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=10,
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
         d.setdefault('layout', 'vertical-flow'); d['beats'] = 3; repair_quotes(d, sents); last = json.loads(json.dumps(d))
         errs = widen_subtitle(d, brief.check(d, sents, iset)) + check_design(d, avoid_motifs, recent_audio) + check_text(d)
-        if not errs: errs = judge(router, d, log, mid_phrase(d, sents), sents)
+        if not errs:
+            errs = judge(router, d, log, mid_phrase(d, sents), sents)
+            if errs: errs = apply_fixes(d, errs, sents, iset)
         if len(d.get('icons') or []) != 3 or len(d.get('texts') or []) != 3: errs.append('exactly 3 texts and 3 icons')
         if not errs: log('design accepted on attempt', a + 1, '| motif', d['motif'], '| answered by', d.get('provider'), d.get('model'), '(route %s)' % d.get('route')); return d
         err = '; '.join(errs)[:700] + ((' | ALSO the previous attempt was rejected for: ' + prev) if prev else ''); prev = '; '.join(errs)[:300]; log('attempt', a + 1, 'rejected by code:', err[:300])
@@ -96,6 +98,16 @@ def repair_quotes(d, sents):
         if isinstance(o, dict) and isinstance(o.get('quote_id'), int) and o['quote_id'] not in ids: ids.append(o['quote_id'])
     if isinstance(d.get('quote_ids'), list) or ids: d['quote_ids'] = ids[:4]
     return d
+def apply_fixes(d, errs, sents, iset):
+    """If the judge rejected cards but gave a replacement for each rejected card, use the replacement only when code accepts it (3-7 words, <=32 chars, words from the same source sentence) and every other check still passes. Otherwise keep the errors."""
+    fx = d.pop('_fixes', {})
+    bad = [i for i in range(len(d['texts'])) if any(e.startswith('card %d ' % (i + 1)) for e in errs)]
+    if not bad or any(i not in fx for i in bad) or len(bad) != len(errs): return errs
+    new = json.loads(json.dumps(d))
+    for i in bad: new['texts'][i]['t'] = fx[i].rstrip('.')
+    if any(not (3 <= len(new['texts'][i]['t'].split()) <= 7 and len(new['texts'][i]['t']) <= 32) for i in bad): return errs
+    if widen_subtitle(new, brief.check(new, sents, iset)) or check_text(new): return errs
+    d['texts'] = new['texts']; return []
 def widen_subtitle(d, errs):
     """The shared brief check caps the subtitle at 32 characters; this layout draws it in one line of 316 px, so the limit here is what MEASURES as fitting (code-computed), max 40 chars."""
     c = d.get('closing')
@@ -130,4 +142,5 @@ def judge(router, d, log=print, suspects=(), sents=None):
     log('judge answered by', r.get('provider') if isinstance(r, dict) else None, r.get('model') if isinstance(r, dict) else None)
     c = r.get('cards') if isinstance(r, dict) else None
     if not (isinstance(c, list) and len(c) == len(cards) and all(isinstance(x, dict) and isinstance(x.get('complete'), bool) for x in c)): return ['completeness judge gave an invalid answer: retry']
+    d['_fixes'] = {i: str(x['fix']).strip() for i, x in enumerate(c) if not x['complete'] and x.get('fix')}
     return ['card %d %r is not a complete phrase (%s)%s' % (i + 1, cards[i][:34], str(x.get('why', ''))[:60], (' suggestion: ' + str(x['fix'])[:50]) if x.get('fix') else '') for i, x in enumerate(c) if not x['complete']]
