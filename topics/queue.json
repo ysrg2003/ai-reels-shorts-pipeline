@@ -5399,5 +5399,1295 @@
    "#Shorts"
   ],
   "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       262
+      ],
+      [
+       205,
+       284
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       205,
+       384
+      ],
+      [
+       155,
+       406
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 55,
+     "y": 164,
+     "w": 249,
+     "h": 95,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 293,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "search",
+     "x": 87,
+     "y": 206,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       220,
+       215
+      ],
+      [
+       234,
+       229
+      ],
+      [
+       248,
+       217
+      ],
+      [
+       262,
+       194
+      ],
+      [
+       276,
+       200
+      ],
+      [
+       290,
+       222
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.7
+    },
+    {
+     "type": "text",
+     "t": "Detecting rare occurrences",
+     "x": 113,
+     "y": 206,
+     "size": 13,
+     "w": 600,
+     "maxw": 99,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 113,
+     "y": 245,
+     "w": 175,
+     "h": 5,
+     "value": 0.33,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 71,
+     "y": 287,
+     "w": 267,
+     "h": 95,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 298,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "shield-check",
+     "x": 103,
+     "y": 328,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "ring",
+     "x": 289,
+     "y": 332,
+     "r": 30,
+     "value": 0.7,
+     "color": "acc",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.7
+    },
+    {
+     "type": "text",
+     "t": "Protects your data",
+     "x": 129,
+     "y": 328,
+     "size": 13,
+     "w": 600,
+     "maxw": 117,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 129,
+     "y": 368,
+     "w": 193,
+     "h": 5,
+     "value": 0.67,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 409,
+     "w": 267,
+     "h": 95,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 278,
+     "y": 420,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 54,
+     "y": 450,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       219,
+       470
+      ],
+      [
+       240,
+       437
+      ],
+      [
+       261,
+       467
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.6
+    },
+    {
+     "type": "circle",
+     "x": 219,
+     "y": 470,
+     "r": 5,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.0
+    },
+    {
+     "type": "circle",
+     "x": 240,
+     "y": 437,
+     "r": 6,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 261,
+     "y": 467,
+     "r": 5,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "Leans more on machine learning",
+     "x": 80,
+     "y": 450,
+     "size": 13,
+     "w": 600,
+     "maxw": 117,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 490,
+     "w": 193,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 269,
+     "y": 423,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-anomaly-detection",
+  "hook": [
+   "What is anomaly?",
+   "Spotting the rare."
+  ],
+  "title": "Anomaly Detection",
+  "subtitle": "Protecting your system",
+  "closing": "Detecting rare occurrences protects your data.",
+  "yt_title": "What is Anomaly Detection and How It Protects Data",
+  "description": "Anomaly detection examines specific data points to detect rare occurrences and protect your system using machine learning.",
+  "layout": "vertical-flow",
+  "must_contain": [
+   "anomaly detection is examining specific data points and detecting rare occurrences that seem suspicious because they're different from the established pattern of behaviors.",
+   "it provides an automated means of detecting harmful outliers and protects your data.",
+   "today, anomaly detection leans more on machine learning (ml)."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/anomaly-detection/",
+  "source_name": "AWS, What anomaly detection is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "ring",
+     "x": 180.0,
+     "y": 326,
+     "r": 44,
+     "value": 0.75,
+     "color": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.9
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 180.0,
+     "y": 326,
+     "k": 1.3,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       252
+      ],
+      [
+       180,
+       278
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       124,
+       420
+      ],
+      [
+       156,
+       367
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       236,
+       420
+      ],
+      [
+       204,
+       367
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "dash": false,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 85,
+     "y": 164,
+     "w": 190,
+     "h": 84,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 264,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 117,
+     "y": 200,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Analyzing digital text tone",
+     "x": 143,
+     "y": 200,
+     "size": 13,
+     "w": 600,
+     "maxw": 118,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 143,
+     "y": 234,
+     "w": 116,
+     "h": 5,
+     "value": 0.33,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 424,
+     "w": 152,
+     "h": 80,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 163,
+     "y": 435,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Scan text to determine attitude",
+     "x": 98,
+     "y": 464,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 186,
+     "y": 424,
+     "w": 152,
+     "h": 80,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 435,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Mine large amount of data",
+     "x": 262,
+     "y": 464,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 438,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-sentiment-analysis",
+  "hook": [
+   "What is sentiment",
+   "analysis?"
+  ],
+  "title": "Sentiment Analysis",
+  "subtitle": "Analyzing text emotion",
+  "closing": "Sentiment analysis determines if text tone is positive or negative.",
+  "yt_title": "What is Sentiment Analysis?",
+  "description": "Learn how sentiment analysis processes digital text to determine emotional tone.",
+  "layout": "radial",
+  "must_contain": [
+   "sentiment analysis is the process of analyzing digital text to determine if the emotional tone of the message is positive, negative, or neutral.",
+   "sentiment analysis tools can scan this text to automatically determine the author's attitude towards a topic.",
+   "analyze at scale businesses constantly mine information from a large amount of unstructured data, such as emails, chatbot transcripts, surveys, customer relationship management records, and product feedback."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/sentiment-analysis/",
+  "source_name": "AWS, What sentiment analysis is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       173,
+       231
+      ],
+      [
+       187,
+       231
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       264,
+       302
+      ],
+      [
+       180,
+       326
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 148,
+     "h": 135,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 159,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "database",
+     "x": 96,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       65,
+       280
+      ],
+      [
+       96,
+       267
+      ],
+      [
+       127,
+       279
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.6
+    },
+    {
+     "type": "circle",
+     "x": 65,
+     "y": 280,
+     "r": 5,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.0
+    },
+    {
+     "type": "circle",
+     "x": 96,
+     "y": 267,
+     "r": 6,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 127,
+     "y": 279,
+     "r": 5,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "Process of generating new data",
+     "x": 96,
+     "y": 228,
+     "size": 12,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 164,
+     "w": 148,
+     "h": 135,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "sparkles",
+     "x": 264,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       212,
+       277
+      ],
+      [
+       233,
+       281
+      ],
+      [
+       254,
+       276
+      ],
+      [
+       274,
+       266
+      ],
+      [
+       295,
+       268
+      ],
+      [
+       316,
+       275
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.7
+    },
+    {
+     "type": "text",
+     "t": "Making small changes to data",
+     "x": 264,
+     "y": 228,
+     "size": 12,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 329,
+     "w": 316,
+     "h": 175,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 340,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 54,
+     "y": 410,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "rect",
+     "x": 254,
+     "y": 444,
+     "w": 13,
+     "h": 42,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 2,
+     "anim": "rise",
+     "delay": 0.0
+    },
+    {
+     "type": "rect",
+     "x": 273,
+     "y": 423,
+     "w": 13,
+     "h": 63,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 2,
+     "anim": "rise",
+     "delay": 0.08
+    },
+    {
+     "type": "rect",
+     "x": 292,
+     "y": 403,
+     "w": 13,
+     "h": 83,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 2,
+     "anim": "rise",
+     "delay": 0.16
+    },
+    {
+     "type": "rect",
+     "x": 311,
+     "y": 375,
+     "w": 13,
+     "h": 111,
+     "r": 3,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "rise",
+     "delay": 0.24
+    },
+    {
+     "type": "text",
+     "t": "Enrich datasets by creating variations",
+     "x": 80,
+     "y": 410,
+     "size": 13,
+     "w": 600,
+     "maxw": 166,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 80,
+     "y": 490,
+     "w": 242,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 343,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-data-augmentation",
+  "hook": [
+   "What is data augmentation?",
+   "Growing limited data sets."
+  ],
+  "title": "Data Augmentation",
+  "subtitle": "Generating new data",
+  "closing": "Data augmentation artificially generates new data from existing data.",
+  "yt_title": "What is Data Augmentation and How It Works",
+  "description": "Data augmentation is the process of artificially generating new data from existing data to train machine learning models.",
+  "layout": "side-by-side-then-result",
+  "must_contain": [
+   "data augmentation is the process of artificially generating new data from existing data, primarily to train machine learning (ml) models.",
+   "data augmentation artificially increases the dataset by making small changes to the original data, such as creating fully artificially generated data.",
+   "enhanced model performance data augmentation techniques can help enrich datasets by creating many variations of existing data."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/data-augmentation/",
+  "source_name": "AWS, What data augmentation is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "stack",
+     "x": 23.903614457831324,
+     "y": 188,
+     "w": 72.33734939759036,
+     "h": 190,
+     "n": 4,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 72.07228915662651,
+     "y": 430,
+     "k": 1.5,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       122.24096385542168,
+       283
+      ],
+      [
+       153.15662650602408,
+       216
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       122.24096385542168,
+       283
+      ],
+      [
+       153.15662650602408,
+       334
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       122.24096385542168,
+       283
+      ],
+      [
+       153.15662650602408,
+       452
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 157,
+     "y": 164,
+     "w": 181,
+     "h": 104,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "sparkles",
+     "x": 189,
+     "y": 210,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Transformative technology for machines",
+     "x": 215,
+     "y": 210,
+     "size": 13,
+     "w": 600,
+     "maxw": 109,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 215,
+     "y": 254,
+     "w": 107,
+     "h": 5,
+     "value": 0.33,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 157,
+     "y": 282,
+     "w": 181,
+     "h": 104,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 293,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 189,
+     "y": 328,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Artificial neural networks form core",
+     "x": 215,
+     "y": 328,
+     "size": 13,
+     "w": 600,
+     "maxw": 109,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 215,
+     "y": 372,
+     "w": 107,
+     "h": 5,
+     "value": 0.67,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 157,
+     "y": 400,
+     "w": 181,
+     "h": 104,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 411,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 189,
+     "y": 446,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "pulse"
+    },
+    {
+     "type": "text",
+     "t": "Mirror human brain processing",
+     "x": 215,
+     "y": 446,
+     "size": 13,
+     "w": 600,
+     "maxw": 109,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 215,
+     "y": 490,
+     "w": 107,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "ball",
+     "pts": [
+      [
+       189,
+       216
+      ],
+      [
+       189,
+       334
+      ],
+      [
+       189,
+       452
+      ]
+     ],
+     "smooth": false,
+     "at": [
+      0,
+      1,
+      2
+     ],
+     "r": 7,
+     "color": "acc",
+     "beat": 0
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 414,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-ai",
+  "hook": [
+   "What is AI?",
+   "Smart machines today"
+  ],
+  "title": "What is AI",
+  "subtitle": "Understanding intelligence",
+  "closing": "Artificial intelligence enables machines to perform human-like tasks.",
+  "yt_title": "What is Artificial Intelligence and How It Works",
+  "description": "Discover how artificial intelligence transforms technology by mirroring human brain processing through neural networks.",
+  "layout": "stack-and-search",
+  "must_contain": [
+   "artificial intelligence (ai) is a transformative technology that enables machines to perform human-like problem-solving tasks.",
+   "neural networks artificial neural networks form the core of artificial intelligence technologies.",
+   "they mirror the processing that happens in the human brain."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/artificial-intelligence/",
+  "source_name": "AWS, What artificial intelligence is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
  }
 ]

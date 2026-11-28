@@ -596,5 +596,97 @@
   "source_url": "https://aws.amazon.com/what-is/unsupervised-learning/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-anomaly-detection",
+  "file": "out/what-is-anomaly-detection.mp4",
+  "duration_s": 12.115,
+  "yt_title": "What is Anomaly Detection and How It Protects Data",
+  "description": "Anomaly detection examines specific data points to detect rare occurrences and protect your system using machine learning.\nSource: AWS, What anomaly detection is https://aws.amazon.com/what-is/anomaly-detection/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "stripes",
+   "font": "figtree",
+   "groove": "C",
+   "pitch": "mid",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 82,
+   "grid_dev_ms": 0.092,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/anomaly-detection/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-sentiment-analysis",
+  "file": "out/what-is-sentiment-analysis.mp4",
+  "duration_s": 10.961,
+  "yt_title": "What is Sentiment Analysis?",
+  "description": "Learn how sentiment analysis processes digital text to determine emotional tone.\nSource: AWS, What sentiment analysis is https://aws.amazon.com/what-is/sentiment-analysis/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "violet",
+   "bg": "dots",
+   "font": "sora",
+   "groove": "C",
+   "pitch": "high",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 74,
+   "grid_dev_ms": 0.054,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/sentiment-analysis/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-data-augmentation",
+  "file": "out/what-is-data-augmentation.mp4",
+  "duration_s": 16.25,
+  "yt_title": "What is Data Augmentation and How It Works",
+  "description": "Data augmentation is the process of artificially generating new data from existing data to train machine learning models.\nSource: AWS, What data augmentation is https://aws.amazon.com/what-is/data-augmentation/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "rose",
+   "bg": "gradient",
+   "font": "rubik",
+   "groove": "B",
+   "pitch": "high",
+   "bpm": 96
+  },
+  "audio": {
+   "events": 105,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/data-augmentation/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-ai",
+  "file": "out/what-is-ai.mp4",
+  "duration_s": 10.5,
+  "yt_title": "What is Artificial Intelligence and How It Works",
+  "description": "Discover how artificial intelligence transforms technology by mirroring human brain processing through neural networks.\nSource: AWS, What artificial intelligence is https://aws.amazon.com/what-is/artificial-intelligence/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "glow",
+   "font": "sora",
+   "groove": "A",
+   "pitch": "low",
+   "bpm": 120
+  },
+  "audio": {
+   "events": 79,
+   "grid_dev_ms": 0.0,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/artificial-intelligence/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]
