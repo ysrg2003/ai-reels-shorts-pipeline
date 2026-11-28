@@ -258,7 +258,16 @@ def frame(sp, t):
         bx, by = r.uniform(8, HW - 8), r.uniform(8, HH - 8); ph = r.uniform(0, 6.28)
         c.drawCircle(bx + 5 * math.sin(t * .6 + ph), by + 5 * math.cos(t * .5 + ph), 1.1, x.P(Color=col(L['acc'], hp * (40 + 25 * math.sin(t * 1.3 + ph)))))
     MOTIFS[sp['motif']][1](x, sp); c.restore()
-    CSZ = next((z for z in (12.5, 12, 11.5, 11, 10.5, 10) if all(skia.Font(FB, z).measureText(q['t']) <= 338 - 22 - 70 - 14 for q in sp['cards'])), 12.5)  # one size for all cards
+    TW = 338 - 22 - 70 - 14
+    def _lines(tx, z):
+        f = skia.Font(FB, z)
+        if f.measureText(tx) <= TW: return [tx]
+        w = tx.split(); best = None
+        for k in range(1, len(w)):
+            m = max(f.measureText(' '.join(w[:k])), f.measureText(' '.join(w[k:])))
+            if best is None or m < best[0]: best = (m, [' '.join(w[:k]), ' '.join(w[k:])])
+        return best[1] if best and best[0] <= TW else None
+    CSZ = next((z for z in (14.5, 14, 13.5, 13, 12.5, 12, 11.5, 11) if all(_lines(q['t'], z) for q in sp['cards'])), 11)  # one size for all cards, up to two balanced lines
     for k, cd in enumerate(sp['cards']):
         cp = eo3(pg(t, T_CARD[k], .55))
         if cp <= 0: continue
@@ -267,8 +276,8 @@ def frame(sp, t):
         f = skia.Paint(AntiAlias=True); f.setShader(skia.GradientShader.MakeLinear([(22, y), (338, y + CARD_H)], [col(L['card'][0], 255 * cp), col(L['card'][1], 255 * cp)])); c.drawRRect(rr, f)
         b = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=1.2); b.setShader(skia.GradientShader.MakeLinear([(22, y), (338, y + CARD_H)], [col(L['acc'], 200 * cp), col(L['acc2'], 80 * cp)])); c.drawRRect(rr, b)
         x.icon(cd['icon'], 50, y + CARD_H / 2, 24, L['acc'], a=cp)
-        lines, sz = x.fit(cd['t'], 338 - 22 - 70 - 14, CSZ)
-        for i, ln in enumerate(lines): x.text(ln, 76, y + CARD_H / 2 + 4.5 + (i - (len(lines) - 1) / 2) * 14 * (1 if len(lines) > 1 else 0), sz, '#ffffff', a=cp, anchor='l')
+        lines, sz = (_lines(cd['t'], CSZ) or x.fit(cd['t'], TW, CSZ)[0]), CSZ
+        for i, ln in enumerate(lines): x.text(ln, 76, y + CARD_H / 2 + 4.5 + (i - (len(lines) - 1) / 2) * 16 * (1 if len(lines) > 1 else 0), sz, '#ffffff', a=cp, anchor='l')
     cp = eo3(pg(t, T_CLOSE, .5)); cl_, csz = x.wrap(sp['closing'], 300, 16, 13.5)
     for i, ln in enumerate(cl_): x.text(ln, 180, 552 + i * 21 + (1 - cp) * 10 + (0 if len(cl_) > 1 else 8), csz, '#ffffff', a=cp)
     sr = eo3(pg(t, T_SRC, .5)); sl_, ssz = x.wrap(sp['source'], 316, 10.5, 8.5)
