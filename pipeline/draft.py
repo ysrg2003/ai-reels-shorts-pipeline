@@ -19,7 +19,7 @@ template picks the scene layout. Choose the one that fits the idea (do not alway
 - bignum: item 0 = {head: the big figure, detail: what it measures}, other items = {head, detail}. The figure must be in a must_contain quote.
 Icons (optional, vary them): {ICONS}.
 Rules: every claim on screen must be backed by a must_contain quote from the page; no figure that is not in a quote; no medical, legal or financial advice; no brand rankings. source_url must start with one of the allowed prefixes. Keep wording simple, concrete, factual.
-HARD LIMITS (specs over a limit are rejected and wasted): hook = JSON array of 2 strings, each 3-18 chars, e.g. ["Bad answer?", "Fix the prompt."]; closing <=46 chars (hard max 90), one short sentence, e.g. "Clear instructions get better output."; each item head <=24 chars and detail <=78 chars.
+HARD LIMITS (specs over a limit are rejected and wasted): hook = JSON array of 2 strings, each 3-18 chars, e.g. ["Bad answer?", "Fix the prompt."]; closing <=46 chars (hard max 80), one short sentence, e.g. "Clear instructions get better output."; each item head <=24 chars and detail <=78 chars. Count characters; too-long text is rejected, never shortened for you.
 Example of a valid spec: {EXAMPLE}"""
 EXAMPLE = json.dumps(json.load(open(ROOT + '/topics/queue.json'))[0] if False else {'id': 'prompt-basics', 'hook': ['Bad answer?', 'Fix the prompt.'], 'title': 'Better prompts', 'subtitle': '3 habits that help', 'icon': 'wand-sparkles', 'template': 'steps', 'items': [{'head': 'Be unambiguous', 'detail': 'Say exactly what you want back.', 'icon': 'target'}, {'head': 'Add context', 'detail': 'Include the output format you need.', 'icon': 'layers'}, {'head': 'Refine and retry', 'detail': 'Prompt engineering is iterative.', 'icon': 'refresh-cw'}], 'closing': 'Clear instructions get better output.', 'source_name': 'AWS, What is Prompt Engineering?', 'source_url': 'https://aws.amazon.com/what-is/prompt-engineering/', 'must_contain': ['Prompt engineering is an iterative process'], 'yt_title': '3 habits for better AI prompts', 'description': 'Short plain description.', 'hashtags': ['#AI', '#PromptEngineering', '#Shorts']})
 def norm(spec, idea=None):
@@ -31,7 +31,7 @@ def norm(spec, idea=None):
     lim = dict(title=32, subtitle=52, closing=100, head=30, detail=100)
     def cut(t, n):
         t = str(t).strip()
-        if len(t) <= n: return t
+        return t
         t = t[:n].rsplit(' ', 1)[0].rstrip(',;:-')
         return t
     for k in ('title', 'subtitle', 'closing'):
