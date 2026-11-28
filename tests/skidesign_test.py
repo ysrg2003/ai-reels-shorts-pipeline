@@ -41,4 +41,7 @@ assert skidesign.judge(R({'cards': []}), d, log=lambda *a: None); ok += 1; print
 class AllProvidersFailed(RuntimeError): pass
 import types; sys.modules['ai_router'] = types.SimpleNamespace(AllProvidersFailed=AllProvidersFailed)
 assert skidesign.judge(R(AllProvidersFailed('x')), d, log=lambda *a: None); ok += 1; print('ok judge: router failure is an error, not a pass')
+d = dict(quote_ids=[0], texts=[dict(t='Raw data enters storage', quote_id=0)]); S = ['Alpha beta gamma.', 'Raw data enters storage fast.']
+skidesign.repair_quotes(d, S); assert d['texts'][0]['quote_id'] == 1 and 1 in d['quote_ids'], d; ok += 1; print('ok repair_quotes repoints a card to the sentence that contains its words')
+d = dict(quote_ids=[0], texts=[dict(t='Totally unrelated words', quote_id=0)]); skidesign.repair_quotes(d, S); assert d['texts'][0]['quote_id'] == 0; ok += 1; print('ok repair_quotes leaves unmatched cards alone (gate rejects them)')
 print(ok, 'tests passed')

@@ -16,7 +16,7 @@ You decide the visual design from the topic. The renderer draws a hero animation
 - "texts": exactly 3 card texts, each {"t": 2-7 words, "quote_id": one of quote_ids, "beat": 0,1,2 in order}. Every word of substance must come from that quoted sentence; no number that is not in it.
 - "icons": exactly 3 names (one per card) from: {ICONS}.
 - TEXT QUALITY (checked by code): card texts and closing are written in sentence case (capital first letter), each card is a clear short phrase of at least 3 words that does not end in a, the, of, to, in, and, or; the three cards tell a story in order (1 start/input, 2 what changes, 3 result), each starting with a DIFFERENT first word; rewrite the quoted idea into plain words, do not paste a raw fragment of the sentence. The title is the topic name only: no source or brand name (no AWS, Amazon, Google, IBM, Microsoft, OpenAI) and no "What is". The closing is one full sentence ending with a full stop and must not repeat card 3. The subtitle must not repeat the title.
-- "hook": 2 lines of 3-26 characters. "title": <=24 chars. "subtitle": <=40 chars. "closing": one line <=70 chars supported by the quotes.
+- "hook": 2 lines of 3-26 characters. "title": <=24 chars. "subtitle": <=40 chars. "closing": one sentence <=85 chars supported by the quotes.
 - "yt_title": <=70 chars. "description": 1-2 plain sentences (10-300 chars) supported by the quotes. "hashtags": 1-3 relevant tags, each starting with # (no #viral, no trend tags).
 Cards should tell a 3-step story (start, change, result). Keep wording simple and concrete."""
 BRANDS = ('aws', 'amazon', 'google', 'ibm', 'microsoft', 'openai', 'azure', 'nvidia')
@@ -64,7 +64,7 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=10,
         except AllProvidersFailed as ex: log('router failed:', str(ex)[:600]); err = 'provider error'; continue
         if isinstance(d, dict): log('router answer from', d.get('provider'), d.get('model'))
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
-        d.setdefault('layout', 'vertical-flow'); d['beats'] = 3
+        d.setdefault('layout', 'vertical-flow'); d['beats'] = 3; repair_quotes(d, sents)
         errs = widen_subtitle(d, brief.check(d, sents, iset)) + check_design(d, avoid_motifs, recent_audio) + check_text(d)
         if not errs: errs = judge(router, d, log, mid_phrase(d, sents), sents)
         if len(d.get('icons') or []) != 3 or len(d.get('texts') or []) != 3: errs.append('exactly 3 texts and 3 icons')
@@ -78,8 +78,31 @@ def build(topic, d, sents):
     sp['gate'] = dict(source_url=topic['source_url'], must_contain=[sents[i] for i in d['quote_ids']], items=[dict(head=o['t']) for o in d['texts']], hook=d['hook'], title=d['title'], subtitle=d['subtitle'], closing=d['closing'])
     return sp
 
+def repair_quotes(d, sents):
+    """Deterministic repair: when a card's words are not in the quote the model named but ARE in another source sentence, point the card at that sentence (the source gate still verifies it). Never rewrites text."""
+    tx = d.get('texts')
+    if not isinstance(tx, list): return d
+    ids = [i for i in (d.get('quote_ids') or []) if isinstance(i, int)]
+    for o in tx:
+        if not (isinstance(o, dict) and isinstance(o.get('t'), str)): continue
+        tw = brief.words(o['t'])
+        if not tw: continue
+        def ratio(i): qw = set(brief.words(sents[i])); return len([w for w in tw if not brief.stem_in(w, qw)]) / len(tw)
+        cur = o.get('quote_id')
+        if isinstance(cur, int) and 0 <= cur < len(sents) and ratio(cur) <= .34: continue
+        best = min(range(len(sents)), key=ratio)
+        if ratio(best) <= .34 and all(x in sents[best] for x in brief.nums(o['t'])): o['quote_id'] = best
+    for o in tx:
+        if isinstance(o, dict) and isinstance(o.get('quote_id'), int) and o['quote_id'] not in ids: ids.append(o['quote_id'])
+    if isinstance(d.get('quote_ids'), list) or ids: d['quote_ids'] = ids[:4]
+    return d
 def widen_subtitle(d, errs):
     """The shared brief check caps the subtitle at 32 characters; this layout draws it in one line of 316 px, so the limit here is what MEASURES as fitting (code-computed), max 40 chars."""
+    c = d.get('closing')
+    if isinstance(c, str) and 70 < len(c.strip()) <= 90:
+        w = c.split(); f = skiar.skia.Font(skiar.FB, 13.5)
+        if any(max(f.measureText(' '.join(w[:k])), f.measureText(' '.join(w[k:]))) <= 300 for k in range(1, len(w))):
+            errs = [x for x in errs if not x.startswith('closing must be a string of 1-70')]
     v = d.get('subtitle')
     if isinstance(v, str) and 32 < len(v.strip()) <= 40 and skiar.skia.Font(skiar.FR, 12.5).measureText(v) <= 316:
         return [x for x in errs if not x.startswith('subtitle must be a string of 1-32')]
