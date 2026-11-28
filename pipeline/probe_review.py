@@ -2,7 +2,8 @@
 import json, os, sys, time
 from . import review
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CANDS = [('google_gemini', 'gemini-3.6-flash'), ('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-2.5-flash'), ('openrouter', 'google/gemma-4-31b-it:free'),
+CANDS = [('google_gemini', 'gemini-2.5-flash'), ('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-3.6-flash')]
+_OLD = [('google_gemini', 'gemini-3.6-flash'), ('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-2.5-flash'), ('openrouter', 'google/gemma-4-31b-it:free'),
          ('openrouter', 'nvidia/nemotron-nano-12b-v2-vl:free'), ('openrouter', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'), ('openrouter', 'openrouter/free'),
          ('nvidia', 'nvidia/nemotron-nano-12b-v2-vl'), ('nvidia', 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning'), ('nvidia', 'nvidia/llama-3.1-nemotron-nano-vl-8b-v1')]
 def main():
@@ -20,8 +21,10 @@ def main():
         row = []
         for s, data in sheets:
             t = time.time()
-            try: sc, iss = review.ask(router, s, data, pv, mdl); row.append('%s=%s(%.0fs)' % (s['id'], sc, time.time() - t))
-            except Exception as e: row.append('%s=ERR(%s)' % (s['id'], str(e)[:80].replace('\n', ' '))); 
+            try:
+                sc, j = review.ask_check(router, s, data, pv, mdl); row.append('%s=%s(%.0fs)%s' % (s['id'], sc, time.time() - t, json.dumps(j, separators=(',', ':'))))
+            except Exception as e: row.append('%s=ERR(%s)' % (s['id'], str(e)[:300].replace('\n', ' ')))
+            time.sleep(8); 
         print('REVIEWER', pv, mdl, ' '.join(row), flush=True)
     router.close()
 main()
