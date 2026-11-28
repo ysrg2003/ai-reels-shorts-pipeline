@@ -311,7 +311,7 @@ class Video:
             if it.get('icon'): icon(d, it['icon'], 312, y + h / 2, dim(P['acc'], ee), .9)
             d.text((46 * S + xo, (y + 30) * S), it['head'], font=fit(d, it['head'], self.ff, 15, 700, 235), fill=dim(P['txt'], ee), anchor='ls')
             fd = font(self.ff, 9.6, 400)
-            for q, ln in enumerate(wrap(d, it['detail'], fd, 270)[:2]): d.text((46 * S + xo, (y + 48 + q * 13) * S), ln, font=fd, fill=dim(P['sub'], ee), anchor='ls')
+            for q, ln in enumerate(wrap(d, it['detail'], fd, 236 if it.get('icon') else 270)[:3]): d.text((46 * S + xo, (y + 48 + q * 13) * S), ln, font=fd, fill=dim(P['sub'], ee), anchor='ls')
     def t_flow(self, d, t):
         P = self.P; its = self.s['items']; n = len(its); ys = [195 + k * (330 // n) for k in range(n)]; hh = min(34, 150 // n)
         for j in range(n - 1):
