@@ -688,5 +688,74 @@
   "source_url": "https://aws.amazon.com/what-is/artificial-intelligence/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-agentic-ai",
+  "file": "out/what-is-agentic-ai.mp4",
+  "duration_s": 11.0,
+  "yt_title": "Understanding Agentic AI Systems and Autonomous Intelligence",
+  "description": "Agentic AI systems can act independently, perform complex tasks without constant oversight, and adapt to changing conditions.\nSource: AWS, What agentic AI is https://aws.amazon.com/what-is/agentic-ai/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "scan",
+   "font": "outfit",
+   "groove": "B",
+   "pitch": "high",
+   "bpm": 120
+  },
+  "audio": {
+   "events": 91,
+   "grid_dev_ms": 0.0,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/agentic-ai/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-ai-bias",
+  "file": "out/what-is-ai-bias.mp4",
+  "duration_s": 12.115,
+  "yt_title": "What is AI Bias and How Does It Happen?",
+  "description": "Discover how erroneous assumptions and missing information in training data create AI bias.\nSource: AWS, What AI bias is https://aws.amazon.com/what-is/ai-bias/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "stripes",
+   "font": "manrope",
+   "groove": "B",
+   "pitch": "mid",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 89,
+   "grid_dev_ms": 0.092,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/ai-bias/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-predictive-analytics",
+  "file": "out/what-is-predictive-analytics.mp4",
+  "duration_s": 12.857,
+  "yt_title": "What is Predictive Analytics?",
+  "description": "Learn how predictive analytics uses historical data and machine learning to forecast future outcomes.\nSource: AWS, What predictive analytics is https://aws.amazon.com/what-is/predictive-analytics/\n#AI #Explained #Shorts",
+  "look": {
+   "palette": "forest",
+   "bg": "dots",
+   "font": "rubik",
+   "groove": "C",
+   "pitch": "mid",
+   "bpm": 112
+  },
+  "audio": {
+   "events": 90,
+   "grid_dev_ms": 0.043,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/predictive-analytics/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]

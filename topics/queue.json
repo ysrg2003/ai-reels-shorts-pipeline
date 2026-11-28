@@ -6689,5 +6689,1195 @@
    "#Shorts"
   ],
   "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       213,
+       262
+      ],
+      [
+       231,
+       273
+      ],
+      [
+       213,
+       284
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       213,
+       384
+      ],
+      [
+       223,
+       395
+      ],
+      [
+       196,
+       406
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 89,
+     "y": 164,
+     "w": 249,
+     "h": 95,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "sparkles",
+     "x": 121,
+     "y": 206,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       268,
+       225
+      ],
+      [
+       289,
+       192
+      ],
+      [
+       310,
+       222
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.6
+    },
+    {
+     "type": "circle",
+     "x": 268,
+     "y": 225,
+     "r": 5,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.0
+    },
+    {
+     "type": "circle",
+     "x": 289,
+     "y": 192,
+     "r": 6,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 310,
+     "y": 222,
+     "r": 5,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "Act independently to achieve goals",
+     "x": 147,
+     "y": 206,
+     "size": 13,
+     "w": 600,
+     "maxw": 99,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 147,
+     "y": 245,
+     "w": 175,
+     "h": 5,
+     "value": 0.33,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 0,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 89,
+     "y": 287,
+     "w": 249,
+     "h": 95,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 298,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "bot",
+     "x": 121,
+     "y": 328,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "rect",
+     "x": 254,
+     "y": 346,
+     "w": 13,
+     "h": 18,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "rise",
+     "delay": 0.0
+    },
+    {
+     "type": "rect",
+     "x": 273,
+     "y": 337,
+     "w": 13,
+     "h": 27,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "rise",
+     "delay": 0.08
+    },
+    {
+     "type": "rect",
+     "x": 292,
+     "y": 329,
+     "w": 13,
+     "h": 35,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "rise",
+     "delay": 0.16
+    },
+    {
+     "type": "rect",
+     "x": 311,
+     "y": 317,
+     "w": 13,
+     "h": 47,
+     "r": 3,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "rise",
+     "delay": 0.24
+    },
+    {
+     "type": "text",
+     "t": "Perform complex tasks without oversight",
+     "x": 147,
+     "y": 328,
+     "size": 12,
+     "w": 600,
+     "maxw": 99,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 147,
+     "y": 368,
+     "w": 175,
+     "h": 5,
+     "value": 0.67,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 54,
+     "y": 409,
+     "w": 284,
+     "h": 95,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 420,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 86,
+     "y": 450,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       254,
+       464
+      ],
+      [
+       268,
+       471
+      ],
+      [
+       282,
+       463
+      ],
+      [
+       296,
+       436
+      ],
+      [
+       310,
+       438
+      ],
+      [
+       324,
+       459
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.7
+    },
+    {
+     "type": "text",
+     "t": "Adapt to changing conditions",
+     "x": 112,
+     "y": 450,
+     "size": 13,
+     "w": 600,
+     "maxw": 134,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "bar",
+     "x": 112,
+     "y": 490,
+     "w": 210,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 423,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-agentic-ai",
+  "hook": [
+   "What is agentic AI?",
+   "Autonomous systems."
+  ],
+  "title": "Agentic AI Systems",
+  "subtitle": "Independent and goal-driven",
+  "closing": "Agentic AI acts independently to achieve pre-determined goals.",
+  "yt_title": "Understanding Agentic AI Systems and Autonomous Intelligence",
+  "description": "Agentic AI systems can act independently, perform complex tasks without constant oversight, and adapt to changing conditions.",
+  "layout": "vertical-flow",
+  "must_contain": [
+   "agentic ai is an autonomous ai system that can act independently to achieve pre-determined goals.",
+   "however, agentic ai is proactive and can perform complex tasks without constant human oversight.",
+   "they learn from their environment and adapt to changing conditions, enabling them to perform sophisticated workflows with accuracy."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/agentic-ai/",
+  "source_name": "AWS, What agentic AI is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       164
+      ],
+      [
+       180,
+       195
+      ],
+      [
+       180,
+       226
+      ],
+      [
+       180,
+       257
+      ],
+      [
+       180,
+       288
+      ],
+      [
+       180,
+       319
+      ],
+      [
+       180,
+       349
+      ],
+      [
+       180,
+       380
+      ],
+      [
+       180,
+       411
+      ],
+      [
+       180,
+       442
+      ],
+      [
+       180,
+       473
+      ],
+      [
+       180,
+       504
+      ]
+     ],
+     "sw": 2,
+     "color": "sub",
+     "dash": true,
+     "beat": 0
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 148,
+     "h": 162,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "sub",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 159,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 96,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       65,
+       308
+      ],
+      [
+       96,
+       294
+      ],
+      [
+       127,
+       306
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 0.6
+    },
+    {
+     "type": "circle",
+     "x": 65,
+     "y": 308,
+     "r": 5,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.0
+    },
+    {
+     "type": "circle",
+     "x": 96,
+     "y": 294,
+     "r": 6,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 127,
+     "y": 306,
+     "r": 5,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "Assumptions in problem-solving process",
+     "x": 96,
+     "y": 242,
+     "size": 12,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 342,
+     "w": 148,
+     "h": 162,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "sub",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 159,
+     "y": 353,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "database",
+     "x": 96,
+     "y": 361,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "rect",
+     "x": 44,
+     "y": 482,
+     "w": 22,
+     "h": 10,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "rise",
+     "delay": 0.0
+    },
+    {
+     "type": "rect",
+     "x": 72,
+     "y": 479,
+     "w": 22,
+     "h": 13,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "rise",
+     "delay": 0.08
+    },
+    {
+     "type": "rect",
+     "x": 99,
+     "y": 474,
+     "w": 22,
+     "h": 18,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "rise",
+     "delay": 0.16
+    },
+    {
+     "type": "rect",
+     "x": 126,
+     "y": 470,
+     "w": 22,
+     "h": 22,
+     "r": 3,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "rise",
+     "delay": 0.24
+    },
+    {
+     "type": "text",
+     "t": "Decisions based on training data",
+     "x": 96,
+     "y": 420,
+     "size": 12,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 164,
+     "w": 148,
+     "h": 340,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "shield-check",
+     "x": 264,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       212,
+       480
+      ],
+      [
+       233,
+       487
+      ],
+      [
+       254,
+       479
+      ],
+      [
+       274,
+       471
+      ],
+      [
+       295,
+       476
+      ],
+      [
+       316,
+       484
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.7
+    },
+    {
+     "type": "text",
+     "t": "Gaps in training data set",
+     "x": 264,
+     "y": 331,
+     "size": 12,
+     "w": 600,
+     "maxw": 124,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "sparks",
+     "x": 318,
+     "y": 178,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-ai-bias",
+  "hook": [
+   "What is AI bias?",
+   "Flawed data errors"
+  ],
+  "title": "Understanding AI Bias",
+  "subtitle": "Flawed data and assumptions",
+  "closing": "AI bias stems from erroneous assumptions and gaps in training data.",
+  "yt_title": "What is AI Bias and How Does It Happen?",
+  "description": "Discover how erroneous assumptions and missing information in training data create AI bias.",
+  "layout": "before-after",
+  "must_contain": [
+   "ai bias is an erroneous assumption in the ai model's problem-solving process that influences or limits the output, resulting in skewed results that don't best reflect reality.",
+   "all ai systems make decisions based on their training data.",
+   "subtle gaps or missing information in the training data set are less obvious and easily missed by developers, resulting in ai bias."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/ai-bias/",
+  "source_name": "AWS, What AI bias is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
+ },
+ {
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "elements": [
+    {
+     "type": "line",
+     "pts": [
+      [
+       177,
+       231
+      ],
+      [
+       183,
+       231
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       262,
+       302
+      ],
+      [
+       180,
+       326
+      ]
+     ],
+     "smooth": false,
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "rect",
+     "x": 22,
+     "y": 164,
+     "w": 152,
+     "h": 135,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 163,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "trending-up",
+     "x": 98,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "rect",
+     "x": 44,
+     "y": 280,
+     "w": 22,
+     "h": 7,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 0,
+     "anim": "rise",
+     "delay": 0.0
+    },
+    {
+     "type": "rect",
+     "x": 72,
+     "y": 277,
+     "w": 22,
+     "h": 10,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 0,
+     "anim": "rise",
+     "delay": 0.08
+    },
+    {
+     "type": "rect",
+     "x": 101,
+     "y": 274,
+     "w": 22,
+     "h": 13,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 0,
+     "anim": "rise",
+     "delay": 0.16
+    },
+    {
+     "type": "rect",
+     "x": 130,
+     "y": 265,
+     "w": 22,
+     "h": 22,
+     "r": 3,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "rise",
+     "delay": 0.24
+    },
+    {
+     "type": "text",
+     "t": "Forecast future outcomes",
+     "x": 98,
+     "y": 228,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 186,
+     "y": 164,
+     "w": 152,
+     "h": 135,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 327,
+     "y": 175,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 262,
+     "y": 183,
+     "k": 0.8,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "circle",
+     "x": 226,
+     "y": 265,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.0
+    },
+    {
+     "type": "circle",
+     "x": 262,
+     "y": 265,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.05
+    },
+    {
+     "type": "circle",
+     "x": 298,
+     "y": 265,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 226,
+     "y": 274,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.15000000000000002
+    },
+    {
+     "type": "circle",
+     "x": 262,
+     "y": 274,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "circle",
+     "x": 298,
+     "y": 274,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.25
+    },
+    {
+     "type": "circle",
+     "x": 226,
+     "y": 283,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.30000000000000004
+    },
+    {
+     "type": "circle",
+     "x": 262,
+     "y": 283,
+     "r": 4,
+     "fill": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.35000000000000003
+    },
+    {
+     "type": "circle",
+     "x": 298,
+     "y": 283,
+     "r": 3,
+     "fill": "acc_soft",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.4
+    },
+    {
+     "type": "text",
+     "t": "Guess future trends",
+     "x": 262,
+     "y": 228,
+     "size": 12,
+     "w": 600,
+     "maxw": 128,
+     "anchor": "mm",
+     "color": "txt",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "rect",
+     "x": 35,
+     "y": 329,
+     "w": 289,
+     "h": 175,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 313,
+     "y": 340,
+     "r": 4,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 67,
+     "y": 410,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "loop": "float"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       254,
+       450
+      ],
+      [
+       275,
+       374
+      ],
+      [
+       296,
+       443
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.6
+    },
+    {
+     "type": "circle",
+     "x": 254,
+     "y": 450,
+     "r": 5,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.0
+    },
+    {
+     "type": "circle",
+     "x": 275,
+     "y": 374,
+     "r": 6,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 296,
+     "y": 443,
+     "r": 5,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "Based on machine learning",
+     "x": 93,
+     "y": 410,
+     "size": 13,
+     "w": 600,
+     "maxw": 139,
+     "anchor": "lm",
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "bar",
+     "x": 93,
+     "y": 490,
+     "w": 215,
+     "h": 5,
+     "value": 1.0,
+     "fill": "acc",
+     "stroke": "glow",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 305,
+     "y": 343,
+     "n": 8,
+     "spread": 26,
+     "color": "acc",
+     "beat": 2
+    }
+   ],
+   "camera": {
+    "push": 0.02
+   }
+  },
+  "id": "what-is-predictive-analytics",
+  "hook": [
+   "Predicting the future?",
+   "It is all in the data."
+  ],
+  "title": "Predictive Analytics",
+  "subtitle": "Forecasting future outcomes",
+  "closing": "Predictive analytics forecasts future trends from historical data.",
+  "yt_title": "What is Predictive Analytics?",
+  "description": "Learn how predictive analytics uses historical data and machine learning to forecast future outcomes.",
+  "layout": "side-by-side-then-result",
+  "must_contain": [
+   "predictive analytics is the study of current and historical data to forecast future outcomes.",
+   "predictive analytics helps them guess future trends based on patterns and relationships in existing data.",
+   "predictive analytics today is largely based on advanced machine learning techniques."
+  ],
+  "source_url": "https://aws.amazon.com/what-is/predictive-analytics/",
+  "source_name": "AWS, What predictive analytics is",
+  "hashtags": [
+   "#AI",
+   "#Explained",
+   "#Shorts"
+  ],
+  "items": []
  }
 ]
