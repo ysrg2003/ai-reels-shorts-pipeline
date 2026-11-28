@@ -1118,5 +1118,1100 @@
    "ai agents with planning capabilities can identify the necessary steps, evaluate potential actions, and choose the best course of action based on available information and desired outcomes."
   ],
   "items": []
+ },
+ {
+  "id": "what-is-nlp",
+  "hook": [
+   "AI speaks human?",
+   "It interprets us."
+  ],
+  "title": "What is NLP?",
+  "subtitle": "Computers understand language",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.03
+   },
+   "elements": [
+    {
+     "type": "icon",
+     "name": "mic",
+     "x": 80,
+     "y": 200,
+     "k": 1.3,
+     "color": "sub",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "file-text",
+     "x": 280,
+     "y": 200,
+     "k": 1.3,
+     "color": "sub",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "text",
+     "t": "Human Language",
+     "x": 180,
+     "y": 245,
+     "size": 11,
+     "color": "sub",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "rect",
+     "x": 110,
+     "y": 280,
+     "w": 140,
+     "h": 100,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 180,
+     "y": 320,
+     "k": 1.5,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Interpret & Process",
+     "x": 180,
+     "y": 355,
+     "size": 12,
+     "color": "txt",
+     "maxw": 120,
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       80,
+       225
+      ],
+      [
+       160,
+       280
+      ]
+     ],
+     "sw": 3,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.3
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       280,
+       225
+      ],
+      [
+       200,
+       280
+      ]
+     ],
+     "sw": 3,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.3,
+     "delay": 0.1
+    },
+    {
+     "type": "text",
+     "t": "Breaks down language",
+     "x": 180,
+     "y": 395,
+     "size": 11,
+     "color": "sub",
+     "beat": 2,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       380
+      ],
+      [
+       180,
+       415
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.3
+    },
+    {
+     "type": "icon",
+     "name": "lightbulb",
+     "x": 180,
+     "y": 440,
+     "k": 1.4,
+     "color": "glow",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Comprehends & Responds",
+     "x": 180,
+     "y": 485,
+     "size": 12,
+     "color": "acc",
+     "beat": 3,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "bot",
+     "x": 180,
+     "y": 515,
+     "k": 1.1,
+     "color": "txt",
+     "beat": 3,
+     "anim": "pop"
+    }
+   ]
+  },
+  "closing": "AI uses NLP to understand our world.",
+  "source_name": "AWS, What is NLP?",
+  "source_url": "https://aws.amazon.com/what-is/nlp/",
+  "yt_title": "What is NLP? How AI Understands Human Language",
+  "description": "Explore Natural Language Processing (NLP) \u2013 the AI technology that allows computers to interpret, manipulate, and comprehend human language. See how NLP breaks down text and speech to extract valuable insights and supports real-time communication between machines and humans.",
+  "hashtags": [
+   "#AI",
+   "#NLP",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-2.5-flash",
+  "route": "default",
+  "must_contain": [
+   "natural language processing (nlp) is technology that allows computers to interpret, manipulate, and comprehend human language.",
+   "natural language processing is key in analyzing this data for actionable business insights.",
+   "natural language processing is a key feature of ai-powered automation and supports real-time machine-human communication.",
+   "natural language processing (nlp) techniques, or nlp tasks, break down human text or speech into smaller parts that computer programs can easily understand."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-is-overfitting",
+  "hook": [
+   "AI got it wrong?",
+   "It overfit!"
+  ],
+  "title": "What is Overfitting?",
+  "subtitle": "AI learns too much detail",
+  "icon": "cpu",
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "rect",
+     "x": 40,
+     "y": 190,
+     "w": 280,
+     "h": 220,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 60,
+     "y": 210,
+     "r": 4,
+     "fill": "txt",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 120,
+     "y": 230,
+     "r": 4,
+     "fill": "txt",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.05
+    },
+    {
+     "type": "circle",
+     "x": 80,
+     "y": 280,
+     "r": 4,
+     "fill": "txt",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 160,
+     "y": 290,
+     "r": 4,
+     "fill": "txt",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.15
+    },
+    {
+     "type": "circle",
+     "x": 220,
+     "y": 260,
+     "r": 4,
+     "fill": "txt",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "circle",
+     "x": 280,
+     "y": 290,
+     "r": 4,
+     "fill": "txt",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.25
+    },
+    {
+     "type": "circle",
+     "x": 190,
+     "y": 340,
+     "r": 4,
+     "fill": "txt",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.3
+    },
+    {
+     "type": "circle",
+     "x": 250,
+     "y": 370,
+     "r": 4,
+     "fill": "txt",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.35
+    },
+    {
+     "type": "circle",
+     "x": 90,
+     "y": 350,
+     "r": 4,
+     "fill": "txt",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.4
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       40,
+       200
+      ],
+      [
+       70,
+       220
+      ],
+      [
+       100,
+       285
+      ],
+      [
+       130,
+       235
+      ],
+      [
+       170,
+       295
+      ],
+      [
+       200,
+       265
+      ],
+      [
+       230,
+       345
+      ],
+      [
+       260,
+       285
+      ],
+      [
+       290,
+       375
+      ],
+      [
+       320,
+       360
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "beat": 0,
+     "anim": "draw",
+     "dur": 1.2
+    },
+    {
+     "type": "text",
+     "t": "Model fits every point",
+     "x": 180,
+     "y": 230,
+     "size": 12,
+     "color": "acc",
+     "maxw": 150,
+     "beat": 0,
+     "anim": "rise",
+     "delay": 1.5
+    },
+    {
+     "type": "text",
+     "t": "Training Data",
+     "x": 180,
+     "y": 435,
+     "size": 11,
+     "color": "sub",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 100,
+     "y": 200,
+     "r": 5,
+     "fill": "glow",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 300,
+     "y": 220,
+     "r": 5,
+     "fill": "glow",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 150,
+     "y": 390,
+     "r": 5,
+     "fill": "glow",
+     "stroke": "glow",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "New Data",
+     "x": 180,
+     "y": 470,
+     "size": 11,
+     "color": "glow",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Can't generalize",
+     "x": 180,
+     "y": 500,
+     "size": 12,
+     "color": "txt",
+     "maxw": 200,
+     "beat": 1,
+     "anim": "fade",
+     "delay": 0.5
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       100,
+       200
+      ],
+      [
+       65,
+       220
+      ]
+     ],
+     "sw": 2,
+     "color": "sub",
+     "dash": true,
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       300,
+       220
+      ],
+      [
+       280,
+       290
+      ]
+     ],
+     "sw": 2,
+     "color": "sub",
+     "dash": true,
+     "beat": 2,
+     "anim": "draw",
+     "delay": 0.1
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       150,
+       390
+      ],
+      [
+       100,
+       285
+      ]
+     ],
+     "sw": 2,
+     "color": "sub",
+     "dash": true,
+     "beat": 2,
+     "anim": "draw",
+     "delay": 0.2
+    },
+    {
+     "type": "icon",
+     "name": "trending-down",
+     "x": 180,
+     "y": 300,
+     "k": 1.8,
+     "color": "sub",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.5
+    },
+    {
+     "type": "text",
+     "t": "Inaccurate results",
+     "x": 180,
+     "y": 340,
+     "size": 14,
+     "color": "sub",
+     "maxw": 200,
+     "beat": 2,
+     "anim": "rise",
+     "delay": 0.7
+    },
+    {
+     "type": "sparks",
+     "x": 180,
+     "y": 300,
+     "n": 6,
+     "spread": 40,
+     "beat": 2,
+     "delay": 0.6
+    }
+   ]
+  },
+  "closing": "A balanced model generalizes best.",
+  "source_name": "AWS, What is Overfitting?",
+  "source_url": "https://aws.amazon.com/what-is/overfitting/",
+  "yt_title": "AI Overfitting Explained in 10 Seconds",
+  "description": "Learn what overfitting is in AI. It happens when a model learns too much detail from training data, leading to poor performance on new, unseen data. Understand why it's a problem and how it affects AI predictions.",
+  "hashtags": [
+   "#AI",
+   "#Overfitting",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-2.5-flash",
+  "route": "default",
+  "must_contain": [
+   "overfitting is an undesirable machine learning behavior that occurs when a machine learning model gives accurate predictions for training data but not for real-world data.",
+   "an overfit model can't generalize well for new unseen data and can produce inaccurate predictions.",
+   "overfitting occurs when the model can't generalize and instead fits too closely to the training dataset."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-is-a-neural-network",
+  "hook": [
+   "AI's 'brain'?",
+   "How it learns."
+  ],
+  "title": "Neural Networks",
+  "subtitle": "AI's digital brain",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.03
+   },
+   "elements": [
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 180,
+     "y": 210,
+     "k": 1.8,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Brain-inspired AI",
+     "x": 180,
+     "y": 260,
+     "size": 13,
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 50,
+     "y": 300,
+     "w": 260,
+     "h": 40,
+     "r": 8,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Input Layer",
+     "x": 180,
+     "y": 320,
+     "size": 11,
+     "color": "sub",
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "rect",
+     "x": 50,
+     "y": 370,
+     "w": 260,
+     "h": 40,
+     "r": 8,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 1,
+     "delay": 0.2,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Hidden Layer",
+     "x": 180,
+     "y": 390,
+     "size": 11,
+     "color": "sub",
+     "beat": 1,
+     "delay": 0.2,
+     "anim": "fade"
+    },
+    {
+     "type": "rect",
+     "x": 50,
+     "y": 440,
+     "w": 260,
+     "h": 40,
+     "r": 8,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 1,
+     "delay": 0.4,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Output Layer",
+     "x": 180,
+     "y": 460,
+     "size": 11,
+     "color": "sub",
+     "beat": 1,
+     "delay": 0.4,
+     "anim": "fade"
+    },
+    {
+     "type": "circle",
+     "x": 100,
+     "y": 320,
+     "r": 6,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 180,
+     "y": 320,
+     "r": 6,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.05
+    },
+    {
+     "type": "circle",
+     "x": 260,
+     "y": 320,
+     "r": 6,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 100,
+     "y": 390,
+     "r": 6,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.15
+    },
+    {
+     "type": "circle",
+     "x": 180,
+     "y": 390,
+     "r": 6,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "circle",
+     "x": 260,
+     "y": 390,
+     "r": 6,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.25
+    },
+    {
+     "type": "circle",
+     "x": 180,
+     "y": 460,
+     "r": 7,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.3
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       100,
+       330
+      ],
+      [
+       100,
+       380
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       330
+      ],
+      [
+       180,
+       380
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 2,
+     "anim": "draw",
+     "delay": 0.05
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       260,
+       330
+      ],
+      [
+       260,
+       380
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 2,
+     "anim": "draw",
+     "delay": 0.1
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       400
+      ],
+      [
+       180,
+       450
+      ]
+     ],
+     "smooth": true,
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "arrow": true,
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "Interconnected nodes",
+     "x": 180,
+     "y": 500,
+     "size": 12,
+     "color": "txt",
+     "beat": 3,
+     "anim": "rise"
+    },
+    {
+     "type": "sparks",
+     "x": 180,
+     "y": 460,
+     "n": 8,
+     "spread": 30,
+     "beat": 3,
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "Learns & improves",
+     "x": 180,
+     "y": 520,
+     "size": 14,
+     "color": "acc",
+     "beat": 3,
+     "anim": "pop",
+     "delay": 0.3
+    }
+   ]
+  },
+  "closing": "Mimicking human thought, digitally.",
+  "source_name": "AWS, What is a Neural Network?",
+  "source_url": "https://aws.amazon.com/what-is/neural-network/",
+  "yt_title": "What are Neural Networks?",
+  "description": "Neural networks are a type of AI that process data like the human brain. They use layers of interconnected nodes to learn from mistakes and improve continuously, solving complex problems. Discover how this digital brain works.",
+  "hashtags": [
+   "#AI",
+   "#NeuralNetworks",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-2.5-flash",
+  "route": "default",
+  "must_contain": [
+   "a neural network is a method in artificial intelligence (ai) that teaches computers to process data in a way that is inspired by the human brain.",
+   "it creates an adaptive system that computers use to learn from their mistakes and improve continuously.",
+   "simple neural network architecture a basic neural network has interconnected artificial neurons in three layers: input layer information from the outside world enters the artificial neural network from the input layer."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-are-foundation-models",
+  "hook": [
+   "What is AI?",
+   "It starts here."
+  ],
+  "title": "Foundation Models",
+  "subtitle": "Building blocks of AI",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "rect",
+     "x": 50,
+     "y": 260,
+     "w": 260,
+     "h": 100,
+     "r": 16,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise",
+     "id": "fm_box"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 180,
+     "y": 310,
+     "k": 1.8,
+     "color": "glow",
+     "beat": 0,
+     "anim": "pop",
+     "id": "cpu_icon"
+    },
+    {
+     "type": "text",
+     "t": "Foundation Model",
+     "x": 180,
+     "y": 200,
+     "size": 18,
+     "color": "acc",
+     "beat": 0,
+     "anim": "rise",
+     "id": "fm_title"
+    },
+    {
+     "type": "text",
+     "t": "Deep Neural Network",
+     "x": 180,
+     "y": 235,
+     "size": 12,
+     "color": "sub",
+     "beat": 0,
+     "anim": "fade",
+     "id": "nn_label"
+    },
+    {
+     "type": "text",
+     "t": "Trained on massive data",
+     "x": 180,
+     "y": 360,
+     "size": 12,
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise",
+     "id": "data_label"
+    },
+    {
+     "type": "text",
+     "t": "Starting Point",
+     "x": 180,
+     "y": 385,
+     "size": 11,
+     "color": "sub",
+     "beat": 1,
+     "anim": "fade",
+     "id": "start_label"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       310
+      ],
+      [
+       180,
+       420
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "id": "line_center"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       310
+      ],
+      [
+       90,
+       400
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "delay": 0.1,
+     "id": "line_left"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       310
+      ],
+      [
+       270,
+       400
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "delay": 0.2,
+     "id": "line_right"
+    },
+    {
+     "type": "icon",
+     "name": "languages",
+     "x": 180,
+     "y": 445,
+     "k": 1.1,
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop",
+     "id": "icon_nlp"
+    },
+    {
+     "type": "icon",
+     "name": "image",
+     "x": 90,
+     "y": 425,
+     "k": 1.1,
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.1,
+     "id": "icon_vision"
+    },
+    {
+     "type": "icon",
+     "name": "code",
+     "x": 270,
+     "y": 425,
+     "k": 1.1,
+     "color": "txt",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.2,
+     "id": "icon_code"
+    },
+    {
+     "type": "text",
+     "t": "Adaptable to many tasks",
+     "x": 180,
+     "y": 480,
+     "size": 12,
+     "color": "acc",
+     "beat": 2,
+     "anim": "rise",
+     "id": "adapt_label"
+    },
+    {
+     "type": "icon",
+     "name": "wand-sparkles",
+     "x": 180,
+     "y": 310,
+     "k": 1.5,
+     "color": "glow",
+     "beat": 3,
+     "anim": "pop",
+     "loop": "pulse",
+     "id": "sparkles"
+    },
+    {
+     "type": "text",
+     "t": "Generates varied output",
+     "x": 180,
+     "y": 515,
+     "size": 14,
+     "maxw": 200,
+     "color": "txt",
+     "beat": 3,
+     "anim": "fade",
+     "id": "generative_label"
+    }
+   ]
+  },
+  "closing": "FMs: adaptable, pre-trained AI starters.",
+  "source_name": "AWS, What are Foundation Models?",
+  "source_url": "https://aws.amazon.com/what-is/foundation-models/",
+  "yt_title": "What are Foundation Models? AI's Building Blocks",
+  "description": "Foundation models are large deep learning neural networks, trained on massive datasets. They serve as a starting point for developing new AI applications, adaptable to a wide range of tasks like language processing, image generation, and code. They are a form of generative AI, producing varied outputs from prompts.",
+  "hashtags": [
+   "#AI",
+   "#FoundationModels",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-2.5-flash",
+  "route": "default",
+  "must_contain": [
+   "trained on massive datasets, foundation models (fms) are large deep learning neural networks that have changed the way data scientists approach machine learning (ml) .",
+   "rather than develop artificial intelligence (ai) from scratch, data scientists use a foundation model as a starting point to develop ml models that power new applications more quickly and cost-effectively.",
+   "a unique feature of foundation models is their adaptability.",
+   "these models can perform a wide range of disparate tasks with a high degree of accuracy based on input prompts."
+  ],
+  "items": []
  }
 ]

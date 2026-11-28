@@ -90,5 +90,97 @@
   "source_url": "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-are-vector-databases",
+  "file": "out/what-are-vector-databases.mp4",
+  "duration_s": 12.692,
+  "yt_title": "How Vector Databases Work in AI",
+  "description": "Learn how vector databases store data embeddings as high-dimensional points to enable fast nearest-neighbor search for similar items.\nSource: AWS, What is a Vector Database? https://aws.amazon.com/what-is/vector-databases/\n#AI #VectorDatabase #Shorts",
+  "look": {
+   "palette": "slate",
+   "bg": "dots",
+   "font": "sora",
+   "groove": "A",
+   "pitch": "low",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 88,
+   "grid_dev_ms": 0.077,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/vector-databases/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-an-ai-agent",
+  "file": "out/what-is-an-ai-agent.mp4",
+  "duration_s": 11.0,
+  "yt_title": "How AI Agents Work in 10 Seconds",
+  "description": "Learn how AI agents observe input, plan steps, take action, and learn over time.\nSource: Google Cloud, What is an AI agent? https://cloud.google.com/discover/what-are-ai-agents\n#AI #AIAgents #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "dots",
+   "font": "lexend",
+   "groove": "B",
+   "pitch": "high",
+   "bpm": 120
+  },
+  "audio": {
+   "events": 93,
+   "grid_dev_ms": 0.0,
+   "peak_db": -1.1
+  },
+  "source_url": "https://cloud.google.com/discover/what-are-ai-agents",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-nlp",
+  "file": "out/what-is-nlp.mp4",
+  "duration_s": 13.269,
+  "yt_title": "What is NLP? How AI Understands Human Language",
+  "description": "Explore Natural Language Processing (NLP) \u2013 the AI technology that allows computers to interpret, manipulate, and comprehend human language. See how NLP breaks down text and speech to extract valuable insights and supports real-time communication between machines and humans.\nSource: AWS, What is NLP? https://aws.amazon.com/what-is/nlp/\n#AI #NLP #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "glow",
+   "font": "figtree",
+   "groove": "D",
+   "pitch": "mid",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 93,
+   "grid_dev_ms": 0.092,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/nlp/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-overfitting",
+  "file": "out/what-is-overfitting.mp4",
+  "duration_s": 9.375,
+  "yt_title": "AI Overfitting Explained in 10 Seconds",
+  "description": "Learn what overfitting is in AI. It happens when a model learns too much detail from training data, leading to poor performance on new, unseen data. Understand why it's a problem and how it affects AI predictions.\nSource: AWS, What is Overfitting? https://aws.amazon.com/what-is/overfitting/\n#AI #Overfitting #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "stripes",
+   "font": "rubik",
+   "groove": "C",
+   "pitch": "high",
+   "bpm": 128
+  },
+  "audio": {
+   "events": 73,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/overfitting/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]
