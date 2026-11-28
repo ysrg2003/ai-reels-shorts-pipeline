@@ -1,0 +1,94 @@
+[
+ {
+  "id": "prompt-basics",
+  "file": "out/prompt-basics.mp4",
+  "duration_s": 10.179,
+  "yt_title": "3 habits for better AI prompts",
+  "description": "Prompt engineering is how you guide a generative AI to the output you want. AWS lists clear, unambiguous instructions, adequate context with an output format, and iterating as best practices.\nSource: AWS, What is Prompt Engineering? https://aws.amazon.com/what-is/prompt-engineering/\n#AI #PromptEngineering #Shorts",
+  "look": {
+   "palette": "rose",
+   "bg": "dots",
+   "font": "manrope",
+   "groove": "C",
+   "pitch": "mid",
+   "bpm": 112
+  },
+  "audio": {
+   "events": 74,
+   "grid_dev_ms": 0.071,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/prompt-engineering/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "embeddings",
+  "file": "out/embeddings.mp4",
+  "duration_s": 10.961,
+  "yt_title": "How AI turns meaning into numbers (embeddings)",
+  "description": "An embedding is a numerical representation of a real-world object. It captures properties and relationships of the data, so AI systems can work with them.\nSource: AWS, What is Embedding? https://aws.amazon.com/what-is/embeddings-in-machine-learning/\n#AI #MachineLearning #Shorts",
+  "look": {
+   "palette": "slate",
+   "bg": "glow",
+   "font": "figtree",
+   "groove": "A",
+   "pitch": "mid",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 73,
+   "grid_dev_ms": 0.054,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-a-llm",
+  "file": "out/what-is-a-llm.mp4",
+  "duration_s": 12.0,
+  "yt_title": "What is an LLM? Explaining Large Language Models",
+  "description": "Large Language Models (LLMs) are deep learning models pre-trained on vast datasets. Using transformer architecture, they process data in parallel, learn language, and adjust billions of parameters through self-learning to generate text and answer questions. Understand how these AI brains work.\nSource: AWS, What is Large Language Model? https://aws.amazon.com/what-is/large-language-model/\n#AI #LLMExplained #Shorts",
+  "look": {
+   "palette": "forest",
+   "bg": "scan",
+   "font": "outfit",
+   "groove": "D",
+   "pitch": "high",
+   "bpm": 120
+  },
+  "audio": {
+   "events": 91,
+   "grid_dev_ms": 0.0,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/large-language-model/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-a-transformer",
+  "file": "out/what-is-a-transformer.mp4",
+  "duration_s": 12.321,
+  "yt_title": "How Transformer Models Work in AI",
+  "description": "Discover how transformer neural networks process text in parallel and track context using self-attention.\nSource: AWS, What is a Transformer Model? https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/\n#AI #Transformers #Shorts",
+  "look": {
+   "palette": "rose",
+   "bg": "glow",
+   "font": "rubik",
+   "groove": "A",
+   "pitch": "high",
+   "bpm": 112
+  },
+  "audio": {
+   "events": 92,
+   "grid_dev_ms": 0.086,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ }
+]

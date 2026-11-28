@@ -81,5 +81,1042 @@
    "#Shorts"
   ],
   "icon": "network"
+ },
+ {
+  "id": "what-is-a-llm",
+  "hook": [
+   "What are LLMs?",
+   "Deep learning brains."
+  ],
+  "title": "Large Language Models",
+  "subtitle": "Data-trained AI brains",
+  "icon": "workflow",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "stack",
+     "x": 70,
+     "y": 250,
+     "w": 80,
+     "h": 70,
+     "n": 4,
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Vast Training Data",
+     "x": 70,
+     "y": 340,
+     "size": 11,
+     "color": "sub",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "globe",
+     "x": 70,
+     "y": 200,
+     "k": 0.9,
+     "color": "acc_soft",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       115,
+       285
+      ],
+      [
+       170,
+       285
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 1,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "rect",
+     "x": 170,
+     "y": 240,
+     "w": 150,
+     "h": 90,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "workflow",
+     "x": 245,
+     "y": 285,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Transformer Architecture",
+     "x": 245,
+     "y": 200,
+     "size": 12,
+     "color": "txt",
+     "maxw": 150,
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Processes in parallel",
+     "x": 245,
+     "y": 340,
+     "size": 11,
+     "color": "sub",
+     "maxw": 120,
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "circle",
+     "x": 200,
+     "y": 255,
+     "r": 5,
+     "fill": "glow",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 290,
+     "y": 265,
+     "r": 5,
+     "fill": "glow",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "circle",
+     "x": 210,
+     "y": 310,
+     "r": 5,
+     "fill": "glow",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.3
+    },
+    {
+     "type": "circle",
+     "x": 280,
+     "y": 300,
+     "r": 5,
+     "fill": "glow",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.4
+    },
+    {
+     "type": "text",
+     "t": "Billions of parameters",
+     "x": 245,
+     "y": 375,
+     "size": 11,
+     "color": "txt",
+     "maxw": 120,
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Learns language & knowledge",
+     "x": 245,
+     "y": 410,
+     "size": 11,
+     "color": "sub",
+     "maxw": 150,
+     "beat": 2,
+     "anim": "fade"
+    },
+    {
+     "type": "text",
+     "t": "Adjusts via self-learning",
+     "x": 245,
+     "y": 445,
+     "size": 11,
+     "color": "sub",
+     "maxw": 150,
+     "beat": 2,
+     "anim": "fade",
+     "delay": 0.2
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       320,
+       285
+      ],
+      [
+       340,
+       285
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 3,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "icon",
+     "name": "send",
+     "x": 295,
+     "y": 490,
+     "k": 1,
+     "color": "acc",
+     "beat": 3,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Generates Text & Answers",
+     "x": 200,
+     "y": 490,
+     "size": 12,
+     "color": "txt",
+     "maxw": 150,
+     "beat": 3,
+     "anim": "type",
+     "delay": 0.2
+    },
+    {
+     "type": "sparks",
+     "x": 200,
+     "y": 490,
+     "n": 5,
+     "spread": 40,
+     "beat": 3,
+     "delay": 0.5
+    }
+   ]
+  },
+  "closing": "LLMs learn language from massive data.",
+  "source_name": "AWS, What is Large Language Model?",
+  "source_url": "https://aws.amazon.com/what-is/large-language-model/",
+  "yt_title": "What is an LLM? Explaining Large Language Models",
+  "description": "Large Language Models (LLMs) are deep learning models pre-trained on vast datasets. Using transformer architecture, they process data in parallel, learn language, and adjust billions of parameters through self-learning to generate text and answer questions. Understand how these AI brains work.",
+  "hashtags": [
+   "#AI",
+   "#LLMExplained",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-2.5-flash",
+  "route": "default",
+  "must_contain": [
+   "large language models, also known as llms, are very large deep learning models that are pre-trained on vast amounts of data.",
+   "the underlying transformer is a set of neural networks that consist of an encoder and a decoder with self-attention capabilities.",
+   "transformer llms are capable of unsupervised training, although a more precise explanation is that transformers perform self-learning.",
+   "it is through this process that transformers learn to understand basic grammar, languages, and knowledge."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-is-a-transformer",
+  "hook": [
+   "How AI reads text",
+   "The Transformer"
+  ],
+  "title": "Transformer models",
+  "subtitle": "How modern AI understands text",
+  "icon": "network",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "chip",
+     "t": "The",
+     "x": 65,
+     "y": 185,
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "chip",
+     "t": "sky",
+     "x": 140,
+     "y": 185,
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "chip",
+     "t": "is",
+     "x": 210,
+     "y": 185,
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "chip",
+     "t": "blue",
+     "x": 280,
+     "y": 185,
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.3
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       140,
+       175
+      ],
+      [
+       210,
+       162
+      ],
+      [
+       280,
+       175
+      ]
+     ],
+     "smooth": true,
+     "sw": 2,
+     "color": "acc",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "text",
+     "t": "Processes input all at once",
+     "x": 180,
+     "y": 225,
+     "size": 11,
+     "color": "sub",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 50,
+     "y": 260,
+     "w": 260,
+     "h": 75,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "network",
+     "x": 85,
+     "y": 297,
+     "k": 1.1,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Self-attention links words & context",
+     "x": 205,
+     "y": 297,
+     "size": 11,
+     "maxw": 160,
+     "color": "txt",
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       340
+      ],
+      [
+       180,
+       365
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "rect",
+     "x": 50,
+     "y": 370,
+     "w": 260,
+     "h": 70,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "cpu",
+     "x": 85,
+     "y": 405,
+     "k": 1.1,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Parallel calculation speeds processing",
+     "x": 205,
+     "y": 405,
+     "size": 11,
+     "maxw": 160,
+     "color": "txt",
+     "beat": 2,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       445
+      ],
+      [
+       180,
+       465
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 3,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "rect",
+     "x": 60,
+     "y": 470,
+     "w": 240,
+     "h": 45,
+     "r": 10,
+     "fill": "acc_soft",
+     "stroke": "acc",
+     "beat": 3,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Generates contextual output",
+     "x": 180,
+     "y": 492,
+     "size": 12,
+     "color": "txt",
+     "beat": 3,
+     "anim": "type"
+    },
+    {
+     "type": "sparks",
+     "x": 180,
+     "y": 492,
+     "n": 6,
+     "spread": 50,
+     "beat": 3
+    }
+   ]
+  },
+  "closing": "Transformers process all words at once.",
+  "source_name": "AWS, What is a Transformer Model?",
+  "source_url": "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
+  "yt_title": "How Transformer Models Work in AI",
+  "description": "Discover how transformer neural networks process text in parallel and track context using self-attention.",
+  "hashtags": [
+   "#AI",
+   "#Transformers",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash",
+  "route": "default",
+  "must_contain": [
+   "transformers are a type of neural network architecture that transforms or changes an input sequence into an output sequence.",
+   "they do this by learning context and tracking relationships between sequence components.",
+   "read about deep learning enable large language models transformers process long sequences in their entirety with parallel computation, which significantly decreases both training and processing times.",
+   "instead of processing data in order, the mechanism enables the model to look at different parts of the sequence all at once and determine which parts are most important."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-are-vector-databases",
+  "hook": [
+   "How do vector",
+   "databases work?"
+  ],
+  "title": "Vector databases",
+  "subtitle": "Store and find similar vectors",
+  "icon": "database",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.03
+   },
+   "elements": [
+    {
+     "type": "text",
+     "t": "Data turned to vectors",
+     "x": 180,
+     "y": 175,
+     "size": 12,
+     "color": "sub",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 198,
+     "w": 100,
+     "h": 44,
+     "r": 8,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Unstructured data",
+     "x": 80,
+     "y": 220,
+     "size": 10,
+     "color": "txt",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       135,
+       220
+      ],
+      [
+       175,
+       220
+      ]
+     ],
+     "sw": 2,
+     "color": "acc",
+     "beat": 0,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "circle",
+     "x": 200,
+     "y": 220,
+     "r": 6,
+     "fill": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 230,
+     "y": 205,
+     "r": 5,
+     "fill": "acc_soft",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "circle",
+     "x": 250,
+     "y": 230,
+     "r": 5,
+     "fill": "acc_soft",
+     "beat": 0,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 265,
+     "w": 300,
+     "h": 115,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "database",
+     "x": 65,
+     "y": 300,
+     "k": 1.2,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Vector Database",
+     "x": 185,
+     "y": 295,
+     "size": 13,
+     "color": "txt",
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "text",
+     "t": "Stores vectors as points in space",
+     "x": 185,
+     "y": 320,
+     "size": 11,
+     "color": "sub",
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "text",
+     "t": "Fast nearest-neighbor lookup",
+     "x": 185,
+     "y": 345,
+     "size": 11,
+     "color": "acc",
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "text",
+     "t": "Search query",
+     "x": 80,
+     "y": 410,
+     "size": 11,
+     "color": "sub",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 80,
+     "y": 440,
+     "r": 8,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       92,
+       440
+      ],
+      [
+       175,
+       440
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "circle",
+     "x": 190,
+     "y": 440,
+     "r": 7,
+     "fill": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 215,
+     "y": 430,
+     "r": 6,
+     "fill": "acc_soft",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "circle",
+     "x": 225,
+     "y": 455,
+     "r": 6,
+     "fill": "acc_soft",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "chip",
+     "t": "Retrieve similar items",
+     "x": 180,
+     "y": 498,
+     "beat": 3,
+     "anim": "pop"
+    },
+    {
+     "type": "sparks",
+     "x": 190,
+     "y": 440,
+     "n": 6,
+     "spread": 25,
+     "beat": 3
+    }
+   ]
+  },
+  "closing": "Find similar items with vector search.",
+  "source_name": "AWS, What is a Vector Database?",
+  "source_url": "https://aws.amazon.com/what-is/vector-databases/",
+  "yt_title": "How Vector Databases Work in AI",
+  "description": "Learn how vector databases store data embeddings as high-dimensional points to enable fast nearest-neighbor search for similar items.",
+  "hashtags": [
+   "#AI",
+   "#VectorDatabase",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash",
+  "route": "default",
+  "must_contain": [
+   "embeddings encode all types of data into vectors that capture the meaning and context of an asset.",
+   "vector databases provide the ability to store and retrieve vectors as high-dimensional points.",
+   "they add additional capabilities for efficient and fast lookup of nearest-neighbors in the n-dimensional space.",
+   "this allows allowing them to find similar assets by querying for neighboring vectors."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-is-an-ai-agent",
+  "hook": [
+   "More than chat?",
+   "Meet AI agents."
+  ],
+  "title": "Inside an AI agent",
+  "subtitle": "4 core steps to solve tasks",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 180,
+     "w": 140,
+     "h": 120,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "eye",
+     "x": 100,
+     "y": 215,
+     "k": 1,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "1. Observe",
+     "x": 100,
+     "y": 250,
+     "size": 12,
+     "color": "txt",
+     "anchor": "mm",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Gathers context",
+     "x": 100,
+     "y": 272,
+     "size": 10,
+     "color": "sub",
+     "anchor": "mm",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       170,
+       240
+      ],
+      [
+       190,
+       240
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 180,
+     "w": 140,
+     "h": 120,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "workflow",
+     "x": 260,
+     "y": 215,
+     "k": 1,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "2. Plan",
+     "x": 260,
+     "y": 250,
+     "size": 12,
+     "color": "txt",
+     "anchor": "mm",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Finds next steps",
+     "x": 260,
+     "y": 272,
+     "size": 10,
+     "color": "sub",
+     "anchor": "mm",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       260,
+       300
+      ],
+      [
+       260,
+       350
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 350,
+     "w": 140,
+     "h": 120,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "zap",
+     "x": 260,
+     "y": 385,
+     "k": 1,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "3. Act",
+     "x": 260,
+     "y": 420,
+     "size": 12,
+     "color": "txt",
+     "anchor": "mm",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Executes tasks",
+     "x": 260,
+     "y": 442,
+     "size": 10,
+     "color": "sub",
+     "anchor": "mm",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       190,
+       410
+      ],
+      [
+       170,
+       410
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 3,
+     "anim": "draw"
+    },
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 350,
+     "w": 140,
+     "h": 120,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 3,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "refresh-cw",
+     "x": 100,
+     "y": 385,
+     "k": 1,
+     "color": "acc",
+     "beat": 3,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "4. Adapt",
+     "x": 100,
+     "y": 420,
+     "size": 12,
+     "color": "txt",
+     "anchor": "mm",
+     "beat": 3,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Learns over time",
+     "x": 100,
+     "y": 442,
+     "size": 10,
+     "color": "sub",
+     "anchor": "mm",
+     "beat": 3,
+     "anim": "rise"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       100,
+       350
+      ],
+      [
+       100,
+       300
+      ]
+     ],
+     "sw": 3,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 3,
+     "anim": "draw"
+    },
+    {
+     "type": "sparks",
+     "x": 100,
+     "y": 410,
+     "n": 6,
+     "spread": 30,
+     "beat": 3
+    }
+   ]
+  },
+  "closing": "AI agents observe, plan, act, and adapt.",
+  "source_name": "Google Cloud, What is an AI agent?",
+  "source_url": "https://cloud.google.com/discover/what-are-ai-agents",
+  "yt_title": "How AI Agents Work in 10 Seconds",
+  "description": "Learn how AI agents observe input, plan steps, take action, and learn over time.",
+  "hashtags": [
+   "#AI",
+   "#AIAgents",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash",
+  "route": "default",
+  "must_contain": [
+   "last updated: 04/02/2026 ai agents are software systems that use ai to pursue goals and complete tasks on behalf of users.",
+   "acting : the ability to take action or perform tasks based on decisions, plans, or external input is crucial for ai agents to interact with their environment and achieve goals.",
+   "observing : gathering information about the environment or situation through perception or sensing is essential for ai agents to understand their context and make informed decisions.",
+   "ai agents with planning capabilities can identify the necessary steps, evaluate potential actions, and choose the best course of action based on available information and desired outcomes."
+  ],
+  "items": []
  }
 ]
