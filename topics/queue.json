@@ -2213,5 +2213,99 @@
    "these models can perform a wide range of disparate tasks with a high degree of accuracy based on input prompts."
   ],
   "items": []
+ },
+ {
+  "id": "what-is-reinforcement-learning",
+  "hook": [
+   "How does AI learn?",
+   "Trial and error."
+  ],
+  "title": "Reinforcement learning",
+  "subtitle": "Decisions by reward and punishment",
+  "icon": "brain",
+  "template": "steps",
+  "items": [
+   {
+    "head": "Action and state",
+    "detail": "The agent takes an action that results in a new environment state.",
+    "icon": "workflow"
+   },
+   {
+    "head": "Reward feedback",
+    "detail": "Actions toward the goal get positive reinforcement while others are ignored.",
+    "icon": "target"
+   },
+   {
+    "head": "Optimal policy",
+    "detail": "Through trial and error, it builds a policy for the highest cumulative reward.",
+    "icon": "trending-up"
+   }
+  ],
+  "closing": "It mimics how humans learn from experience.",
+  "source_name": "AWS, What is Reinforcement Learning?",
+  "source_url": "https://aws.amazon.com/what-is/reinforcement-learning/",
+  "yt_title": "How Reinforcement Learning Works in AI",
+  "description": "Learn how reinforcement learning trains AI models to make decisions through trial and error, reward feedback, and optimal policies.",
+  "hashtags": [
+   "#AI",
+   "#MachineLearning",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "route": "creative",
+  "must_contain": [
+   "reinforcement learning (rl) is a machine learning (ml) technique that trains models to make decisions to achieve the most optimal results.",
+   "it mimics the trial-and-error learning process that humans use to achieve their goals.",
+   "software actions that work towards your goal are reinforced with positive reinforcement, while actions that detract from the goal are ignored.",
+   "at every step, the reinforcement learning agent takes a new action that results in a new environment state."
+  ]
+ },
+ {
+  "id": "what-is-machine-learning",
+  "hook": [
+   "What is ML?",
+   "Data in, answers out."
+  ],
+  "title": "Machine learning",
+  "subtitle": "Analysis without manual rules",
+  "icon": "cpu",
+  "template": "flow",
+  "items": [
+   {
+    "head": "Raw data",
+    "detail": "Historical data is processed to find patterns and relationships.",
+    "icon": "database"
+   },
+   {
+    "head": "Math functions",
+    "detail": "Algorithms learn correlations between inputs and outputs.",
+    "icon": "network"
+   },
+   {
+    "head": "Predictions",
+    "detail": "Systems perform classification and prediction tasks automatically.",
+    "icon": "target"
+   }
+  ],
+  "closing": "Computers learn directly from historical data.",
+  "source_name": "AWS, What is Machine Learning?",
+  "source_url": "https://aws.amazon.com/what-is/machine-learning/",
+  "yt_title": "How Machine Learning Actually Works",
+  "description": "Learn how machine learning processes data, recognizes patterns, and makes predictions without explicit human instructions.",
+  "hashtags": [
+   "#AI",
+   "#MachineLearning",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "route": "creative",
+  "must_contain": [
+   "machine learning is a type of artificial intelligence that performs data analysis tasks without explicit instructions.",
+   "machine learning technology can process large quantities of historical data, identify patterns, and predict new relationships between previously unknown data.",
+   "the machine learning model does not know this relationship in advance but can guess if sufficient examples of input-output data sets are given.",
+   "this means every machine learning algorithm is built around a modifiable math function."
+  ]
  }
 ]

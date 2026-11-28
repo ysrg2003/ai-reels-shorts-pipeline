@@ -228,5 +228,51 @@
   "source_url": "https://aws.amazon.com/what-is/foundation-models/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-reinforcement-learning",
+  "file": "out/what-is-reinforcement-learning.mp4",
+  "duration_s": 10.5,
+  "yt_title": "How Reinforcement Learning Works in AI",
+  "description": "Learn how reinforcement learning trains AI models to make decisions through trial and error, reward feedback, and optimal policies.\nSource: AWS, What is Reinforcement Learning? https://aws.amazon.com/what-is/reinforcement-learning/\n#AI #MachineLearning #Shorts",
+  "look": {
+   "palette": "rose",
+   "bg": "gradient",
+   "font": "outfit",
+   "groove": "D",
+   "pitch": "low",
+   "bpm": 120
+  },
+  "audio": {
+   "events": 82,
+   "grid_dev_ms": 0.0,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/reinforcement-learning/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-machine-learning",
+  "file": "out/what-is-machine-learning.mp4",
+  "duration_s": 9.844,
+  "yt_title": "How Machine Learning Actually Works",
+  "description": "Learn how machine learning processes data, recognizes patterns, and makes predictions without explicit human instructions.\nSource: AWS, What is Machine Learning? https://aws.amazon.com/what-is/machine-learning/\n#AI #MachineLearning #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "gradient",
+   "font": "rubik",
+   "groove": "B",
+   "pitch": "low",
+   "bpm": 128
+  },
+  "audio": {
+   "events": 89,
+   "grid_dev_ms": 0.088,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/machine-learning/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]
