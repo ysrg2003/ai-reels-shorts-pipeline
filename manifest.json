@@ -182,5 +182,51 @@
   "source_url": "https://aws.amazon.com/what-is/overfitting/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-a-neural-network",
+  "file": "out/what-is-a-neural-network.mp4",
+  "duration_s": 10.312,
+  "yt_title": "What are Neural Networks?",
+  "description": "Neural networks are a type of AI that process data like the human brain. They use layers of interconnected nodes to learn from mistakes and improve continuously, solving complex problems. Discover how this digital brain works.\nSource: AWS, What is a Neural Network? https://aws.amazon.com/what-is/neural-network/\n#AI #NeuralNetworks #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "gradient",
+   "font": "manrope",
+   "groove": "B",
+   "pitch": "mid",
+   "bpm": 128
+  },
+  "audio": {
+   "events": 90,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/neural-network/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-are-foundation-models",
+  "file": "out/what-are-foundation-models.mp4",
+  "duration_s": 10.5,
+  "yt_title": "What are Foundation Models? AI's Building Blocks",
+  "description": "Foundation models are large deep learning neural networks, trained on massive datasets. They serve as a starting point for developing new AI applications, adaptable to a wide range of tasks like language processing, image generation, and code. They are a form of generative AI, producing varied outputs from prompts.\nSource: AWS, What are Foundation Models? https://aws.amazon.com/what-is/foundation-models/\n#AI #FoundationModels #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "dots",
+   "font": "outfit",
+   "groove": "C",
+   "pitch": "low",
+   "bpm": 120
+  },
+  "audio": {
+   "events": 80,
+   "grid_dev_ms": 0.0,
+   "peak_db": -1.3
+  },
+  "source_url": "https://aws.amazon.com/what-is/foundation-models/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]
