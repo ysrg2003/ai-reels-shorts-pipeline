@@ -6,7 +6,7 @@ OUT = os.path.join(ROOT, 'out'); MANI = os.path.join(ROOT, 'manifest.json')
 def load(p, d):
     return json.load(open(p)) if os.path.exists(p) else d
 def ICONSET(): return set(render.lucide_names()) | set(render.ICONS)
-KINDS = ('steps', 'cards', 'flow', 'loop', 'bars', 'chips', 'compare', 'bubbles', 'bignum', 'curve')
+KINDS = ('steps', 'cards', 'flow', 'loop', 'bars', 'chips', 'compare', 'bubbles', 'bignum', 'curve', 'scene')
 LIM = dict(title=32, subtitle=52, closing=80, head=30, detail=90)
 def lint(s):
     for k in ('title', 'subtitle', 'closing'): assert len(s[k]) <= LIM[k], '%s too long (max %d): %r' % (k, LIM[k], s[k])
@@ -18,11 +18,17 @@ def lint(s):
         if s['template'] == 'bars': float(it['value'])
         if s['template'] == 'compare': assert 'left' in it and 'right' in it
     if s['template'] == 'compare': assert len(s.get('columns', [])) == 2
+def look_font(s): return 'outfit'
 def validate(s):
-    for k in ('id', 'hook', 'title', 'subtitle', 'template', 'items', 'closing', 'source_name', 'source_url', 'must_contain', 'yt_title', 'description', 'hashtags'):
+    for k in ('id', 'hook', 'title', 'subtitle', 'template', 'closing', 'source_name', 'source_url', 'must_contain', 'yt_title', 'description', 'hashtags'):
         if k not in s: raise AssertionError('spec %s missing %s' % (s.get('id'), k))
+    if s.get('template') != 'scene' and 'items' not in s: raise AssertionError('spec %s missing items' % s.get('id'))
     assert s['template'] in KINDS, 'template must be one of %s' % (KINDS,)
-    assert 3 <= len(s['items']) <= 4, 'items must be 3 or 4, got %d' % len(s['items'])
+    if s['template'] == 'scene':
+        from . import scene
+        s.setdefault('items', []); assert s.get('beats') in (3, 4), 'scene needs beats: 3 or 4'
+        scene.validate(s.get('scene'), look_font(s), s['beats'])
+    else: assert 3 <= len(s['items']) <= 4, 'items must be 3 or 4, got %d' % len(s['items'])
     assert len(s['hook']) == 2, 'hook must be a list of exactly 2 strings'
     if s.get('icon'): assert s['icon'] in ICONSET(), 'icon'
     for it in s['items']:
@@ -32,10 +38,13 @@ def validate(s):
 def overflow_check(v):
     """Render-gate: the final frame must leave the side margins and safe zones empty (no text off the canvas)."""
     import numpy as np
-    t = v.tl['dur'] - .05; im = np.asarray(v.frame(t).convert('RGB'), dtype=np.int16); bg = np.asarray(v.bg(), dtype=np.int16)
-    diff = np.abs(im - bg).sum(2) > 40; S = render.S
-    margin = np.concatenate([diff[:, :10 * S].ravel(), diff[:, -10 * S:].ravel()])
-    if margin.any(): raise SystemExit('RENDER CHECK FAILED: content in side margin (text overflow) for ' + v.s['id'])
+    S = render.S; bg = np.asarray(v.bg(), dtype=np.int16)
+    for t in [v.tl['dur'] - .05] + ([x + .9 for x in v.tl['items'][:-1]] if v.s['template'] == 'scene' else []):
+        im = np.asarray(v.frame(t).convert('RGB'), dtype=np.int16)
+        diff = np.abs(im - bg).sum(2) > 40
+        margin = np.concatenate([diff[:, :10 * S].ravel(), diff[:, -10 * S:].ravel()])
+        if margin.any(): raise SystemExit('RENDER CHECK FAILED: content in side margin (text overflow) for ' + v.s['id'])
+    t = v.tl['dur'] - .05; diff = np.abs(np.asarray(v.frame(t).convert('RGB'), dtype=np.int16) - bg).sum(2) > 40
     body = diff[150 * S:600 * S].sum()
     if body < 2000 * S: raise SystemExit('RENDER CHECK FAILED: body nearly empty for ' + v.s['id'])
 def main():
@@ -49,7 +58,9 @@ def main():
     if errs: print('SOURCE CHECK FAILED', spec['id']); [print(' -', e) for e in errs]; return 2
     print('source check ok:', spec['source_url'])
     look = looks.pick(spec['id'], [m['look'] for m in mani])
-    tl = render.timeline(look['bpm'], spec['hook'], len(spec['items']))
+    if spec['template'] == 'scene':
+        from . import scene; scene.validate(spec['scene'], look['font'], spec['beats'])
+    tl = render.timeline(look['bpm'], spec['hook'], spec.get('beats') or len(spec['items']))
     os.makedirs(OUT, exist_ok=True); wav = '%s/%s.wav' % (OUT, spec['id']); mp4 = '%s/%s.mp4' % (OUT, spec['id'])
     stats = audio.build(tl, look['groove'], look['pitch'], wav)
     v = render.Video(spec, look, tl)

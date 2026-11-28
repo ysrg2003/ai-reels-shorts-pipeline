@@ -7,7 +7,7 @@ def page_text(url):
     return norm(html.unescape(raw))
 def norm(s): return re.sub(r'\s+', ' ', s.replace('\u2019', "'").replace('\u201c', '"').replace('\u201d', '"')).strip().lower()
 def video_text(spec):
-    parts = [spec['title'], spec['subtitle'], spec['closing']] + spec['hook'] + [i['head'] + ' ' + i['detail'] for i in spec['items']]
+    parts = [spec['title'], spec['subtitle'], spec['closing']] + spec['hook'] + [i.get('head', '') + ' ' + i.get('detail', '') for i in spec.get('items', [])] + [e['t'] for e in spec.get('scene', {}).get('elements', []) if e.get('t')]
     return ' '.join(parts)
 def snap(ph, text):
     """Replace a near-verbatim quote with the closest real page sentence (ratio >= .88). Never invents text."""

@@ -255,6 +255,10 @@ class Video:
                 d.text(((x0 + 12) * S, (y - 6) * S), 'AI' if ai else 'You', font=font(self.ff, 8.5, 700), fill=dim(P['sub'], ee), anchor='ls')
                 for q, ln in enumerate(lines): d.text(((x0 + 14) * S, (y + 20 + q * 15) * S), ln, font=fd, fill=dim(P['txt'], ee), anchor='ls')
             y += h + 24
+    def t_scene(self, d, t):
+        from . import scene
+        if not hasattr(self, '_scene'): self._scene = scene.Scene(self.s['scene'], self.P, self.ff, self.tl)
+        self._scene.draw(d._image, t)
     def t_bignum(self, d, t):
         P = self.P; its = self.s['items']; tt = self.tl['items'][0]
         if t >= tt:
