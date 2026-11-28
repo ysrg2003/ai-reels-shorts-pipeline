@@ -1,0 +1,8 @@
+[
+ {"id": "what-is-fine-tuning", "topic": "What fine-tuning a model means", "source_url": "https://aws.amazon.com/what-is/fine-tuning/"},
+ {"id": "what-is-a-neural-network", "topic": "What a neural network is", "source_url": "https://aws.amazon.com/what-is/neural-network/"},
+ {"id": "what-is-generative-ai", "topic": "What generative AI is", "source_url": "https://aws.amazon.com/what-is/generative-ai/"},
+ {"id": "what-is-a-llm", "topic": "What a large language model is", "source_url": "https://aws.amazon.com/what-is/large-language-model/"},
+ {"id": "what-is-machine-learning", "topic": "What machine learning is", "source_url": "https://aws.amazon.com/what-is/machine-learning/"},
+ {"id": "what-is-an-ai-agent", "topic": "What an AI agent is", "source_url": "https://cloud.google.com/discover/what-are-ai-agents"}
+]

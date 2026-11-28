@@ -1,0 +1,30 @@
+[
+ {"id": "prompt-basics",
+  "hook": ["Bad answer?", "Fix the prompt."],
+  "title": "Better prompts", "subtitle": "3 habits that help",
+  "template": "steps",
+  "items": [
+   {"head": "Be unambiguous", "detail": "Say exactly what you want back, such as a summary, not an analysis."},
+   {"head": "Add context", "detail": "Include the output format you need, like a table."},
+   {"head": "Refine and retry", "detail": "Prompt engineering is an iterative process."}],
+  "closing": "Clear instructions get better output.",
+  "source_name": "AWS, What is Prompt Engineering?", "source_url": "https://aws.amazon.com/what-is/prompt-engineering/",
+  "must_contain": ["Clearly define the desired response in your prompt", "Provide adequate context within the prompt", "Prompt engineering is an iterative process", "it requires detailed instructions to create high-quality and relevant output"],
+  "yt_title": "3 habits for better AI prompts",
+  "description": "Prompt engineering is how you guide a generative AI to the output you want. AWS lists clear, unambiguous instructions, adequate context with an output format, and iterating as best practices.",
+  "hashtags": ["#AI", "#PromptEngineering", "#Shorts"]},
+ {"id": "embeddings",
+  "hook": ["How does AI", "see meaning?"],
+  "title": "Embeddings", "subtitle": "meaning as numbers",
+  "template": "flow",
+  "items": [
+   {"head": "Real-world data", "detail": "Words, images and more."},
+   {"head": "Converted to numbers", "detail": "Mathematical representations of properties."},
+   {"head": "Relationships kept", "detail": "Related things stay related in the numbers."}],
+  "closing": "AI works with the numbers, not the raw data.",
+  "source_name": "AWS, What is Embedding?", "source_url": "https://aws.amazon.com/what-is/embeddings-in-machine-learning/",
+  "must_contain": ["Embeddings are numerical representations of real-world objects", "Embeddings convert real-world objects into complex mathematical representations that capture inherent properties and relationships between real-world data"],
+  "yt_title": "How AI turns meaning into numbers (embeddings)",
+  "description": "An embedding is a numerical representation of a real-world object. It captures properties and relationships of the data, so AI systems can work with them.",
+  "hashtags": ["#AI", "#MachineLearning", "#Shorts"]}
+]

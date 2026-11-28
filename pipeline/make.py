@@ -1,0 +1,39 @@
+"""Produce one video: python -m pipeline.make [topic_id]   (default: next unproduced topic in topics/queue.json)"""
+import json, os, subprocess, sys, time
+from . import audio, render, sourcecheck, looks
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT = os.path.join(ROOT, 'out'); MANI = os.path.join(ROOT, 'manifest.json')
+def load(p, d):
+    return json.load(open(p)) if os.path.exists(p) else d
+def validate(s):
+    for k in ('id', 'hook', 'title', 'subtitle', 'template', 'items', 'closing', 'source_name', 'source_url', 'must_contain', 'yt_title', 'description', 'hashtags'):
+        if k not in s: raise SystemExit('spec %s missing %s' % (s.get('id'), k))
+    assert s['template'] in ('steps', 'cards', 'flow') and 3 <= len(s['items']) <= 4 and len(s['hook']) == 2
+    assert s['source_url'].startswith('https://') and len(s['hashtags']) == 3
+def main():
+    queue = load(os.path.join(ROOT, 'topics', 'queue.json'), []); mani = load(MANI, [])
+    done = {m['id'] for m in mani}
+    want = sys.argv[1] if len(sys.argv) > 1 else None
+    spec = next((q for q in queue if (q['id'] == want if want else q['id'] not in done)), None)
+    if not spec: print('queue empty: add topics (topics/queue.json)'); return 3
+    validate(spec)
+    errs = sourcecheck.check(spec)
+    if errs: print('SOURCE CHECK FAILED', spec['id']); [print(' -', e) for e in errs]; return 2
+    print('source check ok:', spec['source_url'])
+    look = looks.pick(spec['id'], [m['look'] for m in mani])
+    tl = render.timeline(look['bpm'], spec['hook'], len(spec['items']))
+    os.makedirs(OUT, exist_ok=True); wav = '%s/%s.wav' % (OUT, spec['id']); mp4 = '%s/%s.mp4' % (OUT, spec['id'])
+    stats = audio.build(tl, look['groove'], look['pitch'], wav)
+    v = render.Video(spec, look, tl)
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (render.CW, render.CH), '-r', str(render.FPS), '-i', '-',
+           '-i', wav, '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', mp4]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for fr in render.frames(v): p.stdin.write(fr.tobytes())
+    p.stdin.close(); assert p.wait() == 0
+    os.remove(wav)
+    entry = dict(id=spec['id'], file='out/%s.mp4' % spec['id'], duration_s=tl['dur'], yt_title=spec['yt_title'],
+                 description=spec['description'] + '\nSource: %s %s\n%s' % (spec['source_name'], spec['source_url'], ' '.join(spec['hashtags'])),
+                 look=dict(palette=look['palette'], bg=look['bg'], font=look['font'], groove=look['groove'], pitch=look['pitch'], bpm=look['bpm']),
+                 audio=stats, source_url=spec['source_url'], fact_check='source phrases and figures verified live ' + time.strftime('%Y-%m-%d'), status='stored, NOT published')
+    mani.append(entry); json.dump(mani, open(MANI, 'w'), indent=1); print(json.dumps(entry, indent=1)); return 0
+if __name__ == '__main__': sys.exit(main())
