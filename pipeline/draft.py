@@ -34,7 +34,7 @@ def main():
     if not todo: print('no ideas left: extend topics/ideas.json'); return 3
     idea = todo[0]; used_t = [x['template'] for x in q[-3:]] + []
     router = AIRouter(config_dir=os.environ.get('AI_ROUTER_CONFIG_DIR', 'ai-provider-router/config'), state_db=os.environ.get('AI_ROUTER_STATE_DB', '/tmp/ai_router.db'))
-    providers = os.environ.get('AI_ROUTER_PROVIDERS', 'gemini,nvidia,huggingface,groq')
+    providers = os.environ.get('AI_ROUTER_PROVIDERS', 'nvidia')
     err = ''
     try:
         for attempt in range(4):
@@ -48,7 +48,9 @@ def main():
             try:
                 assert spec['source_url'].startswith(ALLOWED), 'source not on allowlist'
                 make.validate(spec); err = '; '.join(sourcecheck.check(spec))
-            except Exception as e: err = 'invalid spec: %s: %s' % (type(e).__name__, e)
+            except Exception as e:
+                err = 'invalid spec: %s: %s' % (type(e).__name__, e)
+                if 'HTTPError' in err: err += ' (source_url does not load; use the preferred source page)'
             if not err: q.append(spec); json.dump(q, open(ROOT + '/topics/queue.json', 'w'), indent=1); print('drafted + verified', spec['id'], spec['template']); return 0
             print('attempt', attempt + 1, 'rejected:', err[:300])
     finally: router.close()

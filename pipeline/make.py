@@ -9,8 +9,8 @@ def ICONSET(): return set(render.lucide_names()) | set(render.ICONS)
 KINDS = ('steps', 'cards', 'flow', 'loop', 'bars', 'chips', 'compare', 'bubbles', 'bignum')
 LIM = dict(title=24, subtitle=32, closing=46, head=24, detail=78)
 def lint(s):
-    for k in ('title', 'subtitle', 'closing'): assert len(s[k]) <= LIM[k], '%s too long' % k
-    for l in s['hook']: assert 3 <= len(l) <= 18, 'hook line length'
+    for k in ('title', 'subtitle', 'closing'): assert len(s[k]) <= LIM[k], '%s too long (max %d): %r' % (k, LIM[k], s[k])
+    for l in s['hook']: assert 3 <= len(l) <= 18, 'hook line length 3-18: %r' % l
     for it in s['items']:
         assert len(it['head']) <= LIM['head'], 'head too long: ' + it['head']
         for key in ('detail', 'left', 'right'):
@@ -21,7 +21,9 @@ def lint(s):
 def validate(s):
     for k in ('id', 'hook', 'title', 'subtitle', 'template', 'items', 'closing', 'source_name', 'source_url', 'must_contain', 'yt_title', 'description', 'hashtags'):
         if k not in s: raise SystemExit('spec %s missing %s' % (s.get('id'), k))
-    assert s['template'] in KINDS and 3 <= len(s['items']) <= 4 and len(s['hook']) == 2, 'template/items/hook'
+    assert s['template'] in KINDS, 'template must be one of %s' % (KINDS,)
+    assert 3 <= len(s['items']) <= 4, 'items must be 3 or 4, got %d' % len(s['items'])
+    assert len(s['hook']) == 2, 'hook must be a list of exactly 2 strings'
     if s.get('icon'): assert s['icon'] in ICONSET(), 'icon'
     for it in s['items']:
         if it.get('icon'): assert it['icon'] in ICONSET(), 'item icon'
