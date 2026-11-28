@@ -13,10 +13,10 @@ Return ONE JSON object only: {"score": <int>, "issues": ["short concrete fix nam
 def sheet(spec, look_used=None):
     look = look_used or looks.pick(spec['id'], [])
     tl = render.timeline(look['bpm'], spec['hook'], spec['beats']); v = render.Video(spec, look, tl)
-    ts = [tl['items'][1] + .9, tl['items'][-2] + .9, tl['dur'] - .05]
-    ims = [v.frame(t).resize((270, 480)) for t in ts]
-    out = Image.new('RGB', (len(ims) * 276, 486), 'white')
-    for i, im in enumerate(ims): out.paste(im, (3 + i * 276, 3))
+    ts = [x + .9 for x in tl['items'][:-1]][:4] + [tl['dur'] - .05]
+    ims = [v.frame(t).resize((216, 384)) for t in ts]
+    out = Image.new('RGB', (len(ims) * 222, 390), 'white')
+    for i, im in enumerate(ims): out.paste(im, (3 + i * 222, 3))
     b = io.BytesIO(); out.save(b, 'PNG'); return base64.b64encode(b.getvalue()).decode(), out
 
 REVIEWERS = [('google_gemini', 'gemini-3.6-flash'), ('google_gemini', 'gemini-3.5-flash'), ('google_gemini', 'gemini-2.5-flash'), ('google_gemini', 'gemini-3.5-flash-lite'), ('google_gemini', 'gemini-2.5-flash-lite')]  # only the Gemini adapter sends images; key failover happens inside the router
@@ -33,11 +33,13 @@ def review(router, spec, min_score=7, avoid=None):
     """Returns (ok, score, issues). If the review cannot run it returns (False, None, ...): a video is never accepted unreviewed."""
     try:
         data, im = sheet(spec); import os; os.makedirs('out', exist_ok=True); im.save('out/review-%s.png' % spec['id'])
-        errs = []; score = None
+        errs = []; scores = []; issues = []
         for pv, mdl in REVIEWERS:
+            if len(scores) >= int(os.environ.get('REVIEW_PASSES', '2')): break
             if avoid and (pv, mdl) == tuple(avoid): continue
-            try: score, issues = ask(router, spec, data, pv, mdl); print('reviewed by', pv, mdl, score); break
+            try: sc, iss = ask(router, spec, data, pv, mdl); scores.append(sc); issues += iss; print('reviewed by', pv, mdl, sc)
             except Exception as e: errs.append('%s: %s' % (mdl, str(e)[:200].replace('\n', ' ')))
+        score = min(scores) if scores else None; issues = issues[:3]
         if score is None: raise RuntimeError(' | '.join(errs))
         return score >= min_score, score, issues
     except Exception as e:
