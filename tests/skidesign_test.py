@@ -17,9 +17,28 @@ t('closing without full stop', D(closing='Clean data helps ML models stay accura
 t('closing repeats card 3', D(closing='Clean data helps accurate ML models.'), True)
 t('same first word cards', D(texts=[dict(t='Data arrives in bulk'), dict(t='Data gets filtered out'), dict(t='Data becomes clean here')]), True)
 t('subtitle repeats title', D(subtitle='data cleansing'), True)
-S = ['Clean data helps create highly accurate machine learning models in practice.']
-def t2(name, d, expect):
-    global ok; e = skidesign.check_text(d, S); assert bool(e) == expect, (name, e); ok += 1; print('ok', name, '|', e[:1])
-t2('live-run cut "for machine"', D(texts=[dict(t='Clean data helps create accurate machine', quote_id=0), dict(t='Remove incorrect and incomplete fields', quote_id=0), dict(t='Help with accurate models', quote_id=0)]), True)
-t2('finished phrase ok', D(texts=[dict(t='Clean data builds accurate machine learning', quote_id=0), dict(t='Remove incorrect fields', quote_id=0), dict(t='Help with accurate models', quote_id=0)]), False)
+RAW = ['Data cleansing is an essential process for preparing raw data for machine learning (ml) and business intelligence (bi) applications.',
+       'Gradient descent iteratively adjusts the model parameters to reduce the loss, which improves model accuracy over time.',
+       'A data pipeline extracts data from a source, makes changes, and then saves it in a specific destination.']
+def m(name, text, q, expect):
+    global ok; e = skidesign.mid_phrase(dict(texts=[dict(t=text, quote_id=q)]), RAW); assert bool(e) == expect, (name, e); ok += 1; print('ok', name, '|', e[:1])
+m('cut mid noun phrase (original case)', 'Prepare raw data for machine', 0, True)
+m('other fragment: ends after adjective', 'Adjusts the model', 1, True)
+m('other fragment: ends before preposition object', 'Saves it in a specific', 2, True)
+m('other fragment: ends mid-clause', 'Extracts data from a', 2, True)
+m('complete, ends at comma boundary', 'Adjusts parameters to reduce the loss', 1, False)
+m('complete, ends at sentence end', 'Saves it in a specific destination', 2, False)
+m('complete rewrite, not a contiguous cut', 'Pipelines move data to storage', 2, False)
+# model judge with a stub router (NOT a model): the parsing/retry contract only
+class R:
+    def __init__(s, out): s.out = out
+    def complete_json(s, **k):
+        if isinstance(s.out, Exception): raise s.out
+        return s.out
+d = dict(texts=[dict(t='Data moves in steps'), dict(t='Filters drop the'), dict(t='Clean output')])
+e = skidesign.judge(R({'cards': [dict(i=1, complete=True), dict(i=2, complete=False, why='ends after article', fix='Filters drop noise'), dict(i=3, complete=True)], 'provider': 'stub'}), d, log=lambda *a: None); assert len(e) == 1 and 'card 2' in e[0]; ok += 1; print('ok judge flags card 2 |', e[0])
+assert skidesign.judge(R({'cards': []}), d, log=lambda *a: None); ok += 1; print('ok judge: malformed answer is an error, not a pass')
+class AllProvidersFailed(RuntimeError): pass
+import types; sys.modules['ai_router'] = types.SimpleNamespace(AllProvidersFailed=AllProvidersFailed)
+assert skidesign.judge(R(AllProvidersFailed('x')), d, log=lambda *a: None); ok += 1; print('ok judge: router failure is an error, not a pass')
 print(ok, 'tests passed')

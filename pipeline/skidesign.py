@@ -21,9 +21,7 @@ You decide the visual design from the topic. The renderer draws a hero animation
 Cards should tell a 3-step story (start, change, result). Keep wording simple and concrete."""
 BRANDS = ('aws', 'amazon', 'google', 'ibm', 'microsoft', 'openai', 'azure', 'nvidia')
 FUNC_END = {'a', 'an', 'the', 'of', 'to', 'in', 'and', 'or', 'for', 'with', 'by', 'on', 'at', 'as', 'that', 'is', 'are'}
-OPEN_END = {'machine', 'deep', 'neural', 'natural', 'large', 'artificial', 'business', 'big', 'training', 'cost', 'loss', 'language', 'data', 'raw', 'model', 'models'}
-COMPOUND_NEXT = {'learning', 'network', 'networks', 'intelligence', 'science', 'engineering', 'function', 'language', 'model', 'models', 'data', 'analytics', 'processing', 'base', 'bases', 'set', 'sets'}
-def check_text(d, sents=None):
+def check_text(d, sents=None):  # sents unused here; completeness is checked by mid_phrase() and the model judge below
     e = []; tx = [o.get('t', '') for o in d.get('texts', []) if isinstance(o, dict)]
     for k, t in enumerate(tx):
         w = t.split()
@@ -31,15 +29,6 @@ def check_text(d, sents=None):
         if not t[0].isupper(): e.append('card %d %r must start with a capital letter (sentence case)' % (k + 1, t[:30]))
         if len(w) < 3: e.append('card %d %r needs at least 3 words' % (k + 1, t[:30]))
         if w[-1].lower().strip('.,') in FUNC_END: e.append('card %d %r ends in a function word: it is a cut fragment, write a complete phrase' % (k + 1, t[:30]))
-    if sents:
-        for k, o in enumerate(d.get('texts', [])):
-            if not isinstance(o, dict) or not isinstance(o.get('quote_id'), int) or not 0 <= o['quote_id'] < len(sents): continue
-            w = o.get('t', '').lower().split()
-            if not w: continue
-            q = re.findall(r"[a-z0-9']+", sents[o['quote_id']].lower()); ww = re.findall(r"[a-z0-9']+", ' '.join(w))[-2:]
-            for i in range(len(q) - len(ww) + 1):
-                if q[i:i + len(ww)] == ww and i + len(ww) < len(q) and q[i + len(ww)] in COMPOUND_NEXT and ww[-1] in OPEN_END | {'machine'}:
-                    e.append('card %d %r is cut off in the middle of a phrase ("%s %s"): finish the phrase or end on a different word' % (k + 1, o['t'][:30], ww[-1], q[i + len(ww)])); break
     firsts = [t.split()[0].lower() for t in tx if t.split()]
     if len(set(firsts)) < len(firsts): e.append('the 3 cards must start with different words (a start, a change, a result)')
     for f in ('title', 'subtitle', 'hook'):
@@ -76,7 +65,8 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=6, 
         if isinstance(d, dict): log('router answer from', d.get('provider'), d.get('model'))
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
         d.setdefault('layout', 'vertical-flow'); d['beats'] = 3
-        errs = brief.check(d, sents, iset) + check_design(d, avoid_motifs, recent_audio) + check_text(d, sents)
+        errs = brief.check(d, sents, iset) + check_design(d, avoid_motifs, recent_audio) + check_text(d) + mid_phrase(d, sents)
+        if not errs: errs = judge(router, d, log)
         if len(d.get('icons') or []) != 3 or len(d.get('texts') or []) != 3: errs.append('exactly 3 texts and 3 icons')
         if not errs: log('design accepted on attempt', a + 1, '| motif', d['motif'], '| answered by', d.get('provider'), d.get('model'), '(route %s)' % d.get('route')); return d
         err = '; '.join(errs)[:700]; log('attempt', a + 1, 'rejected by code:', err[:300])
@@ -87,3 +77,28 @@ def build(topic, d, sents):
               cards=[dict(t=o['t'], icon=i) for o, i in zip(d['texts'], d['icons'])], source='Source: ' + topic['source_name'], audio=d['audio'])
     sp['gate'] = dict(source_url=topic['source_url'], must_contain=[sents[i] for i in d['quote_ids']], items=[dict(head=o['t']) for o in d['texts']], hook=d['hook'], title=d['title'], subtitle=d['subtitle'], closing=d['closing'])
     return sp
+
+def mid_phrase(d, raw_sents):
+    """Structural, language-agnostic: a card whose last 2 words sit inside a quoted sentence and are followed there by another word with NO punctuation in between
+    stops in the middle of the source's phrase. No word lists. Limit: it also flags a legitimate card that happens to end where the source phrase goes on."""
+    e = []
+    for k, o in enumerate(d.get('texts', [])):
+        if not isinstance(o, dict) or not isinstance(o.get('quote_id'), int) or not 0 <= o['quote_id'] < len(raw_sents): continue
+        tail = re.findall(r"[A-Za-z0-9']+", o.get('t', ''))[-2:]
+        if len(tail) < 2: continue
+        m = re.search(r"\b" + r"\W+".join(re.escape(x) for x in tail) + r"\b(\W*)([A-Za-z0-9']+)", raw_sents[o['quote_id']], re.I)
+        if m and re.fullmatch(r"[ ]+", m.group(1) or ' ') :
+            e.append('card %d %r stops in the middle of a phrase of the source (it goes on with %r): finish the phrase or end the card where a phrase ends' % (k + 1, o['t'][:34], m.group(2)))
+    return e
+JUDGE = """You are a strict English copy editor. For each on-screen card below, decide if it is a COMPLETE, natural, grammatical short phrase that a viewer understands on its own (a full idea, not cut off, not a dangling modifier, not ending in the middle of a noun phrase or after a preposition). Return ONE JSON object: {"cards": [{"i": 1, "complete": true|false, "why": "<=12 words if not complete", "fix": "a complete 3-7 word replacement using only words from the same source sentence, or empty if complete"}, ...]} with one entry per card, in order."""
+def judge(router, d, log=print):
+    """Second model call: is every card a complete phrase? Returns a list of error strings (empty = all complete). A failed or malformed judge call is an error, never a pass."""
+    try: from ai_router import AllProvidersFailed
+    except ImportError: AllProvidersFailed = RuntimeError
+    cards = [o['t'] for o in d['texts']]
+    try: r = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_card_judge', system_prompt=JUDGE, user_prompt=json.dumps(cards))
+    except AllProvidersFailed as ex: log('judge router failed:', str(ex)[:300]); return ['completeness judge unavailable: retry']
+    log('judge answered by', r.get('provider') if isinstance(r, dict) else None, r.get('model') if isinstance(r, dict) else None)
+    c = r.get('cards') if isinstance(r, dict) else None
+    if not (isinstance(c, list) and len(c) == len(cards) and all(isinstance(x, dict) and isinstance(x.get('complete'), bool) for x in c)): return ['completeness judge gave an invalid answer: retry']
+    return ['card %d %r is not a complete phrase (%s)%s' % (i + 1, cards[i][:34], str(x.get('why', ''))[:60], (' suggestion: ' + str(x['fix'])[:50]) if x.get('fix') else '') for i, x in enumerate(c) if not x['complete']]
