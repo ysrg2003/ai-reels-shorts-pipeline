@@ -17,4 +17,9 @@ t('closing without full stop', D(closing='Clean data helps ML models stay accura
 t('closing repeats card 3', D(closing='Clean data helps accurate ML models.'), True)
 t('same first word cards', D(texts=[dict(t='Data arrives in bulk'), dict(t='Data gets filtered out'), dict(t='Data becomes clean here')]), True)
 t('subtitle repeats title', D(subtitle='data cleansing'), True)
+S = ['Clean data helps create highly accurate machine learning models in practice.']
+def t2(name, d, expect):
+    global ok; e = skidesign.check_text(d, S); assert bool(e) == expect, (name, e); ok += 1; print('ok', name, '|', e[:1])
+t2('live-run cut "for machine"', D(texts=[dict(t='Clean data helps create accurate machine', quote_id=0), dict(t='Remove incorrect and incomplete fields', quote_id=0), dict(t='Help with accurate models', quote_id=0)]), True)
+t2('finished phrase ok', D(texts=[dict(t='Clean data builds accurate machine learning', quote_id=0), dict(t='Remove incorrect fields', quote_id=0), dict(t='Help with accurate models', quote_id=0)]), False)
 print(ok, 'tests passed')
