@@ -6,7 +6,7 @@ import json, random, math
 Y0, Y1 = 164, 504            # usable band inside the safe area y158..528
 FILLS = ('panel', 'base', 'glow'); STROKES = ('acc', 'acc_soft', 'glow', 'sub')
 ANIMS = ('rise', 'pop', 'slide-left', 'fade'); CONNS = ('arrow', 'dash', 'curve'); LOOPS = ('pulse', 'float', 'none')
-ACCENTS = ('sparks', 'none'); BALLS = ('acc', 'glow', 'txt')
+ACCENTS = ('sparks', 'none'); BALLS = ('acc', 'txt')
 
 STYLE_SYSTEM = """STAGE 2 of 2: choose the STYLE of a scene whose geometry is already fixed by code. You do not place anything; you only choose from these closed lists. Return ONE JSON object, nothing else.
 Keys (all validated by code):
