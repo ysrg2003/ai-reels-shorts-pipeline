@@ -145,6 +145,7 @@ def main():
                 from . import review
                 ok, score, issues = review.review(router, spec, min_score=0)
                 print('visual review', spec['id'], 'score', score, issues)
+                if score is None: err = 'visual review unavailable (not accepting an unreviewed video)'; print('attempt', attempt + 1, 'rejected:', err); continue
                 if score is not None and score > best[0]: best = (score, spec)
                 if score is not None and score < TARGET and attempt < int(os.environ.get('DRAFT_ATTEMPTS', '8')) - 1:
                     err = 'visual review score %s/10 (need %d+): %s' % (score, TARGET, '; '.join(issues))
