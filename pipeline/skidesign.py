@@ -66,7 +66,7 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=10,
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
         d.setdefault('layout', 'vertical-flow'); d['beats'] = 3
         errs = brief.check(d, sents, iset) + check_design(d, avoid_motifs, recent_audio) + check_text(d)
-        if not errs: errs = judge(router, d, log, mid_phrase(d, sents))
+        if not errs: errs = judge(router, d, log, mid_phrase(d, sents), sents)
         if len(d.get('icons') or []) != 3 or len(d.get('texts') or []) != 3: errs.append('exactly 3 texts and 3 icons')
         if not errs: log('design accepted on attempt', a + 1, '| motif', d['motif'], '| answered by', d.get('provider'), d.get('model'), '(route %s)' % d.get('route')); return d
         err = '; '.join(errs)[:700] + ((' | ALSO the previous attempt was rejected for: ' + prev) if prev else ''); prev = '; '.join(errs)[:300]; log('attempt', a + 1, 'rejected by code:', err[:300])
@@ -90,13 +90,13 @@ def mid_phrase(d, raw_sents):
         if m and re.fullmatch(r"[ ]+", m.group(1) or ' ') :
             e.append('card %d %r stops in the middle of a phrase of the source (it goes on with %r): finish the phrase or end the card where a phrase ends' % (k + 1, o['t'][:34], m.group(2)))
     return e
-JUDGE = """You are a strict English copy editor. For each on-screen card below, decide if it is a COMPLETE, natural, grammatical short phrase that a viewer understands on its own (a full idea, not cut off, not a dangling modifier, not ending in the middle of a noun phrase or after a preposition). Return ONE JSON object: {"cards": [{"i": 1, "complete": true|false, "why": "<=12 words if not complete", "fix": "a complete 3-7 word replacement using only words from the same source sentence, or empty if complete"}, ...]} with one entry per card, in order."""
-def judge(router, d, log=print, suspects=()):
+JUDGE = """You are a strict English copy editor. For each on-screen card below, decide if it is a COMPLETE, natural, grammatical short phrase that a viewer understands on its own (a full idea, not cut off, not a dangling modifier, not ending in the middle of a noun phrase or after a preposition). Also check FAITHFUL: the card must not say anything the quoted source sentence (given with each card) does not say, and must not change its meaning. Mark complete=false for a card that is cut off OR unfaithful (say which in why). Return ONE JSON object: {"cards": [{"i": 1, "complete": true|false, "why": "<=12 words if not complete", "fix": "a complete 3-7 word replacement using only words from the same source sentence, or empty if complete"}, ...]} with one entry per card, in order."""
+def judge(router, d, log=print, suspects=(), sents=None):
     """Second model call: is every card a complete phrase? Returns a list of error strings (empty = all complete). A failed or malformed judge call is an error, never a pass."""
     try: from ai_router import AllProvidersFailed
     except ImportError: AllProvidersFailed = RuntimeError
     cards = [o['t'] for o in d['texts']]
-    try: r = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_card_judge', system_prompt=JUDGE, user_prompt=json.dumps(cards) + ('\nA structural check suspects these cards may stop where the source phrase goes on (it can be wrong; decide yourself): ' + ' | '.join(suspects) if suspects else ''))
+    try: r = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_card_judge', system_prompt=JUDGE, user_prompt=json.dumps([dict(card=o['t'], quote=(sents[o['quote_id']] if sents and isinstance(o.get('quote_id'), int) and 0 <= o['quote_id'] < len(sents) else '')) for o in d['texts']]) + ('\nA structural check suspects these cards may stop where the source phrase goes on (it can be wrong; decide yourself): ' + ' | '.join(suspects) if suspects else ''))
     except AllProvidersFailed as ex: log('judge router failed:', str(ex)[:300]); return ['completeness judge unavailable: retry']
     log('judge answered by', r.get('provider') if isinstance(r, dict) else None, r.get('model') if isinstance(r, dict) else None)
     c = r.get('cards') if isinstance(r, dict) else None

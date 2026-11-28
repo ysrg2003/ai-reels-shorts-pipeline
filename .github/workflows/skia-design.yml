@@ -28,7 +28,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          TOPICS: ${{ inputs.topics || 'hyperparameter-tuning=https://aws.amazon.com/what-is/hyperparameter-tuning/|AWS,_What_is_Hyperparameter_Tuning feature-engineering=https://aws.amazon.com/what-is/feature-engineering/|AWS,_What_is_Feature_Engineering etl=https://aws.amazon.com/what-is/etl/|AWS,_What_is_ETL' }}
+          TOPICS: ${{ inputs.topics || 'neural-network=https://aws.amazon.com/what-is/neural-network/|AWS,_What_is_a_Neural_Network overfitting=https://aws.amazon.com/what-is/overfitting/|AWS,_What_is_Overfitting data-lake=https://aws.amazon.com/what-is/data-lake/|AWS,_What_is_a_Data_Lake' }}
         run: python -u tests/skia_design_run.py $TOPICS
       - uses: actions/upload-artifact@v4
         if: always()
