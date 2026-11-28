@@ -1,11 +1,11 @@
 """Draft new topic specs with the user's ai-provider-router (free-tier providers via secrets). UNTESTED without provider keys.
 The model only proposes; the source gate (sourcecheck) decides. A quote the model invents will not be on the page, so the spec is rejected."""
-import json, os, sys
+import json, os, re, sys
 from . import sourcecheck
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ALLOWED = ('https://aws.amazon.com/what-is/', 'https://developers.google.com/machine-learning/', 'https://help.openai.com/', 'https://www.ibm.com/think/topics/', 'https://cloud.google.com/discover/what-is', 'https://learn.microsoft.com/')
 SYSTEM = """You design 10-second English explainer Shorts about AI for a USA/English/Europe audience. You choose the facts, the scene layout and the icons. Return ONE JSON object, nothing else.
-Keys: id (kebab-case); hook (exactly 2 lines, 3-26 characters each: a curious question or claim, typed on screen); title (<=24 chars); subtitle (<=32); icon (optional hero icon name); template; items (3 or 4 objects); closing (<=46); source_name; source_url; must_contain (2-4 phrases copied EXACTLY, word for word, from the source page, that support every claim shown); yt_title; description (<=300 chars, no links); hashtags (exactly 3, first #AI, last #Shorts).
+Keys: id (kebab-case); hook (exactly 2 lines, 3-26 characters each: a curious question or claim, typed on screen); title (<=24 chars); subtitle (<=32); icon (optional hero icon name); template; items (3 or 4 objects); closing (<=46); source_name; source_url; quote_ids (2-4 integers: the numbers of the SOURCE SENTENCES listed below that support every claim shown; do not write quotes yourself); yt_title; description (<=300 chars, no links); hashtags (exactly 3, first #AI, last #Shorts).
 template picks the scene layout. Choose the one that fits the idea (do not always use steps):
 - steps: numbered list. item {head<=24, detail<=78, icon?}
 - cards: stacked cards. item {head, detail, icon?}
@@ -28,6 +28,25 @@ def norm(spec, idea=None):
     if isinstance(h, str):
         parts = [x.strip() for x in h.replace('\\n', '|').split('|') if x.strip()]
         if len(parts) == 2: spec['hook'] = parts
+    lim = dict(title=32, subtitle=52, closing=100, head=30, detail=100)
+    def cut(t, n):
+        t = str(t).strip()
+        if len(t) <= n: return t
+        t = t[:n].rsplit(' ', 1)[0].rstrip(',;:-')
+        return t
+    for k in ('title', 'subtitle', 'closing'):
+        if isinstance(spec.get(k), str): spec[k] = cut(spec[k], lim[k])
+    for it in spec.get('items', []):
+        if isinstance(it, dict):
+            for k in ('head', 'detail'):
+                if isinstance(it.get(k), str): it[k] = cut(it[k], lim[k])
+    if isinstance(spec.get('hook'), list): spec['hook'] = [cut(x, 28) for x in spec['hook']]
+    if idea:
+        spec['source_url'] = idea['source_url']
+        spec.setdefault('source_name', idea.get('source_name') or 'Source')
+    spec.setdefault('yt_title', spec.get('title', ''))
+    spec.setdefault('description', spec.get('subtitle', ''))
+    spec.setdefault('hashtags', ['#AI', '#Explained', '#Shorts'])
     try:
         from . import make
         ok = make.ICONSET(); d = 'sparkles' if 'sparkles' in ok else None
@@ -43,6 +62,12 @@ def icons():
         from . import render
         return ', '.join(render.lucide_names())
     except Exception: return ''
+def sentences(url, n=60):
+    t = sourcecheck.page_text(url)
+    out = []
+    for x in re.split(r'(?<=[.!?])\s+', t):
+        if 45 <= len(x) <= 230 and len(x.split()) >= 8 and x not in out and not re.search(r'account|pricing|sign in|cookie|subscribe|contact us|learn more|get started|resources|hub', x): out.append(x)
+    return out[:n]
 def main():
     from ai_router import AIRouter, AllProvidersFailed
     from . import make
@@ -56,15 +81,20 @@ def main():
     router = AIRouter(config_dir=os.environ.get('AI_ROUTER_CONFIG_DIR', 'ai-provider-router/config'), state_db=os.environ.get('AI_ROUTER_STATE_DB', '/tmp/ai_router.db'))
     providers = os.environ.get('AI_ROUTER_PROVIDERS', 'nvidia')
     err = ''
+    sents = sentences(idea['source_url'])
+    listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents))
     try:
         for attempt in range(int(os.environ.get('DRAFT_ATTEMPTS', '8'))):
-            user = 'Topic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
+            user = 'SOURCE SENTENCES (pick quote_ids from these, and only state facts they support):\n' + listing + '\nTopic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
             try:
                 spec = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'default'), providers=(providers if attempt % 2 == 0 or not os.environ.get('AI_ROUTER_FALLBACK') else os.environ['AI_ROUTER_FALLBACK']), operation='reels_topic_spec',
                                             system_prompt=SYSTEM.replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
             except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
-            spec['id'] = idea['id']; spec = norm(spec, idea)
+            spec['id'] = idea['id']
+            try: spec['must_contain'] = [sents[int(i)] for i in spec.pop('quote_ids')][:4]
+            except Exception as e: err = 'quote_ids must be 2-4 valid sentence numbers'; print('attempt', attempt + 1, 'rejected:', err); continue
+            spec = norm(spec, idea)
             try:
                 assert spec['source_url'].startswith(ALLOWED), 'source not on allowlist'
                 make.validate(spec); err = '; '.join(sourcecheck.check(spec))
