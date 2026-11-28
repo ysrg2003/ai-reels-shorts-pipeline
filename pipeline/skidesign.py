@@ -56,15 +56,15 @@ def check_design(d, avoid_motifs=(), recent_audio=()):
     return e
 def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=10, log=print, recent_audio=()):
     from ai_router import AllProvidersFailed
-    listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents)); err = ''; prev = ''; iset = set(skiplan.TABLER)
+    listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents)); err = ''; prev = ''; last = None; iset = set(skiplan.TABLER)
     for a in range(attempts):
         try:
             d = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=PROMPT.replace('{ICONS}', ', '.join(skiplan.TABLER)),
-                                     user_prompt='SOURCE SENTENCES:\n%s\nTopic: %s\nMotifs you may NOT use now: %s\nColours of recent videos (do not reuse): %s\nSound palettes of recent videos (do not copy): %s\n%s' % (listing, topic['topic'], ', '.join(avoid_motifs) or 'none', ', '.join(recent_colors) or 'none', json.dumps(list(recent_audio)) or 'none', ('Previous answer was rejected by code: ' + err) if err else ''))
+                                     user_prompt='SOURCE SENTENCES:\n%s\nTopic: %s\nMotifs you may NOT use now: %s\nColours of recent videos (do not reuse): %s\nSound palettes of recent videos (do not copy): %s\n%s' % (listing, topic['topic'], ', '.join(avoid_motifs) or 'none', ', '.join(recent_colors) or 'none', json.dumps(list(recent_audio)) or 'none', ('YOUR PREVIOUS ANSWER (keep every field that is not listed in the problems EXACTLY as it is, change only the failing fields):\n' + json.dumps({k: v for k, v in last.items() if k not in ('provider', 'model', 'route')}) + '\nPROBLEMS found by code: ' + err) if err and last else ''))
         except AllProvidersFailed as ex: log('router failed:', str(ex)[:600]); err = 'provider error'; continue
         if isinstance(d, dict): log('router answer from', d.get('provider'), d.get('model'))
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
-        d.setdefault('layout', 'vertical-flow'); d['beats'] = 3; repair_quotes(d, sents)
+        d.setdefault('layout', 'vertical-flow'); d['beats'] = 3; repair_quotes(d, sents); last = json.loads(json.dumps(d))
         errs = widen_subtitle(d, brief.check(d, sents, iset)) + check_design(d, avoid_motifs, recent_audio) + check_text(d)
         if not errs: errs = judge(router, d, log, mid_phrase(d, sents), sents)
         if len(d.get('icons') or []) != 3 or len(d.get('texts') or []) != 3: errs.append('exactly 3 texts and 3 icons')
