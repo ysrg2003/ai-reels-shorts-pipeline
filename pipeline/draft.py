@@ -41,6 +41,7 @@ def norm(spec, idea=None):
             for k in ('head', 'detail'):
                 if isinstance(it.get(k), str): it[k] = cut(it[k], lim[k])
     if isinstance(spec.get('hook'), list): spec['hook'] = [cut(x, 28) for x in spec['hook']]
+    if isinstance(spec.get('items'), list) and len(spec['items']) > 4: spec['items'] = spec['items'][:4]
     if idea:
         spec['source_url'] = idea['source_url']
         spec.setdefault('source_name', idea.get('source_name') or 'Source')
