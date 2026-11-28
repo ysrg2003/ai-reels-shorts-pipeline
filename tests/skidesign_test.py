@@ -46,4 +46,6 @@ skidesign.repair_quotes(d, S); assert d['texts'][0]['quote_id'] == 1 and 1 in d[
 d = dict(quote_ids=[0], texts=[dict(t='Totally unrelated words', quote_id=0)]); skidesign.repair_quotes(d, S); assert d['texts'][0]['quote_id'] == 0; ok += 1; print('ok repair_quotes leaves unmatched cards alone (gate rejects them)')
 d = dict(quote_ids=[0], texts=[dict(t='Raw data enters storage fast', quote_id=0, beat=0)] * 1, _fixes={0: 'Raw data enters storage.'})
 r = skidesign.apply_fixes(dict(d), ['card 1 x is not a complete phrase (cut)'], ['Raw data enters storage fast and then leaves.'], set()); assert isinstance(r, list); ok += 1; print('ok apply_fixes returns a list', r[:1])
+_c = dict(texts=[dict(t='Filters drop noise', quote_id=0)])
+assert skidesign.judge(R({'cards': [dict(i=1, complete=False, why='x', fix='filters drop noise.')], 'provider': 'stub'}), _c, log=lambda *a: None) == []; ok += 1; print('ok judge: a rejection whose suggestion equals the card is ignored')
 print(ok, 'tests passed')

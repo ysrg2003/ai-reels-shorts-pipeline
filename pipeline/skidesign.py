@@ -142,5 +142,8 @@ def judge(router, d, log=print, suspects=(), sents=None):
     log('judge answered by', r.get('provider') if isinstance(r, dict) else None, r.get('model') if isinstance(r, dict) else None)
     c = r.get('cards') if isinstance(r, dict) else None
     if not (isinstance(c, list) and len(c) == len(cards) and all(isinstance(x, dict) and isinstance(x.get('complete'), bool) for x in c)): return ['completeness judge gave an invalid answer: retry']
+    norm = lambda z: re.sub(r'[^a-z0-9 ]', '', str(z).lower()).split()
+    for i, x in enumerate(c):  # a rejection whose own suggestion is the same words is self-contradictory: treat the card as complete
+        if x['complete'] is False and x.get('fix') and norm(x['fix']) == norm(cards[i]): x['complete'] = True
     d['_fixes'] = {i: str(x['fix']).strip() for i, x in enumerate(c) if not x['complete'] and x.get('fix')}
     return ['card %d %r is not a complete phrase (%s)%s' % (i + 1, cards[i][:34], str(x.get('why', ''))[:60], (' suggestion: ' + str(x['fix'])[:50]) if x.get('fix') else '') for i, x in enumerate(c) if not x['complete']]
