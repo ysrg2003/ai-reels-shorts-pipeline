@@ -16,7 +16,7 @@ You decide the visual design from the topic. The renderer draws a hero animation
 - "texts": exactly 3 card texts, each {"t": 2-7 words, "quote_id": one of quote_ids, "beat": 0,1,2 in order}. Every word of substance must come from that quoted sentence; no number that is not in it.
 - "icons": exactly 3 names (one per card) from: {ICONS}.
 - TEXT QUALITY (checked by code): card texts and closing are written in sentence case (capital first letter), each card is a clear short phrase of at least 3 words that does not end in a, the, of, to, in, and, or; the three cards tell a story in order (1 start/input, 2 what changes, 3 result), each starting with a DIFFERENT first word; rewrite the quoted idea into plain words, do not paste a raw fragment of the sentence. The title is the topic name only: no source or brand name (no AWS, Amazon, Google, IBM, Microsoft, OpenAI) and no "What is". The closing is one full sentence ending with a full stop and must not repeat card 3. The subtitle must not repeat the title.
-- "hook": 2 lines of 3-26 characters. "title": <=24 chars. "subtitle": <=32 chars. "closing": one line <=70 chars supported by the quotes.
+- "hook": 2 lines of 3-26 characters. "title": <=24 chars. "subtitle": <=40 chars. "closing": one line <=70 chars supported by the quotes.
 - "yt_title": <=70 chars. "description": 1-2 plain sentences (10-300 chars) supported by the quotes. "hashtags": 1-3 relevant tags, each starting with # (no #viral, no trend tags).
 Cards should tell a 3-step story (start, change, result). Keep wording simple and concrete."""
 BRANDS = ('aws', 'amazon', 'google', 'ibm', 'microsoft', 'openai', 'azure', 'nvidia')
@@ -65,7 +65,7 @@ def design(router, topic, sents, avoid_motifs=(), recent_colors=(), attempts=10,
         if isinstance(d, dict): log('router answer from', d.get('provider'), d.get('model'))
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
         d.setdefault('layout', 'vertical-flow'); d['beats'] = 3
-        errs = brief.check(d, sents, iset) + check_design(d, avoid_motifs, recent_audio) + check_text(d)
+        errs = widen_subtitle(d, brief.check(d, sents, iset)) + check_design(d, avoid_motifs, recent_audio) + check_text(d)
         if not errs: errs = judge(router, d, log, mid_phrase(d, sents), sents)
         if len(d.get('icons') or []) != 3 or len(d.get('texts') or []) != 3: errs.append('exactly 3 texts and 3 icons')
         if not errs: log('design accepted on attempt', a + 1, '| motif', d['motif'], '| answered by', d.get('provider'), d.get('model'), '(route %s)' % d.get('route')); return d
@@ -78,6 +78,12 @@ def build(topic, d, sents):
     sp['gate'] = dict(source_url=topic['source_url'], must_contain=[sents[i] for i in d['quote_ids']], items=[dict(head=o['t']) for o in d['texts']], hook=d['hook'], title=d['title'], subtitle=d['subtitle'], closing=d['closing'])
     return sp
 
+def widen_subtitle(d, errs):
+    """The shared brief check caps the subtitle at 32 characters; this layout draws it in one line of 316 px, so the limit here is what MEASURES as fitting (code-computed), max 40 chars."""
+    v = d.get('subtitle')
+    if isinstance(v, str) and 32 < len(v.strip()) <= 40 and skiar.skia.Font(skiar.FR, 12.5).measureText(v) <= 316:
+        return [x for x in errs if not x.startswith('subtitle must be a string of 1-32')]
+    return errs
 def mid_phrase(d, raw_sents):
     """Structural, language-agnostic: a card whose last 2 words sit inside a quoted sentence and are followed there by another word with NO punctuation in between
     stops in the middle of the source's phrase. No word lists. Limit: it also flags a legitimate card that happens to end where the source phrase goes on."""
