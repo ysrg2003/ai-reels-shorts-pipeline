@@ -92,8 +92,12 @@ def main():
                                             system_prompt=SYSTEM.replace('{ICONS}', icons()).replace('{EXAMPLE}', EXAMPLE), user_prompt=user)
             except AllProvidersFailed as e: print('router failed:', str(e)[:200]); err = 'provider error'; continue
             spec['id'] = idea['id']
-            try: spec['must_contain'] = [sents[int(i)] for i in spec.pop('quote_ids')][:4]
-            except Exception as e: err = 'quote_ids must be 2-4 valid sentence numbers'; print('attempt', attempt + 1, 'rejected:', err); continue
+            try:
+                ids = spec.pop('quote_ids', None) or spec.pop('quote_id', None)
+                if isinstance(ids, (int, str)): ids = re.findall(r'\d+', str(ids))
+                spec['must_contain'] = [sents[int(i)] for i in ids if 0 <= int(i) < len(sents)][:4]
+                assert len(spec['must_contain']) >= 2
+            except Exception as e: err = 'quote_ids must be a JSON array of 2-4 sentence numbers from 0 to %d (got %r)' % (len(sents) - 1, spec.get('quote_ids')); print('attempt', attempt + 1, 'rejected:', err[:150]); continue
             spec = norm(spec, idea)
             try:
                 assert spec['source_url'].startswith(ALLOWED), 'source not on allowlist'
