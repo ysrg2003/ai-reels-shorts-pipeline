@@ -24,7 +24,14 @@ Canvas is 360 wide x 640 tall. Draw only in the content area x 14..346, y 158..5
 Colors are names only: acc, acc_soft, txt, sub, glow, panel, base.
 Types: text {t<=70 chars,x,y (center),size 7-30,w 400-800,color,maxw (wraps, 3 lines max),anchor "mm"|"lm"}; chip {t,x,y,size,fill,stroke}; rect {x,y,w,h,r,fill,stroke (top-left corner)}; circle {x,y,r,fill,stroke}; line {pts:[[x,y]...2-12],smooth(true = curve),sw,color,dash,arrow}; use anim draw to draw it over time; icon {name,x,y,k (scale),color}; stack {x,y,w,h,n 2-5} (stack of documents); bar {x,y,w,h,value 0-1,anim draw}; ring {x,y,r,value 0-1}; ball {pts (a path), at:[beat numbers, 2-5], r}: a ball that moves along the path, one stage per listed beat; sparks {x,y,n,spread}.
 Text boxes must not overlap each other and must stay inside the content area (checked; overlapping or out-of-area text is rejected with the element number). Keep text short, plain, and backed by the source sentences. Spread elements over at least 3 beats. Include at least one non-text shape.
-Composition rules: the title and subtitle occupy y<158, so nothing may start above y156; elements must span from y<=260 to y>=430; a text label never sits inside a box edge or under another shape's outline; one clear focal diagram per video using most of the content area (no empty bottom half, no cramped corner); a visible reading order over the beats (left to right or top to bottom); every shape means something (a path the ball follows, chips for real pieces, an arrow for a real flow); at most 4 text blocks of 3-7 words each; size 11-13 for labels, up to 18 for one key phrase; icons only where they name a real thing; vary the layout from previous videos (vertical flow, horizontal flow, curve, grid, radial, before/after).
+SCENE CONTRACT (every point is checked by code; a scene that breaks one is rejected and you get the exact failure back):
+1. BEATS: "beats" is 3 or 4 and must equal (highest "beat" used by any element) + 1. Every beat from 0 to beats-1 must introduce at least 2 elements. Beat 0 shows the first idea, the last beat shows the result.
+2. ZONES (y from top, canvas 360x640): y<158 is the title and subtitle: put NOTHING there (no element may start above y156). y158-270 = zone A (start of the story). y270-400 = zone B (the middle / focal object). y400-528 = zone C (the result). The final frame must have ink in all three zones: at least one element reaching y<=260 and one reaching y>=430. Never leave the bottom third empty and never leave the top of the content area empty.
+3. LAYOUT: choose exactly ONE layout and use it consistently: (a) vertical flow: 3-4 stages stacked top to bottom joined by arrow lines; (b) horizontal-then-down: two items side by side in zone A joined to one result in zone B and a conclusion in zone C; (c) curve with a ball: a smooth drawn line across zones A-C with a ball that steps down it, labels at the points; (d) radial: a ring or circle in zone B with 3-4 chips around it; (e) stack and search: a document stack, an arrow, a processing box, an output chip; (f) before/after: two panels side by side, then an arrow and a result bar. Vary the layout from the previous videos.
+4. RICHNESS (measured on the render): at least 8 non-text elements, at least 5 different non-text types (e.g. rect, chip, line with arrow, icon, ball, stack, bar, ring, circle, sparks), at least 1 icon naming a real thing, at least 2 motion devices (anim draw on a line, a ball, a loop pulse/float, camera push). Text: at most 4 text blocks, each 2-7 words, size 11-13 (one key phrase up to 18).
+5. TEXT PLACEMENT: a text box never overlaps another text box, never touches an icon, a stack or a shape edge. Put a label 8 px or more away from every outline: inside a rect, centre it with at least 10 px padding; outside, leave a gap. Keep every text box inside x14-346, y158-528.
+6. FORBIDDEN: elements that start above y156; boxes whose edge runs through text; a rect or circle whose position or size leaves the canvas; empty placeholder shapes; a scene that is only boxes with text and arrows (use a ball, a drawn curve, a stack, chips or a ring); decorative sparks or icons with no meaning; the same layout as the last video; any number or claim that is not in the quoted source sentences.
+7. CHECK YOURSELF before answering: count beats, zones used, non-text elements, types, icons, motion devices, text blocks and that no two boxes overlap. Fix the JSON, then answer with the JSON only.
 Five valid example scenes (study the style: moving ball on a path, chips, stacked documents, a ring, flow arrows; do not copy): {SCENES}
 Fallback only if a scene keeps failing: template picks a stock layout. Choose the one that fits the idea (do not always use steps):
 - steps: numbered list. item {head<=24, detail<=78, icon?}
@@ -114,7 +121,7 @@ def main():
     sents = sentences(idea['source_url'])
     listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents))
     try:
-        for attempt in range(int(os.environ.get('DRAFT_ATTEMPTS', '8'))):
+        for attempt in range(int(os.environ.get('DRAFT_ATTEMPTS', '10'))):
             user = 'SOURCE SENTENCES (pick quote_ids from these, and only state facts they support):\n' + listing + '\nTopic: %s\nPreferred source page: %s\nAllowed source prefixes: %s\nAlready used ids: %s\nRecently used templates (prefer a different one): %s\n%s' % (
                 idea['topic'], idea['source_url'], ', '.join(ALLOWED), ', '.join(have), ', '.join(used_t), ('Previous attempt was rejected: ' + err) if err else '')
             try:
@@ -163,7 +170,7 @@ def main():
                 print('visual review', spec['id'], 'score', score, issues)
                 if score is None: err = 'visual review unavailable (not accepting an unreviewed video)'; print('attempt', attempt + 1, 'rejected:', err); continue
                 if score is not None and score > best[0]: best = (score, spec)
-                if score is not None and score < TARGET and attempt < int(os.environ.get('DRAFT_ATTEMPTS', '8')) - 1:
+                if score is not None and score < TARGET and attempt < int(os.environ.get('DRAFT_ATTEMPTS', '10')) - 1:
                     err = 'visual review score %s/10 (need %d+): %s' % (score, TARGET, '; '.join(issues))
                 elif best[1] is not None and best[0] >= FLOOR: spec = best[1]; print('accepting best candidate, score', best[0])
                 elif score is not None: err = 'best visual review score %s below floor %d' % (best[0], FLOOR)

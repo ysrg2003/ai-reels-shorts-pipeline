@@ -10,7 +10,7 @@ concurrency: produce
 jobs:
   produce:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,7 +29,7 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/ysrg2003/ai-provider-router.git ai-provider-router
           python -m pip install ./ai-provider-router
-          for i in $(seq 1 ${{ inputs.count || 1 }}); do timeout 400 python -u -m pipeline.draft || echo "draft rc=$?"; done
+          for i in $(seq 1 ${{ inputs.count || 1 }}); do timeout 900 python -u -m pipeline.draft || echo "draft rc=$?"; done
       - name: Produce
         run: |
           for i in $(seq 1 ${{ inputs.count || 1 }}); do
