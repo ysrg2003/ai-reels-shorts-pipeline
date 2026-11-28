@@ -65,6 +65,14 @@ def norm(spec, idea=None):
     if idea:
         spec['source_url'] = idea['source_url']
         spec.setdefault('source_name', idea.get('source_name') or 'Source')
+    sc = spec.get('scene')
+    if isinstance(sc, dict) and isinstance(sc.get('elements'), list):
+        try:  # harmless shape slip: the beat count must match the beats the elements use (3 or 4); never touches claims
+            mb = max(int(e.get('beat', 0)) for e in sc['elements'] if isinstance(e, dict))
+            nb = min(4, max(3, mb + 1)); spec['beats'] = nb
+            for e in sc['elements']:
+                if isinstance(e, dict) and int(e.get('beat', 0)) > nb - 1: e['beat'] = nb - 1
+        except Exception: pass
     spec.setdefault('yt_title', spec.get('title', ''))
     spec.setdefault('description', spec.get('subtitle', ''))
     spec.setdefault('hashtags', ['#AI', '#Explained', '#Shorts'])
