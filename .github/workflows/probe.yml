@@ -1,6 +1,9 @@
 name: Probe providers
 on:
   workflow_dispatch:
+  push:
+    branches: [quality-10]
+    paths: ['.probe-trigger']
 permissions:
   contents: read
 jobs:
