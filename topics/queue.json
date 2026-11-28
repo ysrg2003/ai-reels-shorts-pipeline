@@ -1118,5 +1118,1085 @@
    "ai agents with planning capabilities can identify the necessary steps, evaluate potential actions, and choose the best course of action based on available information and desired outcomes."
   ],
   "items": []
+ },
+ {
+  "id": "what-is-nlp",
+  "hook": [
+   "Computers understand you?",
+   "It's NLP magic."
+  ],
+  "title": "What is NLP?",
+  "subtitle": "AI for human language",
+  "icon": "languages",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "icon",
+     "name": "message-square",
+     "x": 180,
+     "y": 200,
+     "k": 1.5,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "dur": 0.5
+    },
+    {
+     "type": "text",
+     "t": "Human Language Input",
+     "x": 180,
+     "y": 250,
+     "size": 13,
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise",
+     "delay": 0.2
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       225
+      ],
+      [
+       180,
+       290
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.4
+    },
+    {
+     "type": "rect",
+     "x": 100,
+     "y": 290,
+     "w": 160,
+     "h": 50,
+     "r": 10,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 1,
+     "anim": "rise",
+     "delay": 0.3
+    },
+    {
+     "type": "icon",
+     "name": "layers",
+     "x": 125,
+     "y": 315,
+     "k": 1,
+     "color": "sub",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.5
+    },
+    {
+     "type": "text",
+     "t": "Breaks it down",
+     "x": 195,
+     "y": 315,
+     "size": 12,
+     "color": "txt",
+     "beat": 1,
+     "anim": "fade",
+     "maxw": 100,
+     "anchor": "lm"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       340
+      ],
+      [
+       100,
+       380
+      ]
+     ],
+     "sw": 3,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 2,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "circle",
+     "x": 100,
+     "y": 410,
+     "r": 30,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 100,
+     "y": 410,
+     "k": 1.2,
+     "color": "glow",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "Interprets Meaning",
+     "x": 100,
+     "y": 455,
+     "size": 11,
+     "color": "txt",
+     "beat": 2,
+     "anim": "rise",
+     "delay": 0.4
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       340
+      ],
+      [
+       260,
+       380
+      ]
+     ],
+     "sw": 3,
+     "color": "acc_soft",
+     "arrow": true,
+     "beat": 3,
+     "anim": "draw",
+     "dur": 0.5
+    },
+    {
+     "type": "circle",
+     "x": 260,
+     "y": 410,
+     "r": 30,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 3,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "wand-sparkles",
+     "x": 260,
+     "y": 410,
+     "k": 1.2,
+     "color": "glow",
+     "beat": 3,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "text",
+     "t": "Generates Response",
+     "x": 260,
+     "y": 455,
+     "size": 11,
+     "color": "txt",
+     "beat": 3,
+     "anim": "rise",
+     "delay": 0.4
+    }
+   ]
+  },
+  "closing": "NLP powers AI interaction and insight.",
+  "source_name": "AWS, What is NLP?",
+  "source_url": "https://aws.amazon.com/what-is/nlp/",
+  "yt_title": "What is NLP? Natural Language Processing Explained",
+  "description": "Discover Natural Language Processing (NLP), the AI technology that allows computers to interpret, understand, and generate human language. Learn how NLP breaks down text and speech, enabling AI systems to comprehend meaning and create human-like responses for chatbots, analysis, and automation.",
+  "hashtags": [
+   "#AI",
+   "#NLP",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-2.5-flash",
+  "route": "default",
+  "must_contain": [
+   "natural language processing (nlp) is technology that allows computers to interpret, manipulate, and comprehend human language.",
+   "natural language understanding natural language understanding (nlu) is a subset of nlp that focuses on analyzing the meaning behind sentences.",
+   "natural language generation natural language generation (nlg) focuses on producing conversational text like humans do based on specific keywords or topics.",
+   "natural language processing (nlp) techniques, or nlp tasks, break down human text or speech into smaller parts that computer programs can easily understand."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-are-foundation-models",
+  "hook": [
+   "Why build from zero?",
+   "Start with a foundation."
+  ],
+  "title": "Foundation Models",
+  "subtitle": "One model, many applications",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "rect",
+     "x": 40,
+     "y": 400,
+     "w": 280,
+     "h": 65,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "brain",
+     "x": 80,
+     "y": 432,
+     "k": 1.1,
+     "color": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Pre-trained Base Model",
+     "x": 195,
+     "y": 432,
+     "size": 12,
+     "w": 600,
+     "color": "txt",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       395
+      ],
+      [
+       180,
+       325
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "arrow": true,
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "text",
+     "t": "Base for custom apps",
+     "x": 180,
+     "y": 355,
+     "size": 11,
+     "color": "sub",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "chip",
+     "t": "Text & Chat",
+     "x": 75,
+     "y": 240,
+     "beat": 2,
+     "anim": "pop"
+    },
+    {
+     "type": "chip",
+     "t": "Vision",
+     "x": 180,
+     "y": 240,
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.1
+    },
+    {
+     "type": "chip",
+     "t": "Code",
+     "x": 275,
+     "y": 240,
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.2
+    },
+    {
+     "type": "rect",
+     "x": 40,
+     "y": 170,
+     "w": 280,
+     "h": 44,
+     "r": 10,
+     "fill": "acc_soft",
+     "stroke": "acc",
+     "beat": 3,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Faster & cheaper than from scratch",
+     "x": 180,
+     "y": 192,
+     "size": 11,
+     "maxw": 250,
+     "color": "txt",
+     "beat": 3,
+     "anim": "fade"
+    },
+    {
+     "type": "sparks",
+     "x": 180,
+     "y": 192,
+     "n": 6,
+     "spread": 50,
+     "beat": 3
+    }
+   ]
+  },
+  "closing": "Pre-trained bases speed up AI development.",
+  "source_name": "AWS, What are Foundation Models?",
+  "source_url": "https://aws.amazon.com/what-is/foundation-models/",
+  "yt_title": "What are AI Foundation Models?",
+  "description": "Foundation models are large pre-trained neural networks used as starting points for specialized AI applications.",
+  "hashtags": [
+   "#AI",
+   "#MachineLearning",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash",
+  "route": "default",
+  "must_contain": [
+   "trained on massive datasets, foundation models (fms) are large deep learning neural networks that have changed the way data scientists approach machine learning (ml) .",
+   "rather than develop artificial intelligence (ai) from scratch, data scientists use a foundation model as a starting point to develop ml models that power new applications more quickly and cost-effectively.",
+   "you can use foundation models as base models for developing more specialized downstream applications."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-is-a-neural-network",
+  "hook": [
+   "How AI thinks?",
+   "3-layer network."
+  ],
+  "title": "Neural networks",
+  "subtitle": "Layers process the data",
+  "icon": "brain",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "text",
+     "t": "Input Layer",
+     "x": 60,
+     "y": 175,
+     "size": 11,
+     "color": "sub",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 60,
+     "y": 220,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "id": "in1"
+    },
+    {
+     "type": "circle",
+     "x": 60,
+     "y": 300,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "id": "in2"
+    },
+    {
+     "type": "circle",
+     "x": 60,
+     "y": 380,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop",
+     "id": "in3"
+    },
+    {
+     "type": "text",
+     "t": "Hidden Layer",
+     "x": 180,
+     "y": 175,
+     "size": 11,
+     "color": "sub",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 180,
+     "y": 210,
+     "r": 13,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "id": "h1"
+    },
+    {
+     "type": "circle",
+     "x": 180,
+     "y": 270,
+     "r": 13,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "id": "h2"
+    },
+    {
+     "type": "circle",
+     "x": 180,
+     "y": 330,
+     "r": 13,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "id": "h3"
+    },
+    {
+     "type": "circle",
+     "x": 180,
+     "y": 390,
+     "r": 13,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "id": "h4"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       74,
+       220
+      ],
+      [
+       167,
+       210
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       74,
+       300
+      ],
+      [
+       167,
+       270
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       74,
+       380
+      ],
+      [
+       167,
+       390
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 1,
+     "anim": "draw"
+    },
+    {
+     "type": "text",
+     "t": "Output Layer",
+     "x": 300,
+     "y": 175,
+     "size": 11,
+     "color": "sub",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "circle",
+     "x": 300,
+     "y": 270,
+     "r": 16,
+     "fill": "glow",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "id": "out1"
+    },
+    {
+     "type": "circle",
+     "x": 300,
+     "y": 340,
+     "r": 16,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "id": "out2"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       193,
+       270
+      ],
+      [
+       284,
+       270
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       193,
+       330
+      ],
+      [
+       284,
+       340
+      ]
+     ],
+     "sw": 2,
+     "color": "acc_soft",
+     "beat": 2,
+     "anim": "draw"
+    },
+    {
+     "type": "chip",
+     "t": "Final result calculated",
+     "x": 180,
+     "y": 465,
+     "beat": 3,
+     "anim": "pop",
+     "id": "res"
+    },
+    {
+     "type": "sparks",
+     "x": 300,
+     "y": 270,
+     "n": 6,
+     "spread": 28,
+     "beat": 3
+    }
+   ]
+  },
+  "closing": "Layers turn raw input into answers.",
+  "source_name": "AWS, What is a Neural Network?",
+  "source_url": "https://aws.amazon.com/what-is/neural-network/",
+  "yt_title": "How Neural Networks Work in 10 Seconds",
+  "description": "Neural networks use layered nodes to process input data into final answers.",
+  "hashtags": [
+   "#AI",
+   "#NeuralNetworks",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash",
+  "route": "default",
+  "must_contain": [
+   "a neural network is a method in artificial intelligence (ai) that teaches computers to process data in a way that is inspired by the human brain.",
+   "simple neural network architecture a basic neural network has interconnected artificial neurons in three layers: input layer information from the outside world enters the artificial neural network from the input layer.",
+   "hidden layer hidden layers take their input from the input layer or other hidden layers.",
+   "output layer the output layer gives the final result of all the data processing by the artificial neural network."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-is-generative-ai",
+  "hook": [
+   "What is Generative AI?",
+   "It creates new content."
+  ],
+  "title": "Generative AI Defined",
+  "subtitle": "A type of AI that creates.",
+  "icon": "wand-sparkles",
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "camera": {
+    "push": 0.05
+   },
+   "elements": [
+    {
+     "type": "text",
+     "t": "AI",
+     "x": 180,
+     "y": 200,
+     "size": 30,
+     "color": "sub",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "text",
+     "t": "Generative AI",
+     "x": 180,
+     "y": 270,
+     "size": 22,
+     "color": "acc",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.5
+    },
+    {
+     "type": "icon",
+     "name": "sparkles",
+     "x": 180,
+     "y": 370,
+     "k": 1.5,
+     "color": "glow",
+     "beat": 1,
+     "anim": "pop",
+     "delay": 0.7
+    },
+    {
+     "type": "text",
+     "t": "Creates text, images, music, and more",
+     "x": 180,
+     "y": 430,
+     "size": 12,
+     "w": 700,
+     "maxw": 280,
+     "color": "txt",
+     "beat": 1,
+     "anim": "fade",
+     "delay": 0.9
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       300
+      ],
+      [
+       180,
+       350
+      ]
+     ],
+     "sw": 3,
+     "color": "acc_soft",
+     "beat": 1,
+     "anim": "draw",
+     "dur": 0.7
+    },
+    {
+     "type": "rect",
+     "x": 40,
+     "y": 350,
+     "w": 280,
+     "h": 140,
+     "r": 14,
+     "fill": "panel",
+     "stroke": "acc_soft",
+     "beat": 2,
+     "anim": "rise",
+     "dur": 0.8
+    },
+    {
+     "type": "text",
+     "t": "New Content",
+     "x": 180,
+     "y": 410,
+     "size": 16,
+     "color": "acc",
+     "beat": 2,
+     "anim": "pop",
+     "delay": 0.3
+    },
+    {
+     "type": "text",
+     "t": "Learns & Reuses",
+     "x": 180,
+     "y": 445,
+     "size": 11,
+     "w": 700,
+     "maxw": 250,
+     "color": "txt",
+     "beat": 2,
+     "anim": "fade",
+     "delay": 0.4
+    }
+   ]
+  },
+  "closing": "Generative AI: AI that makes new things.",
+  "source_name": "AWS: What is Generative AI?",
+  "source_url": "https://aws.amazon.com/what-is/generative-ai/",
+  "yt_title": "What is Generative AI? Explained!",
+  "description": "Generative AI is a type of artificial intelligence that can create new content like text, images, and music. It learns from data and reuses that knowledge to generate novel outputs.",
+  "hashtags": [
+   "#AI",
+   "#GenerativeAI",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-2.5-flash-lite",
+  "route": "default",
+  "must_contain": [
+   "generative artificial intelligence (generative ai) is a type of ai that can create new content and ideas, including conversations, stories, images, videos, and music.",
+   "it reuses what it knows to solve new problems.",
+   "generative ai is a subset that generates new content meaningfully and intelligently."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-is-overfitting",
+  "hook": [
+   "Great in training?",
+   "Fails in reality?"
+  ],
+  "title": "What is Overfitting?",
+  "subtitle": "When AI memorizes data",
+  "icon": "sparkles",
+  "template": "scene",
+  "beats": 4,
+  "scene": {
+   "camera": {
+    "push": 0.04
+   },
+   "elements": [
+    {
+     "type": "rect",
+     "x": 30,
+     "y": 180,
+     "w": 140,
+     "h": 90,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "circle-check",
+     "x": 55,
+     "y": 225,
+     "k": 1.0,
+     "color": "acc",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "text",
+     "t": "Training data",
+     "x": 115,
+     "y": 212,
+     "size": 11,
+     "color": "txt",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "High accuracy",
+     "x": 115,
+     "y": 238,
+     "size": 11,
+     "color": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "rect",
+     "x": 190,
+     "y": 180,
+     "w": 140,
+     "h": 90,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "sub",
+     "beat": 1,
+     "anim": "pop"
+    },
+    {
+     "type": "icon",
+     "name": "eye-off",
+     "x": 215,
+     "y": 225,
+     "k": 1.0,
+     "color": "sub",
+     "beat": 1,
+     "anim": "fade"
+    },
+    {
+     "type": "text",
+     "t": "Unseen data",
+     "x": 275,
+     "y": 212,
+     "size": 11,
+     "color": "txt",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "High error rate",
+     "x": 275,
+     "y": 238,
+     "size": 11,
+     "color": "sub",
+     "beat": 1,
+     "anim": "rise"
+    },
+    {
+     "type": "line",
+     "pts": [
+      [
+       180,
+       282
+      ],
+      [
+       180,
+       345
+      ]
+     ],
+     "sw": 3,
+     "color": "acc",
+     "beat": 2,
+     "anim": "draw",
+     "arrow": true
+    },
+    {
+     "type": "rect",
+     "x": 40,
+     "y": 355,
+     "w": 280,
+     "h": 65,
+     "r": 12,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 2,
+     "anim": "rise"
+    },
+    {
+     "type": "text",
+     "t": "Large gap between train & test accuracy",
+     "x": 180,
+     "y": 387,
+     "size": 11,
+     "w": 600,
+     "maxw": 240,
+     "color": "txt",
+     "beat": 2,
+     "anim": "fade"
+    },
+    {
+     "type": "chip",
+     "t": "Fails to generalize",
+     "x": 180,
+     "y": 475,
+     "beat": 3,
+     "anim": "pop"
+    },
+    {
+     "type": "sparks",
+     "x": 180,
+     "y": 475,
+     "n": 6,
+     "spread": 40,
+     "beat": 3
+    }
+   ]
+  },
+  "closing": "Overfit models memorize instead of learning.",
+  "source_name": "AWS, What is Overfitting?",
+  "source_url": "https://aws.amazon.com/what-is/overfitting/",
+  "yt_title": "What is Overfitting in AI?",
+  "description": "Learn what overfitting is in machine learning, why models perform well on training data but fail on new unseen data.",
+  "hashtags": [
+   "#AI",
+   "#MachineLearning",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-3.5-flash",
+  "route": "default",
+  "must_contain": [
+   "overfitting is an undesirable machine learning behavior that occurs when a machine learning model gives accurate predictions for training data but not for real-world data.",
+   "an overfit model can't generalize well for new unseen data and can produce inaccurate predictions.",
+   "overfit models exhibit high variance, meaning they perform well on the training set but not on the test set.",
+   "a high error rate in the testing data and a large gap between accuracy in the training data and test data indicate overfitting."
+  ],
+  "items": []
+ },
+ {
+  "id": "what-is-machine-learning",
+  "hook": [
+   "What is machine learning?",
+   "It learns from data."
+  ],
+  "title": "Machine Learning Explained",
+  "subtitle": "AI learns without explicit instructions",
+  "icon": "cpu",
+  "template": "scene",
+  "beats": 3,
+  "scene": {
+   "camera": {
+    "push": 0.05
+   },
+   "elements": [
+    {
+     "type": "rect",
+     "x": 40,
+     "y": 160,
+     "w": 280,
+     "h": 300,
+     "r": 16,
+     "fill": "panel",
+     "stroke": "acc",
+     "beat": 0,
+     "anim": "rise"
+    },
+    {
+     "type": "icon",
+     "name": "trending-up",
+     "x": 180,
+     "y": 200,
+     "k": 1.3,
+     "beat": 0,
+     "anim": "pop",
+     "color": "acc"
+    },
+    {
+     "type": "text",
+     "t": "Processes historical data",
+     "x": 180,
+     "y": 250,
+     "size": 11,
+     "w": 700,
+     "maxw": 150,
+     "color": "txt",
+     "beat": 0,
+     "anim": "fade"
+    },
+    {
+     "type": "text",
+     "t": "Identifies patterns",
+     "x": 180,
+     "y": 280,
+     "size": 11,
+     "w": 700,
+     "maxw": 150,
+     "color": "txt",
+     "beat": 1,
+     "anim": "fade",
+     "delay": 0.5
+    },
+    {
+     "type": "icon",
+     "name": "lightbulb",
+     "x": 90,
+     "y": 300,
+     "k": 1.1,
+     "beat": 1,
+     "anim": "pop",
+     "color": "glow",
+     "delay": 0.6
+    },
+    {
+     "type": "text",
+     "t": "Predicts new relationships",
+     "x": 180,
+     "y": 340,
+     "size": 11,
+     "w": 700,
+     "maxw": 150,
+     "color": "txt",
+     "beat": 2,
+     "anim": "fade",
+     "delay": 1.0
+    },
+    {
+     "type": "sparks",
+     "x": 180,
+     "y": 370,
+     "n": 8,
+     "spread": 40,
+     "beat": 2,
+     "delay": 1.5
+    }
+   ]
+  },
+  "closing": "ML learns from data without being explicitly programmed.",
+  "source_name": "AWS",
+  "source_url": "https://aws.amazon.com/what-is/machine-learning/",
+  "yt_title": "What is Machine Learning? (AI Explained)",
+  "description": "Machine learning is a subset of AI that allows systems to learn from data, identify patterns, and make predictions without explicit programming. Discover how it works.",
+  "hashtags": [
+   "#AI",
+   "#MachineLearning",
+   "#Shorts"
+  ],
+  "provider": "google_gemini",
+  "model": "gemini-2.5-flash-lite",
+  "route": "default",
+  "must_contain": [
+   "machine learning is a type of artificial intelligence that performs data analysis tasks without explicit instructions.",
+   "machine learning technology can process large quantities of historical data, identify patterns, and predict new relationships between previously unknown data."
+  ],
+  "items": []
  }
 ]

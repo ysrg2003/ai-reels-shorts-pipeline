@@ -90,5 +90,143 @@
   "source_url": "https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
   "fact_check": "source phrases and figures verified live 2026-11-28",
   "status": "stored, NOT published"
+ },
+ {
+  "id": "what-are-vector-databases",
+  "file": "out/what-are-vector-databases.mp4",
+  "duration_s": 12.692,
+  "yt_title": "How Vector Databases Work in AI",
+  "description": "Learn how vector databases store data embeddings as high-dimensional points to enable fast nearest-neighbor search for similar items.\nSource: AWS, What is a Vector Database? https://aws.amazon.com/what-is/vector-databases/\n#AI #VectorDatabase #Shorts",
+  "look": {
+   "palette": "slate",
+   "bg": "dots",
+   "font": "sora",
+   "groove": "A",
+   "pitch": "low",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 88,
+   "grid_dev_ms": 0.077,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/vector-databases/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-an-ai-agent",
+  "file": "out/what-is-an-ai-agent.mp4",
+  "duration_s": 11.0,
+  "yt_title": "How AI Agents Work in 10 Seconds",
+  "description": "Learn how AI agents observe input, plan steps, take action, and learn over time.\nSource: Google Cloud, What is an AI agent? https://cloud.google.com/discover/what-are-ai-agents\n#AI #AIAgents #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "dots",
+   "font": "lexend",
+   "groove": "B",
+   "pitch": "high",
+   "bpm": 120
+  },
+  "audio": {
+   "events": 93,
+   "grid_dev_ms": 0.0,
+   "peak_db": -1.1
+  },
+  "source_url": "https://cloud.google.com/discover/what-are-ai-agents",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-nlp",
+  "file": "out/what-is-nlp.mp4",
+  "duration_s": 14.423,
+  "yt_title": "What is NLP? Natural Language Processing Explained",
+  "description": "Discover Natural Language Processing (NLP), the AI technology that allows computers to interpret, understand, and generate human language. Learn how NLP breaks down text and speech, enabling AI systems to comprehend meaning and create human-like responses for chatbots, analysis, and automation.\nSource: AWS, What is NLP? https://aws.amazon.com/what-is/nlp/\n#AI #NLP #Shorts",
+  "look": {
+   "palette": "amber",
+   "bg": "glow",
+   "font": "figtree",
+   "groove": "D",
+   "pitch": "mid",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 96,
+   "grid_dev_ms": 0.046,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/nlp/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-are-foundation-models",
+  "file": "out/what-are-foundation-models.mp4",
+  "duration_s": 13.0,
+  "yt_title": "What are AI Foundation Models?",
+  "description": "Foundation models are large pre-trained neural networks used as starting points for specialized AI applications.\nSource: AWS, What are Foundation Models? https://aws.amazon.com/what-is/foundation-models/\n#AI #MachineLearning #Shorts",
+  "look": {
+   "palette": "ocean",
+   "bg": "gradient",
+   "font": "poppins",
+   "groove": "B",
+   "pitch": "mid",
+   "bpm": 120
+  },
+  "audio": {
+   "events": 107,
+   "grid_dev_ms": 0.0,
+   "peak_db": -1.1
+  },
+  "source_url": "https://aws.amazon.com/what-is/foundation-models/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-a-neural-network",
+  "file": "out/what-is-a-neural-network.mp4",
+  "duration_s": 10.312,
+  "yt_title": "How Neural Networks Work in 10 Seconds",
+  "description": "Neural networks use layered nodes to process input data into final answers.\nSource: AWS, What is a Neural Network? https://aws.amazon.com/what-is/neural-network/\n#AI #NeuralNetworks #Shorts",
+  "look": {
+   "palette": "violet",
+   "bg": "stripes",
+   "font": "figtree",
+   "groove": "D",
+   "pitch": "low",
+   "bpm": 128
+  },
+  "audio": {
+   "events": 86,
+   "grid_dev_ms": 0.05,
+   "peak_db": -1.3
+  },
+  "source_url": "https://aws.amazon.com/what-is/neural-network/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
+ },
+ {
+  "id": "what-is-generative-ai",
+  "file": "out/what-is-generative-ai.mp4",
+  "duration_s": 13.846,
+  "yt_title": "What is Generative AI? Explained!",
+  "description": "Generative AI is a type of artificial intelligence that can create new content like text, images, and music. It learns from data and reuses that knowledge to generate novel outputs.\nSource: AWS: What is Generative AI? https://aws.amazon.com/what-is/generative-ai/\n#AI #GenerativeAI #Shorts",
+  "look": {
+   "palette": "forest",
+   "bg": "glow",
+   "font": "rubik",
+   "groove": "C",
+   "pitch": "high",
+   "bpm": 104
+  },
+  "audio": {
+   "events": 95,
+   "grid_dev_ms": 0.069,
+   "peak_db": -1.0
+  },
+  "source_url": "https://aws.amazon.com/what-is/generative-ai/",
+  "fact_check": "source phrases and figures verified live 2026-11-28",
+  "status": "stored, NOT published"
  }
 ]
