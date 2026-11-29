@@ -181,7 +181,7 @@ def draw_curve(x, sp):
         pp = eob(pg(t, tt, .4))
         if pp > 0: c.drawCircle(mx, my, 6 * pp, x.P(Color=col(L['bg'][0]))); c.drawCircle(mx, my, 6 * pp, x.P(Style=skia.Paint.kStroke_Style, StrokeWidth=2.2, Color=col(L['acc'])))
         x.burst(mx, my, tt, 26, 8)
-    ip = eob(pg(t, 6.8, .5)); x.glow(274, 52, 24 * ip, L['acc2'], 90 * ip, 12); x.icon('trending-down', 274, 52, 32, L['acc'], a=cl(ip), sc=ip)
+    ip = eob(pg(t, 6.8, .5)); x.glow(274, 52, 24 * ip, L['acc2'], 90 * ip, 12); x.icon('chart-line', 274, 52, 32, L['acc'], a=cl(ip), sc=ip)
 
 LY = (40, 82, 124, 166); LH = (4.4, 4.9, 5.4, 5.9)
 def plan_layers(sp): return dict(taps=[1.0, 1.4, 1.8, 2.2, 2.6, 3.0], drop=4.0, accents=list(LH) + [7.2])

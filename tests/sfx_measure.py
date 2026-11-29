@@ -38,6 +38,9 @@ if motif == 'funnel':
 if motif == 'flow':
     g = skiar.flow_geom(dict(mp=dict(n=4, loop=True)))
     for i, (px, py) in enumerate(g['pts']): ev.append(('node%d-pop' % (i + 1), g['nt'][i], (int(HX + px - 24), int(HY + py - 24), int(HX + px + 24), int(HY + py + 24))))
+if motif == 'compare':
+    for nm, cx, tt in (('bar1', 100, skiar.CMP_T['b1']), ('bar2', 230, skiar.CMP_T['b2'])): ev.append((nm, tt, (HX + cx - 34, HY + 60, HX + cx + 34, HY + 188)))
+    ev.append(('arrow', skiar.CMP_T['ar'], (HX + 100, HY + 40, HX + 235, HY + 130)))
 rows = []
 for name, t, box in ev:
     vo, ao = v_on(box, t), a_on(t); rows.append((name, t, None if vo is None else round(vo, 3), None if ao is None else round(ao, 3), None if vo is None or ao is None else round((ao - vo) * 1000)))
