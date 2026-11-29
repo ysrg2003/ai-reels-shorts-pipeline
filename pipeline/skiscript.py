@@ -173,7 +173,11 @@ def critic(router, topic, sents, scr, c, log):
         b = _frame_b64(topic, scr, c, sents)
         r = router.complete_auto(system_prompt=CRITIC, user_prompt='Intended picture: %s | the viewer should recognise: %s' % (scr['metaphor']['hero'], scr['metaphor']['recognise']),
                                  output_type='text', image_data=b, image_mime_type='image/png', chain=os.environ.get('CRITIC_CHAIN', 'creative'), operation='reels_frame_critic')
-        t = r.get('text') or ''; v = json.loads(t[t.index('{'):t.rindex('}') + 1])
+        t = r.get('text') or r.get('provider_text') or r.get('content') or ''
+        if not isinstance(t, str): t = json.dumps(t)
+        if '{' not in t: log('critic payload keys', list(r.keys()), '| head', json.dumps({k: str(x)[:160] for k, x in r.items() if k not in ('image', 'audio')})[:500]); t = json.dumps(r, default=str)
+        v = json.loads(t[t.index('{'):t.rindex('}') + 1])
+        if 'recognisable' not in v and isinstance(v.get('text'), str) and '{' in v['text']: v = json.loads(v['text'][v['text'].index('{'):v['text'].rindex('}') + 1])
         log('critic', r.get('provider'), r.get('model'), '|', str(v)[:400]); return v
     except Exception as ex:
         log('critic unavailable:', str(ex)[:200]); return None
