@@ -12,8 +12,9 @@ def _lines(prefixes):
 S1_HEAD = """You are the screenwriter and art director for ONE 10-second English explainer Short about AI, for a USA/English/Europe audience. Write the SCRIPT of the whole video as ONE JSON object. A second step will turn your script into drawing primitives, so be concrete: name real objects, where they are on the panel, how they move, and when.
 Fields (all validated by code):"""
 S1_TAIL = """- "idea": one specific visual metaphor for THIS topic (15-160 chars), something a viewer could draw: concrete objects and what happens to them. Not "icons appear" and not a chart template.
+- "metaphor": {"hero": 20-160 chars, the universally recognisable picture the big panel shows (examples of the KIND of thing: a wall between two groups of little people with an arrow breaking through it; a smooth curve versus a wiggly curve hugging noisy dots; a funnel with many dots going in and few coming out; a balance scale; a lock opening; a chain of gears), "recognise": 10-120 chars, what a viewer should understand at a glance WITHOUT reading any text}. Choose a picture people already know from daily life or school diagrams. Never abstract blocks or a generic dashboard.
 - "storyboard": {"hero": 5-9 beats in time order, each {"t": seconds 0.9-6.8, at least 0.3 s after the previous beat, "show": 25-220 chars: the concrete objects that appear or change in the big panel, WHERE (left/right/top/bottom/centre), and HOW they move, "sound": 5-80 chars, the sound effect at that moment (a sound for the motion, no voice, no music tune)},
-  "cards": exactly 3 items {"show": 15-140 chars, the small picture drawn at the right end of that card (a tiny diagram of that card's idea, no text), "sound": 5-80 chars},
+  "cards": exactly 3 items {"show": 15-140 chars, the small picture drawn at the right end of that card (a tiny recognisable pictogram of that card's idea, no text), "metaphor": 10-100 chars, the familiar thing that picture stands for, "sound": 5-80 chars},
   "mood": 10-120 chars: the colour mood and the sound mood}.
 The hero beats must explain the topic visually from first to last beat, in the same order as the 3 cards tell it (start, change, result). Every beat adds something new.
 Cards should tell a 3-step story (start, change, result). Keep wording simple and concrete."""
@@ -25,7 +26,7 @@ def stage1_prompt():
     return S1_HEAD + '\n' + body + '\n' + S1_TAIL
 
 JUDGE1 = """You are a strict storyboard editor for a 10-second explainer Short. Input: the topic, the 3 card texts and the storyboard (a visual idea, hero beats with times, card pictures).
-Check: (1) the idea and beats are CONCRETE (named objects, where they are, how they move) and specific to the topic, not a generic chart or "icons appear"; (2) the beats, read in order, visually explain the same story as the 3 cards (start, change, result) and each beat adds something new; (3) each card picture matches ITS card text; (4) nothing shown claims more than the card texts and quotes say; (5) the sound cues fit the motions (sound effects only).
+Check: (1) the idea and beats are CONCRETE (named objects, where they are, how they move) and specific to the topic, not a generic chart or "icons appear"; (2) the beats, read in order, visually explain the same story as the 3 cards (start, change, result) and each beat adds something new; (3) each card picture matches ITS card text; (4) nothing shown claims more than the card texts and quotes say; (5) the sound cues fit the motions (sound effects only); (6) RECOGNISABLE: would a viewer who cannot read any text still recognise the concept from the described pictures? The hero metaphor and each card metaphor must be a familiar real-world picture or school diagram (walls, people, scales, curves with points, funnels, locks, gears, ladders), not abstract blocks, a generic dashboard or decoration. Reject if the picture would only make sense after reading the text.
 Return JSON only: {"ok": true|false, "problems": [short strings, max 4, each naming the beat number or card number and what to change]}. Be strict but do not invent problems: if it is concrete and coherent, ok is true."""
 
 def _storyboard_errors(d):
@@ -46,13 +47,16 @@ def _storyboard_errors(d):
             last = b['t']
     cs = sb.get('cards')
     if not (isinstance(cs, list) and len(cs) == 3 and all(isinstance(c, dict) and isinstance(c.get('show'), str) and 15 <= len(c['show']) <= 140 and isinstance(c.get('sound'), str) and 5 <= len(c['sound']) <= 80 for c in cs)): e.append('storyboard.cards needs exactly 3 items with show 15-140 and sound 5-80 chars')
+    mt = d.get('metaphor')
+    if not (isinstance(mt, dict) and isinstance(mt.get('hero'), str) and 20 <= len(mt['hero']) <= 160 and isinstance(mt.get('recognise'), str) and 10 <= len(mt['recognise']) <= 120): e.append('metaphor needs hero (20-160 chars) and recognise (10-120 chars)')
+    if isinstance(cs, list) and not all(isinstance(c, dict) and isinstance(c.get('metaphor'), str) and 10 <= len(c['metaphor']) <= 100 for c in cs): e.append('each storyboard card needs metaphor (10-100 chars)')
     if not (isinstance(sb.get('mood'), str) and 10 <= len(sb['mood']) <= 120): e.append('storyboard.mood needs 10-120 chars')
     return e
 
 def judge_script(router, d, topic, log=print):
     from ai_router import AllProvidersFailed
     try: r = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_card_judge', system_prompt=JUDGE1,
-                                  user_prompt=json.dumps(dict(topic=topic['topic'], cards=[o['t'] for o in d['texts']], idea=d['idea'], storyboard=d['storyboard'])))
+                                  user_prompt=json.dumps(dict(topic=topic['topic'], cards=[o['t'] for o in d['texts']], idea=d['idea'], metaphor=d['metaphor'], storyboard=d['storyboard'])))
     except AllProvidersFailed as ex: log('script judge router failed:', str(ex)[:200]); return ['script judge unavailable: retry']
     if not (isinstance(r, dict) and isinstance(r.get('ok'), bool)): return ['script judge gave an invalid answer: retry']
     log('script judge', r.get('ok'), '|', str(r.get('problems'))[:240])
@@ -63,7 +67,7 @@ def script(router, topic, sents, attempts=8, log=print):
     listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents)); iset = set(skiplan.TABLER); ph = skiplan.TABLER[:3]; prev = ''; last = None; err = ''; jr = {}
     for a in range(attempts):
         try:
-            d = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=stage1_prompt(),
+            d = router.complete_json(chain=os.environ.get('STAGE_CHAIN') or os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=stage1_prompt(),
                                      user_prompt='SOURCE SENTENCES:\n%s\nTopic: %s\n%s' % (listing, topic['topic'], ('YOUR PREVIOUS ANSWER (keep every field that is not listed in the problems; change only what fails):\n%s\nPROBLEMS TO FIX: %s' % (json.dumps(last)[:5000], err)) if err else ''))
         except AllProvidersFailed as ex: log('router failed:', str(ex)[:300]); err = 'provider error'; continue
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
@@ -81,7 +85,7 @@ def script(router, topic, sents, attempts=8, log=print):
             errs = kept
             if errs: errs = sd.apply_fixes(d, errs, sents, iset)
         if not errs: errs = judge_script(router, d, topic, log)
-        if not errs: log('script accepted on attempt', a + 1); return d
+        if not errs: log('script accepted on attempt', a + 1, '| answered by', d.get('provider'), d.get('model')); return d
         err = '; '.join(errs)[:900] + ((' | ALSO the previous attempt was rejected for: ' + prev) if prev else ''); prev = '; '.join(errs)[:300]; log('script attempt', a + 1, 'rejected:', err[:300])
     return None
 
@@ -92,7 +96,7 @@ PRIMITIVES (all coordinates are integers in a panel; the hero panel is 316 wide 
 - {"k":"text","text":"1-16 chars","x":cx,"y":cy,"size":11-16,"c":token}   (a label; its words must come from your quotes; it must sit inside, above or below the shape or icon it names, within 26 px)
 - {"k":"icon","name":<menu>,"x":cx,"y":cy,"size":16-48,"c":token}
 Every element also has: "beat": the index of the script beat it belongs to (hero only), "t": seconds when it appears, "fx": "fade|pop|rise|grow|draw|slide_l|slide_r" (grow: a shape grows from its bottom edge; draw: a line draws itself), optional "dur" 0.2-1.4, optional "move": {"to":[x,y],"t":seconds,"dur":0.3-2} (shapes, text, icons move to a new centre), optional "loop":"float|pulse|spin" (spin only for icons), "why": 3-70 chars, what the element means, optional "snd": the sound for its appearance: pop|tick|soft|slide|hit|ping|sparkle|icon|swish|none (follow the script's sound cues).
-CRAFT: build recognisable objects from several primitives (a slider = a pill track plus a circle knob that moves; a dial = a ring plus a line; a document = a rect plus short lines; a growing stack = rects that pop one after another; a chain = circles joined by arrow lines). Use 10-14 hero elements, vary sizes (one clear hero object, supporting objects smaller), use glow on the single most important object, use both accent colours, and make things move (knobs slide, lines draw, objects grow or travel with "move"). Labels are 12-16 px, Capitalised.
+CRAFT: the hero must draw the script's metaphor so that a viewer recognises it without text: build pictograms from primitives (a person = a circle head over a pill body, grouped in two small crowds; a wall = a column of 3-4 stacked rects; scattered data = 8-12 small circles; a fitted curve = a smooth curved line through or beside the dots, a bad fit = a wiggly line touching every dot; a scale = a triangle with a tilted pill and two circles; a lock = a rect with a ring above; an arrow breaking through = a thick arrow line ending in a burst). Build recognisable objects from several primitives (a slider = a pill track plus a circle knob that moves; a dial = a ring plus a line; a document = a rect plus short lines; a growing stack = rects that pop one after another; a chain = circles joined by arrow lines). Use 10-14 hero elements, vary sizes (one clear hero object, supporting objects smaller), use glow on the single most important object, use both accent colours, and make things move (knobs slide, lines draw, objects grow or travel with "move"). Labels are 12-16 px, Capitalised.
 RULES CHECKED BY CODE: elements must not overlap (a smaller one may sit fully inside a larger one, e.g. a label in a shape); no line may cross a text; text must fit; the scene must spread over most of the panel; at least 2 elements move, grow, draw or slide; the scene needs 1-4 text labels.
 Fields:
 - "scene": 9-16 hero elements (with at least one line or arrow, one icon and two different shape types). EVERY script beat i must be realised: at least one element with "beat": i and "t" within 0.3 s of that beat's t, drawing what the beat's "show" says. Compose freely from the idea; do not fall back on a generic chart.
@@ -142,9 +146,9 @@ def compose(router, scr, topic, sents, attempts=10, log=print, recent_audio=(), 
     last = None; err = ''; prev = ''
     for a in range(attempts):
         try:
-            c = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=stage2_prompt(),
+            c = router.complete_json(chain=os.environ.get('STAGE_CHAIN') or os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=stage2_prompt(),
                                      user_prompt='SCRIPT:\n%s\nQuote sentences you may take label words from: %s\nColours of recent videos (do not reuse): %s\nSound palettes of recent videos (do not copy): %s\n%s' % (
-                                         json.dumps(dict(idea=scr['idea'], card_texts=[o['t'] for o in scr['texts']], storyboard=scr['storyboard']), indent=1), json.dumps([sents[i] for i in scr['quote_ids']]),
+                                         json.dumps(dict(idea=scr['idea'], metaphor=scr['metaphor'], card_texts=[o['t'] for o in scr['texts']], storyboard=scr['storyboard']), indent=1), json.dumps([sents[i] for i in scr['quote_ids']]),
                                          ', '.join(recent_colors) or 'none', json.dumps(list(recent_audio)) or 'none',
                                          ('YOUR PREVIOUS ANSWER (keep every part that is not listed in the problems; change only what fails):\n%s\nPROBLEMS TO FIX: %s' % (json.dumps(last)[:7000], err)) if err else ''))
         except AllProvidersFailed as ex: log('router failed:', str(ex)[:300]); err = 'provider error'; continue
