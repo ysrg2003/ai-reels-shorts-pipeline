@@ -131,7 +131,7 @@ def check(scene, kind='hero', word_ok=None, icons=()):
     if e_: return e_[:8]
     allb = [b for _, _, b, _ in items]
     ux0, uy0, ux1, uy1 = min(b[0] for b in allb), min(b[1] for b in allb), max(b[2] for b in allb), max(b[3] for b in allb)
-    if (ux1 - ux0) < (.6 if kind == 'hero' else .5) * W or (uy1 - uy0) < (.5 if kind == 'hero' else .4) * H: e_.append('the scene is too small: spread it over most of the panel')
+    if (ux1 - ux0) < (.6 if kind == 'hero' else .35) * W or (uy1 - uy0) < (.5 if kind == 'hero' else .3) * H: e_.append('the scene is too small: spread it over most of the panel')
     if kind == 'hero':
         if not 1 <= texts <= 4: e_.append('use 1-4 short text labels (none is not allowed)')
         if len(set(round(t / .3) for t in times)) < 4: e_.append('elements must appear one after another: use at least 4 different start times, 0.3 s apart or more')
@@ -143,7 +143,12 @@ def check(scene, kind='hero', word_ok=None, icons=()):
 
 def _nudge(e, W, H, M):
     """Deterministic repair: shift a shape/text/icon (and its move target) by the smallest amount that puts its box inside the safe area. Size and meaning stay as the model wrote them."""
-    if e['k'] == 'line': return
+    if e['k'] == 'line':
+        try:
+            e['pts'] = [[round(min(max(float(x), M), W - M), 1), round(min(max(float(y), M), H - M), 1)] for x, y in e['pts']]
+            if e.get('move'): e['move']['to'] = [round(min(max(float(e['move']['to'][0]), M), W - M), 1), round(min(max(float(e['move']['to'][1]), M), H - M), 1)]
+        except Exception: pass
+        return
     b = bbox(_tb(e)); w, h = b[2] - b[0], b[3] - b[1]
     if w > W - 2 * M or h > H - 2 * M: return
     def sh(pt):
