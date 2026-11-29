@@ -310,6 +310,16 @@ def sfx_events(sp):
         ev += [(6.0, 'rise', 0), (6.6, 'icon', 1), (7.2, 'sparkle', 0)]
     ev += [(T_CARD[k], 'card', k) for k in range(3)] + [(T_CLOSE, 'close', 0), (T_SRC, 'tick', 5)]
     return sorted(ev)
+TW = 338 - 22 - 70 - 14
+def _lines(tx, z):
+    f = skia.Font(FB, z)
+    if f.measureText(tx) <= TW: return [tx]
+    w = tx.split(); best = None
+    for k in range(1, len(w)):
+        m = max(f.measureText(' '.join(w[:k])), f.measureText(' '.join(w[k:])))
+        if best is None or m < best[0]: best = (m, [' '.join(w[:k]), ' '.join(w[k:])])
+    return best[1] if best and best[0] <= TW else None
+def card_size(texts): return next((z for z in (14.5, 14, 13.5, 13, 12.5, 12, 11.5, 11) if all(_lines(q, z) for q in texts)), 11)
 def frame(sp, t):
     L = sp['look'] if isinstance(sp['look'], dict) else LOOKS[sp['look']]; surf = skia.Surface(W * S, H * S); c = surf.getCanvas(); c.scale(S, S)
     p = skia.Paint(); p.setShader(skia.GradientShader.MakeLinear([(0, 0), (0, H)], [col(L['bg'][0]), col(L['bg'][1]), col(L['bg'][2])], [0, .5, 1])); c.drawRect(skia.Rect(0, 0, W, H), p)
@@ -328,16 +338,7 @@ def frame(sp, t):
         bx, by = r.uniform(8, HW - 8), r.uniform(8, HH - 8); ph = r.uniform(0, 6.28)
         c.drawCircle(bx + 5 * math.sin(t * .6 + ph), by + 5 * math.cos(t * .5 + ph), 1.1, x.P(Color=col(L['acc'], hp * (40 + 25 * math.sin(t * 1.3 + ph)))))
     MOTIFS[sp['motif']][1](x, sp); c.restore()
-    TW = 338 - 22 - 70 - 14
-    def _lines(tx, z):
-        f = skia.Font(FB, z)
-        if f.measureText(tx) <= TW: return [tx]
-        w = tx.split(); best = None
-        for k in range(1, len(w)):
-            m = max(f.measureText(' '.join(w[:k])), f.measureText(' '.join(w[k:])))
-            if best is None or m < best[0]: best = (m, [' '.join(w[:k]), ' '.join(w[k:])])
-        return best[1] if best and best[0] <= TW else None
-    CSZ = next((z for z in (14.5, 14, 13.5, 13, 12.5, 12, 11.5, 11) if all(_lines(q['t'], z) for q in sp['cards'])), 11)  # one size for all cards, up to two balanced lines
+    CSZ = card_size([q['t'] for q in sp['cards']])  # one size for all cards, up to two balanced lines
     for k, cd in enumerate(sp['cards']):
         cp = eo3(pg(t, T_CARD[k], .55))
         if cp <= 0: continue
