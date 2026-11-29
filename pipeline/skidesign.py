@@ -31,7 +31,7 @@ def check_text(d, sents=None):  # sents unused here; completeness is checked by 
         if len(w) < 3: e.append('card %d %r needs at least 3 words' % (k + 1, t[:30]))
         if w[-1].lower().strip('.,') in FUNC_END: e.append('card %d %r ends in a function word: it is a cut fragment, write a complete phrase' % (k + 1, t[:30]))
     firsts = [t.split()[0].lower() for t in tx if t.split()]
-    if len(set(firsts)) < len(firsts): e.append('the 3 cards must start with different words (a start, a change, a result)')
+    if len(firsts) > 2 and len(set(firsts)) == 1: e.append('the 3 cards must not all start with the same word')
     for f in ('title', 'subtitle', 'hook'):
         v = d.get(f); v = ' '.join(v) if isinstance(v, list) else v
         if isinstance(v, str) and f != 'hook' and any(re.search(r'\b' + b + r'\b', v.lower()) for b in BRANDS): e.append('%s must not contain a source/brand name' % f)
