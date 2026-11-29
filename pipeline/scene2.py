@@ -60,12 +60,12 @@ def check(scene, kind='hero', word_ok=None, icons=()):
         fx = e.get('fx', 'fade')
         if fx not in FX: e_.append('%s: fx must be one of %s' % (n, FX)); continue
         if fx == 'draw' and k != 'line': e_.append('%s: fx draw is only for lines' % n); continue
-        if k == 'line' and fx not in ('draw', 'fade'): e_.append('%s: lines use fx draw or fade' % n); continue
+        if k == 'line' and fx not in ('draw', 'fade'): e_.append('%s: a line uses fx draw or fade, you gave %r' % (n, fx)); continue
         if fx == 'grow' and k != 'shape': e_.append('%s: fx grow is only for shapes' % n); continue
-        if e.get('loop', 'none') not in LOOPS or (e.get('loop') == 'spin' and k != 'icon'): e_.append('%s: loop must be one of %s (spin only for icons)' % (n, LOOPS)); continue
+        if e.get('loop', 'none') not in LOOPS or (e.get('loop') == 'spin' and k != 'icon'): e_.append('%s: loop is %r but must be one of %s (spin only for icons); omit it if unsure' % (n, e.get('loop'), LOOPS)); continue
         for ck in ('c', 'fill', 'stroke'):
             if ck in e and e[ck] not in TOK + ('none',): e_.append('%s: %s must be one of %s' % (n, ck, TOK + ('none',)))
-        if not (isinstance(e.get('why'), str) and 3 <= len(e['why']) <= 70): e_.append('%s: why must be 3-70 chars saying what this element means' % n)
+        if not (isinstance(e.get('why'), str) and 3 <= len(e['why']) <= 70): e_.append('%s: add "why" (3-70 chars) saying what this element means' % n)
         if e.get('snd', 'tick') not in SND: e_.append('%s: snd must be one of %s' % (n, SND))
         d = e.get('dur', DEF_DUR[fx])
         if not _num(d, .2, 1.4): e_.append('%s: dur must be 0.2-1.4' % n); continue
@@ -80,10 +80,10 @@ def check(scene, kind='hero', word_ok=None, icons=()):
             else:
                 if not (_num(e.get('x'), 0, W) and _num(e.get('y'), 0, H)): e_.append('%s: x,y must be inside the panel' % n); continue
                 if k == 'shape':
-                    if e.get('shape') not in SHAPES or not (_num(e.get('w'), 6, W) and _num(e.get('h'), 6, H)): e_.append('%s: shape must be one of %s with w,h' % (n, SHAPES)); continue
+                    if e.get('shape') not in SHAPES or not (_num(e.get('w'), 6, W) and _num(e.get('h'), 6, H)): e_.append('%s: shape is %r, w %r, h %r; shape must be one of %s and w,h numbers 6 or more (shape names are the value of the "shape" key)' % (n, e.get('shape'), e.get('w'), e.get('h'), SHAPES)); continue
                 if k == 'text':
                     tx = e.get('text')
-                    if not (isinstance(tx, str) and 1 <= len(tx) <= 16): e_.append('%s: text must be 1-16 chars' % n); continue
+                    if not (isinstance(tx, str) and 1 <= len(tx) <= 16): e_.append('%s: text is %r (%s chars); it must be 1-16 chars' % (n, tx, len(tx) if isinstance(tx, str) else '?')); continue
                     if not _num(e.get('size'), 11, 22): e_.append('%s: size must be 11-22' % n); continue
                     texts += 1
                     if word_ok is not None:
@@ -94,9 +94,10 @@ def check(scene, kind='hero', word_ok=None, icons=()):
                     if not _num(e.get('size'), 16 if kind == 'hero' else 12, 48 if kind == 'hero' else 30): e_.append('%s: icon size out of range' % n); continue
                 mv = e.get('move')
                 if mv is not None:
-                    if not (isinstance(mv, dict) and _pt(mv.get('to'), W, H) and _num(mv.get('t'), lim[0], 8) and _num(mv.get('dur'), .3, 2)): e_.append('%s: move needs to:[x,y], t, dur 0.3-2' % n); continue
+                    if not (isinstance(mv, dict) and _pt(mv.get('to'), W, H) and _num(mv.get('t'), lim[0], 8) and _num(mv.get('dur'), .3, 2)): e_.append('%s: move is %s; it needs {"to":[x,y] inside the panel,"t":seconds,"dur":0.3-2}' % (n, str(mv)[:60])); continue
         except (KeyError, TypeError): e_.append('%s: malformed' % n); continue
     if e_: return e_[:8]
+    for e in els: _nudge(e, W, H, M)
     # geometry on the cleaned elements (text elements keep their string in 'text'; 't' is time)
     items = []
     for i, e in enumerate(els):
@@ -104,7 +105,7 @@ def check(scene, kind='hero', word_ok=None, icons=()):
         if e.get('move'): pos.append(tuple(e['move']['to']))
         for p in pos:
             b = bbox(_tb(e), p); items.append((i, e, _pad(b, 0), p))
-            if not (b[0] >= M - PAD and b[1] >= M - PAD and b[2] <= W - M + PAD and b[3] <= H - M + PAD): e_.append('element %d (%s) leaves the safe area (keep it %d-%d x %d-%d incl. its size, text width and movement)' % (i, e['k'], M, W - M, M, H - M)); break
+            if not (b[0] >= M - PAD and b[1] >= M - PAD and b[2] <= W - M + PAD and b[3] <= H - M + PAD): e_.append('element %d (%s %r) spans x %d-%d, y %d-%d which leaves the safe area x %d-%d, y %d-%d (its size, text width and move target count): move or shrink it' % (i, e['k'], e.get('text') or e.get('name') or e.get('shape') or '', b[0], b[2], b[1], b[3], M, W - M, M, H - M)); break
     if e_: return e_[:8]
     for ai in range(len(items)):
         for bi in range(ai + 1, len(items)):
@@ -120,7 +121,7 @@ def check(scene, kind='hero', word_ok=None, icons=()):
             if ka == 'text' and kb == 'text': e_.append('texts %d and %d overlap' % (i, j)); continue
             if _inside(ba, bb) or _inside(bb, ba): continue
             if ia <= .18 * min(_area(ba), _area(bb)): continue
-            e_.append('elements %d and %d overlap: separate them, or put the smaller one fully inside the larger' % (i, j))
+            e_.append('elements %d (%s %r, x %d-%d y %d-%d) and %d (%s %r, x %d-%d y %d-%d) overlap: move one so the boxes do not touch, or put the smaller fully inside the larger' % (i, ka, a.get('text') or a.get('name') or a.get('shape') or '', ba[0], ba[2], ba[1], ba[3], j, kb, b.get('text') or b.get('name') or b.get('shape') or '', bb[0], bb[2], bb[1], bb[3]))
     if e_: return list(dict.fromkeys(e_))[:8]
     allb = [b for _, _, b, _ in items]
     ux0, uy0, ux1, uy1 = min(b[0] for b in allb), min(b[1] for b in allb), max(b[2] for b in allb), max(b[3] for b in allb)
@@ -131,6 +132,17 @@ def check(scene, kind='hero', word_ok=None, icons=()):
         if end > 8.0: e_.append('everything must be visible by 8.0 s (t + dur)')
     if motion < (2 if kind == 'hero' else 1): e_.append('add motion: at least %d elements that grow, draw, slide, rise or move' % (2 if kind == 'hero' else 1))
     return e_[:8]
+
+def _nudge(e, W, H, M):
+    """Deterministic repair: shift a shape/text/icon (and its move target) by the smallest amount that puts its box inside the safe area. Size and meaning stay as the model wrote them."""
+    if e['k'] == 'line': return
+    b = bbox(_tb(e)); w, h = b[2] - b[0], b[3] - b[1]
+    if w > W - 2 * M or h > H - 2 * M: return
+    def sh(pt):
+        x, y = pt; hw, hh = w / 2, h / 2
+        return [round(min(max(x, M + hw), W - M - hw), 1), round(min(max(y, M + hh), H - M - hh), 1)]
+    e['x'], e['y'] = sh((e['x'], e['y']))
+    if e.get('move'): e['move']['to'] = sh(tuple(e['move']['to']))
 
 def _tb(e):
     if e['k'] == 'text': d = dict(e); d['t'] = e['text']; return d

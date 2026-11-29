@@ -37,7 +37,11 @@ def _storyboard_errors(d):
     else:
         last = -1
         for i, b in enumerate(hero):
-            if not (isinstance(b, dict) and isinstance(b.get('t'), (int, float)) and .9 <= b['t'] <= 6.8 and isinstance(b.get('show'), str) and 25 <= len(b['show']) <= 220 and isinstance(b.get('sound'), str) and 5 <= len(b['sound']) <= 80): e.append('hero beat %d needs t 0.9-6.8, show 25-220 chars, sound 5-80 chars' % i); continue
+            if not isinstance(b, dict): e.append('hero beat %d must be an object' % i); continue
+            bt, sh_, sn = b.get('t'), b.get('show'), b.get('sound')
+            if not (isinstance(bt, (int, float)) and .9 <= bt <= 6.8): e.append('hero beat %d: t is %r, must be a number 0.9-6.8' % (i, bt)); continue
+            if not (isinstance(sh_, str) and 25 <= len(sh_) <= 220): e.append('hero beat %d: show has %s chars, must be 25-220 (describe objects, place, motion)' % (i, len(sh_) if isinstance(sh_, str) else 'no')); continue
+            if not (isinstance(sn, str) and 5 <= len(sn) <= 80): e.append('hero beat %d: sound has %s chars, must be 5-80 (name the sound effect)' % (i, len(sn) if isinstance(sn, str) else 'no')); continue
             if b['t'] < last + .3 - 1e-9: e.append('hero beat %d must start at least 0.3 s after the previous beat' % i)
             last = b['t']
     cs = sb.get('cards')
@@ -80,6 +84,7 @@ PRIMITIVES (all coordinates are integers in a panel; the hero panel is 316 wide 
 - {"k":"text","text":"1-16 chars","x":cx,"y":cy,"size":11-22,"c":token}   (a label; its words must come from your quotes)
 - {"k":"icon","name":<menu>,"x":cx,"y":cy,"size":16-48,"c":token}
 Every element also has: "beat": the index of the script beat it belongs to (hero only), "t": seconds when it appears, "fx": "fade|pop|rise|grow|draw|slide_l|slide_r" (grow: a shape grows from its bottom edge; draw: a line draws itself), optional "dur" 0.2-1.4, optional "move": {"to":[x,y],"t":seconds,"dur":0.3-2} (shapes, text, icons move to a new centre), optional "loop":"float|pulse|spin" (spin only for icons), "why": 3-70 chars, what the element means, optional "snd": the sound for its appearance: pop|tick|soft|slide|hit|ping|sparkle|icon|swish|none (follow the script's sound cues).
+CRAFT: build recognisable objects from several primitives (a slider = a pill track plus a circle knob that moves; a dial = a ring plus a line; a document = a rect plus short lines; a growing stack = rects that pop one after another; a chain = circles joined by arrow lines). Use 10-14 hero elements, vary sizes (one clear hero object, supporting objects smaller), use glow on the single most important object, use both accent colours, and make things move (knobs slide, lines draw, objects grow or travel with "move"). Labels are 12-16 px, Capitalised.
 RULES CHECKED BY CODE: elements must not overlap (a smaller one may sit fully inside a larger one, e.g. a label in a shape); no line may cross a text; text must fit; the scene must spread over most of the panel; at least 2 elements move, grow, draw or slide; the scene needs 1-4 text labels.
 Fields:
 - "scene": 7-16 hero elements. EVERY script beat i must be realised: at least one element with "beat": i and "t" within 0.3 s of that beat's t, drawing what the beat's "show" says. Compose freely from the idea; do not fall back on a generic chart.
