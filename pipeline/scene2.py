@@ -120,7 +120,7 @@ def check(scene, kind='hero', word_ok=None, icons=()):
             if ia <= 0: continue
             if ka == 'text' and kb == 'text': e_.append('texts %d and %d overlap' % (i, j)); continue
             if _inside(ba, bb) or _inside(bb, ba): continue
-            if ia <= .18 * min(_area(ba), _area(bb)): continue
+            if ia <= (.18 if 'text' in (ka, kb) else .45) * min(_area(ba), _area(bb)): continue
             e_.append('elements %d (%s %r, x %d-%d y %d-%d) and %d (%s %r, x %d-%d y %d-%d) overlap: move one so the boxes do not touch, or put the smaller fully inside the larger' % (i, ka, a.get('text') or a.get('name') or a.get('shape') or '', ba[0], ba[2], ba[1], ba[3], j, kb, b.get('text') or b.get('name') or b.get('shape') or '', bb[0], bb[2], bb[1], bb[3]))
     if e_: return list(dict.fromkeys(e_))[:8]
     objs = [b for _, e, b, _ in items if e['k'] in ('shape', 'icon')]
