@@ -291,7 +291,9 @@ def events(sp):
 def sfx_events(sp):
     """(time, class, index-in-group) for every visual event, from the same constants the drawing code uses."""
     ev = [(.05, 'swell', 0), (.4, 'swish', 0)]
-    if sp['motif'] == 'funnel':
+    if sp['motif'] == 'scene':
+        from . import scene2; ev += scene2.events(sp['scene'])
+    elif sp['motif'] == 'funnel':
         ds = funnel_geom(sp); ev += [(d['pop'], 'pop', i) for i, d in enumerate(ds)]
         ev += [(2.8, 'sweep', 0), (3.6, 'icon', 0)]
         for j, d in enumerate(sorted([d for d in ds if d['keep']], key=lambda d: d['go'])):
@@ -337,7 +339,10 @@ def frame(sp, t):
     for i in range(22):
         bx, by = r.uniform(8, HW - 8), r.uniform(8, HH - 8); ph = r.uniform(0, 6.28)
         c.drawCircle(bx + 5 * math.sin(t * .6 + ph), by + 5 * math.cos(t * .5 + ph), 1.1, x.P(Color=col(L['acc'], hp * (40 + 25 * math.sin(t * 1.3 + ph)))))
-    MOTIFS[sp['motif']][1](x, sp); c.restore()
+    if sp['motif'] == 'scene':
+        from . import scene2; scene2.draw(x, sp['scene'], t, 0.0)
+    else: MOTIFS[sp['motif']][1](x, sp)
+    c.restore()
     CSZ = card_size([q['t'] for q in sp['cards']])  # one size for all cards, up to two balanced lines
     for k, cd in enumerate(sp['cards']):
         cp = eo3(pg(t, T_CARD[k], .55))
@@ -346,7 +351,11 @@ def frame(sp, t):
         sh = skia.Paint(AntiAlias=True, Color=col('#000000', 150 * cp)); sh.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 8)); c.save(); c.translate(0, 5); c.drawRRect(rr, sh); c.restore()
         f = skia.Paint(AntiAlias=True); f.setShader(skia.GradientShader.MakeLinear([(22, y), (338, y + CARD_H)], [col(L['card'][0], 255 * cp), col(L['card'][1], 255 * cp)])); c.drawRRect(rr, f)
         b = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=1.2); b.setShader(skia.GradientShader.MakeLinear([(22, y), (338, y + CARD_H)], [col(L['acc'], 200 * cp), col(L['acc2'], 80 * cp)])); c.drawRRect(rr, b)
-        if cd.get('mini') in MINIS and cd.get('mini') != 'none' and max(skia.Font(FB, CSZ).measureText(l_) for l_ in (_lines(cd['t'], CSZ) or [cd['t']])) <= 186: draw_mini(x, cd['mini'], y, cp, pg(t, T_CARD[k] + .25, .9), L)
+        if cd.get('scene'):
+            from . import scene2
+            if max(skia.Font(FB, CSZ).measureText(l_) for l_ in (_lines(cd['t'], CSZ) or [cd['t']])) <= 186:
+                c.save(); c.translate(268, y + (CARD_H - 38) / 2); c.clipRect(skia.Rect(0, 0, 66, 38)); scene2.draw(x, cd['scene'], t, T_CARD[k] + .25, mini=True, alpha=.9 * cp); c.restore()
+        elif cd.get('mini') in MINIS and cd.get('mini') != 'none' and max(skia.Font(FB, CSZ).measureText(l_) for l_ in (_lines(cd['t'], CSZ) or [cd['t']])) <= 186: draw_mini(x, cd['mini'], y, cp, pg(t, T_CARD[k] + .25, .9), L)
         x.icon(cd['icon'], 50, y + CARD_H / 2, 24, L['acc'], a=cp)
         lines, sz = (_lines(cd['t'], CSZ) or x.fit(cd['t'], TW, CSZ)[0]), CSZ
         for i, ln in enumerate(lines): x.text(ln, 76, y + CARD_H / 2 + 4.5 + (i - (len(lines) - 1) / 2) * 16 * (1 if len(lines) > 1 else 0), sz, '#ffffff', a=cp, anchor='l')

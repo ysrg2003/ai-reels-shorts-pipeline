@@ -1,0 +1,158 @@
+"""Two-stage, template-free design.
+Stage 1 (script): the model writes the whole video as a script: card texts, one visual idea, a beat-by-beat hero storyboard (what appears, where, how it moves, at what second, with which sound)
+and a small picture plus sound for each card. Code validates it (facts from the live quotes, text quality, timing) and a second model call judges it.
+Stage 2 (compose): the model turns that script into drawing primitives (pipeline/scene2.py). Code checks the primitives (bounds, fit, overlaps) AND that every script beat is realised at its time.
+The renderer only interprets primitives. Nothing here publishes or spends."""
+import json, os, re
+from . import brief, skiplan, skiar, scene2, sfx, skidesign as sd
+
+def _lines(prefixes):
+    return '\n'.join(l for l in sd.PROMPT.split('\n') if any(l.startswith(p) for p in prefixes))
+
+S1_HEAD = """You are the screenwriter and art director for ONE 10-second English explainer Short about AI, for a USA/English/Europe audience. Write the SCRIPT of the whole video as ONE JSON object. A second step will turn your script into drawing primitives, so be concrete: name real objects, where they are on the panel, how they move, and when.
+Fields (all validated by code):"""
+S1_TAIL = """- "idea": one specific visual metaphor for THIS topic (15-160 chars), something a viewer could draw: concrete objects and what happens to them. Not "icons appear" and not a chart template.
+- "storyboard": {"hero": 5-9 beats in time order, each {"t": seconds 0.9-6.8, at least 0.3 s after the previous beat, "show": 25-220 chars: the concrete objects that appear or change in the big panel, WHERE (left/right/top/bottom/centre), and HOW they move, "sound": 5-80 chars, the sound effect at that moment (a sound for the motion, no voice, no music tune)},
+  "cards": exactly 3 items {"show": 15-140 chars, the small picture drawn at the right end of that card (a tiny diagram of that card's idea, no text), "sound": 5-80 chars},
+  "mood": 10-120 chars: the colour mood and the sound mood}.
+The hero beats must explain the topic visually from first to last beat, in the same order as the 3 cards tell it (start, change, result). Every beat adds something new.
+Cards should tell a 3-step story (start, change, result). Keep wording simple and concrete."""
+S1_LINES = ('- "quote_ids"', '- "texts"', '- TEXT QUALITY', '- "hook"', '- "yt_title"')
+
+def stage1_prompt():
+    body = _lines(S1_LINES).replace('Every on-screen claim must come from these sentences.', 'Every on-screen claim and label must come from these sentences.')
+    body = body.replace('"minis": ', '')
+    return S1_HEAD + '\n' + body + '\n' + S1_TAIL
+
+JUDGE1 = """You are a strict storyboard editor for a 10-second explainer Short. Input: the topic, the 3 card texts and the storyboard (a visual idea, hero beats with times, card pictures).
+Check: (1) the idea and beats are CONCRETE (named objects, where they are, how they move) and specific to the topic, not a generic chart or "icons appear"; (2) the beats, read in order, visually explain the same story as the 3 cards (start, change, result) and each beat adds something new; (3) each card picture matches ITS card text; (4) nothing shown claims more than the card texts and quotes say; (5) the sound cues fit the motions (sound effects only).
+Return JSON only: {"ok": true|false, "problems": [short strings, max 4, each naming the beat number or card number and what to change]}. Be strict but do not invent problems: if it is concrete and coherent, ok is true."""
+
+def _storyboard_errors(d):
+    e = []; sb = d.get('storyboard'); idea = d.get('idea')
+    if not (isinstance(idea, str) and 15 <= len(idea) <= 160): e.append('idea must be 15-160 chars')
+    if not isinstance(sb, dict): return e + ['storyboard must be an object with hero, cards, mood']
+    hero = sb.get('hero')
+    if not (isinstance(hero, list) and 5 <= len(hero) <= 9): e.append('storyboard.hero needs 5-9 beats')
+    else:
+        last = -1
+        for i, b in enumerate(hero):
+            if not (isinstance(b, dict) and isinstance(b.get('t'), (int, float)) and .9 <= b['t'] <= 6.8 and isinstance(b.get('show'), str) and 25 <= len(b['show']) <= 220 and isinstance(b.get('sound'), str) and 5 <= len(b['sound']) <= 80)): e.append('hero beat %d needs t 0.9-6.8, show 25-220 chars, sound 5-80 chars' % i); continue
+            if b['t'] < last + .3 - 1e-9: e.append('hero beat %d must start at least 0.3 s after the previous beat' % i)
+            last = b['t']
+    cs = sb.get('cards')
+    if not (isinstance(cs, list) and len(cs) == 3 and all(isinstance(c, dict) and isinstance(c.get('show'), str) and 15 <= len(c['show']) <= 140 and isinstance(c.get('sound'), str) and 5 <= len(c['sound']) <= 80 for c in cs)): e.append('storyboard.cards needs exactly 3 items with show 15-140 and sound 5-80 chars')
+    if not (isinstance(sb.get('mood'), str) and 10 <= len(sb['mood']) <= 120): e.append('storyboard.mood needs 10-120 chars')
+    return e
+
+def judge_script(router, d, topic, log=print):
+    from ai_router import AllProvidersFailed
+    try: r = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_card_judge', system_prompt=JUDGE1,
+                                  user_prompt=json.dumps(dict(topic=topic['topic'], cards=[o['t'] for o in d['texts']], idea=d['idea'], storyboard=d['storyboard'])))
+    except AllProvidersFailed as ex: log('script judge router failed:', str(ex)[:200]); return ['script judge unavailable: retry']
+    if not (isinstance(r, dict) and isinstance(r.get('ok'), bool)): return ['script judge gave an invalid answer: retry']
+    log('script judge', r.get('ok'), '|', str(r.get('problems'))[:240])
+    return [] if r['ok'] else ['storyboard judge: ' + '; '.join(str(x)[:90] for x in (r.get('problems') or ['not concrete enough'])[:4])]
+
+def script(router, topic, sents, attempts=8, log=print):
+    from ai_router import AllProvidersFailed
+    listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents)); iset = set(skiplan.TABLER); ph = skiplan.TABLER[:3]; prev = ''; last = None; err = ''
+    for a in range(attempts):
+        try:
+            d = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=stage1_prompt(),
+                                     user_prompt='SOURCE SENTENCES:\n%s\nTopic: %s\n%s' % (listing, topic['topic'], ('YOUR PREVIOUS ANSWER (keep every field that is not listed in the problems; change only what fails):\n%s\nPROBLEMS TO FIX: %s' % (json.dumps(last)[:5000], err)) if err else ''))
+        except AllProvidersFailed as ex: log('router failed:', str(ex)[:300]); err = 'provider error'; continue
+        if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
+        d.setdefault('layout', 'vertical-flow'); d['beats'] = 3; d['icons'] = ph; sd.repair_quotes(d, sents); last = json.loads(json.dumps(d))
+        errs = sd.widen_subtitle(d, brief.check(d, sents, iset)) + sd.check_text(d) + _storyboard_errors(d)
+        if not errs:
+            errs = sd.judge(router, d, log, sd.mid_phrase(d, sents), sents)
+            if errs: errs = sd.apply_fixes(d, errs, sents, iset)
+        if not errs: errs = judge_script(router, d, topic, log)
+        if not errs: log('script accepted on attempt', a + 1); return d
+        err = '; '.join(errs)[:900] + ((' | ALSO the previous attempt was rejected for: ' + prev) if prev else ''); prev = '; '.join(errs)[:300]; log('script attempt', a + 1, 'rejected:', err[:300])
+    return None
+
+S2 = """You are the motion designer. You receive a finished SCRIPT (card texts, a visual idea, a beat-by-beat hero storyboard, a picture for each card, a mood). Turn it into drawing primitives. Return ONE JSON object only. Do not change the script's words.
+PRIMITIVES (all coordinates are integers in a panel; the hero panel is 316 wide and 214 high; keep every element 14 px or more from the panel edge, including its size, text width and movement):
+- {"k":"shape","shape":"circle|rect|pill|triangle|diamond|ring","x":cx,"y":cy,"w":w,"h":h,"fill":"acc|acc2|sub|dim|white|none","stroke":"acc|acc2|sub|dim|white|none","glow":true|false}
+- {"k":"line","pts":[[x,y],...2-8 points],"curve":true|false,"w":1.5-6,"c":token,"dash":true|false,"arrow":true|false}   (fx draw or fade; a line is a connector, path, trend or arrow)
+- {"k":"text","text":"1-16 chars","x":cx,"y":cy,"size":11-22,"c":token}   (a label; its words must come from your quotes)
+- {"k":"icon","name":<menu>,"x":cx,"y":cy,"size":16-48,"c":token}
+Every element also has: "beat": the index of the script beat it belongs to (hero only), "t": seconds when it appears, "fx": "fade|pop|rise|grow|draw|slide_l|slide_r" (grow: a shape grows from its bottom edge; draw: a line draws itself), optional "dur" 0.2-1.4, optional "move": {"to":[x,y],"t":seconds,"dur":0.3-2} (shapes, text, icons move to a new centre), optional "loop":"float|pulse|spin" (spin only for icons), "why": 3-70 chars, what the element means, optional "snd": the sound for its appearance: pop|tick|soft|slide|hit|ping|sparkle|icon|swish|none (follow the script's sound cues).
+RULES CHECKED BY CODE: elements must not overlap (a smaller one may sit fully inside a larger one, e.g. a label in a shape); no line may cross a text; text must fit; the scene must spread over most of the panel; at least 2 elements move, grow, draw or slide; the scene needs 1-4 text labels.
+Fields:
+- "scene": 7-16 hero elements. EVERY script beat i must be realised: at least one element with "beat": i and "t" within 0.3 s of that beat's t, drawing what the beat's "show" says. Compose freely from the idea; do not fall back on a generic chart.
+- "mini_scenes": exactly 3 lists, one per card, in card order, each 2-5 elements in a 66 x 38 box (keep 3 px from the edge), drawing that card's "show", NO text elements, "t" is 0-1.2 s after the card appears, no "beat" field, icons size 12-30.
+- "icons": exactly 3 different names, one per card, from this menu (name, then meanings; answer with the name only): {ICONS}. The icon must mean what its card says.
+"""
+
+def stage2_prompt():
+    return S2.replace('{ICONS}', skiplan.icon_menu()) + _lines(('- "design"', '- "sfx"'))
+
+def _word_ok(sents, ids):
+    qw = set(); nums = set()
+    for i in ids: qw |= set(brief.words(sents[i])); nums |= set(brief.nums(sents[i]))
+    def bad(tx):
+        b = [w for w in brief.words(tx) if not brief.stem_in(w, qw)] + [n for n in brief.nums(tx) if n not in nums]
+        return b
+    return bad
+
+def check2(c, scr, sents, recent_audio=()):
+    e = []
+    ids = [i for i in scr['quote_ids'] if isinstance(i, int) and 0 <= i < len(sents)]
+    iset = set(skiplan.TABLER)
+    ic = c.get('icons')
+    if not (isinstance(ic, list) and len(ic) == 3 and all(i in iset for i in ic) and len(set(ic)) == 3): e.append('icons: exactly 3 different names from the menu')
+    ds = c.get('design')
+    if not (isinstance(ds, dict) and all(isinstance(ds.get(k), str) and sd.HEX.match(ds[k]) for k in ('acc', 'acc2', 'bg'))): e.append('design needs hex colours acc, acc2, bg like "#38d6ff"')
+    e += sfx.check(c.get('sfx'), recent_audio)
+    sc = c.get('scene'); hero = scr['storyboard']['hero']
+    if isinstance(sc, list):
+        # beat/time coverage first so the model sees it with the geometry errors
+        cov = []
+        for i, b in enumerate(hero):
+            if not any(isinstance(x, dict) and x.get('beat') == i and isinstance(x.get('t'), (int, float)) and abs(x['t'] - b['t']) <= .3 for x in sc): cov.append(i)
+        if cov: e.append('script beats %s have no element with "beat": i and "t" within 0.3 s of the beat time (beat times: %s)' % (cov, [b['t'] for b in hero]))
+        e += scene2.check(sc, 'hero', _word_ok(sents, ids), iset)
+    else: e.append('scene must be a list of elements')
+    ms = c.get('mini_scenes')
+    if not (isinstance(ms, list) and len(ms) == 3): e.append('mini_scenes must be a list of exactly 3 scenes')
+    else:
+        for k, m in enumerate(ms):
+            for x in scene2.check(m, 'mini', None, iset): e.append('mini_scene %d: %s' % (k + 1, x))
+        w = max([max(skiar.skia.Font(skiar.FB, skiar.card_size([o['t'] for o in scr['texts']])).measureText(l) for l in (skiar._lines(o['t'], skiar.card_size([o['t'] for o in scr['texts']])) or [o['t']])) for o in scr['texts']])
+        if w > 186: e.append('card texts are too wide to leave room for the small pictures: the script must be shortened (stage 1)')
+    return e[:10]
+
+def compose(router, scr, topic, sents, attempts=10, log=print, recent_audio=(), recent_colors=()):
+    from ai_router import AllProvidersFailed
+    last = None; err = ''; prev = ''
+    for a in range(attempts):
+        try:
+            c = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=stage2_prompt(),
+                                     user_prompt='SCRIPT:\n%s\nQuote sentences you may take label words from: %s\nColours of recent videos (do not reuse): %s\nSound palettes of recent videos (do not copy): %s\n%s' % (
+                                         json.dumps(dict(idea=scr['idea'], card_texts=[o['t'] for o in scr['texts']], storyboard=scr['storyboard']), indent=1), json.dumps([sents[i] for i in scr['quote_ids']]),
+                                         ', '.join(recent_colors) or 'none', json.dumps(list(recent_audio)) or 'none',
+                                         ('YOUR PREVIOUS ANSWER (keep every part that is not listed in the problems; change only what fails):\n%s\nPROBLEMS TO FIX: %s' % (json.dumps(last)[:7000], err)) if err else ''))
+        except AllProvidersFailed as ex: log('router failed:', str(ex)[:300]); err = 'provider error'; continue
+        if not isinstance(c, dict): err = 'answer must be a JSON object'; continue
+        last = {k: v for k, v in c.items() if k not in ('provider', 'model', 'route')}
+        errs = check2(c, scr, sents, recent_audio)
+        if not errs: log('composition accepted on attempt', a + 1, '| answered by', c.get('provider'), c.get('model')); return c
+        err = '; '.join(errs)[:1100] + ((' | ALSO the previous attempt was rejected for: ' + prev) if prev else ''); prev = '; '.join(errs)[:300]; log('compose attempt', a + 1, 'rejected:', err[:300])
+    return None
+
+def design2(router, topic, sents, recent_colors=(), recent_audio=(), log=print):
+    scr = script(router, topic, sents, log=log)
+    if not scr: return None
+    c = compose(router, scr, topic, sents, log=log, recent_audio=recent_audio, recent_colors=recent_colors)
+    if not c: return None
+    d = dict(scr); d.update(scene=c['scene'], mini_scenes=c['mini_scenes'], icons=c['icons'], design=c['design'], sfx=c['sfx'], motif='scene', provider=c.get('provider'), model=c.get('model'))
+    return d
+
+def build2(topic, d, sents):
+    sp = dict(id=topic['id'], look=skiar.make_look(d['design']['acc'], d['design']['acc2'], d['design']['bg']), motif='scene', mp={}, scene=d['scene'], title=d['title'], subtitle=d['subtitle'], closing=d['closing'],
+              cards=[dict(t=o['t'], icon=i, scene=m) for o, i, m in zip(d['texts'], d['icons'], d['mini_scenes'])], source='Source: ' + topic['source_name'], sfx=d['sfx'])
+    sp['gate'] = dict(source_url=topic['source_url'], must_contain=[sents[i] for i in d['quote_ids']], items=[dict(head=o['t']) for o in d['texts']], hook=d['hook'], title=d['title'], subtitle=d['subtitle'], closing=d['closing'])
+    return sp
