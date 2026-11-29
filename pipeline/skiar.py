@@ -268,13 +268,15 @@ def draw_compare(x, sp):
         fp = x.P(); fp.setShader(skia.GradientShader.MakeLinear([(0, base - hgt), (0, base)], [col(L['acc'] if hot else L['dim'], 235 if hot else 150), col(L['acc2'] if hot else L['card'][1], 200 if hot else 120)])); 
         if hot: x.glow(cx, base - hgt, 40, L['acc'], 80 * u, 14)
         c.drawRRect(r, fp); c.drawRRect(r, x.P(Style=skia.Paint.kStroke_Style, StrokeWidth=1.6, Color=col(L['acc'] if hot else L['sub'], 200)))
-        ic = 'target' if hot else 'database'; ip = eob(pg(t, tt + .9, .45)); x.icon(ic, cx, base - hgt - 22, 26, L['acc'] if hot else L['sub'], a=cl(ip), sc=ip)
+        ic = ('target' if h2 >= h1 else 'trending-down') if hot else 'database'; ip = eob(pg(t, tt + .9, .45)); x.icon(ic, cx, base - hgt - 22, 26, L['acc'] if hot else L['sub'], a=cl(ip), sc=ip)
     ap = eo3(pg(t, CMP_T['ar'], .8))
     if ap > 0:
         y1 = base - H_ * h1 - 40; y2 = base - H_ * h2 - 40
         x.line(partial([(100, y1), (165, min(y1, y2) - 16), (230, y2)], ap), 3, L['acc'], L['acc2'], grad=((100, 40), (230, 40)))
         if ap > .9:
-            ah = [(224, y2 - 12), (232, y2 - 2), (219, y2 - 1)]; pa = skia.Path(); pa.moveTo(*ah[0]); pa.lineTo(*ah[1]); pa.lineTo(*ah[2]); pa.close(); c.drawPath(pa, x.P(Color=col(L['acc2'])))
+            import math as _m
+            _my = min(y1, y2) - 16; _dx, _dy = 65.0, y2 - _my; _n = _m.hypot(_dx, _dy); _ux, _uy = _dx / _n, _dy / _n; _px, _py = -_uy, _ux
+            ah = [(230 + _ux * 4, y2 + _uy * 4), (230 - _ux * 12 + _px * 7, y2 - _uy * 12 + _py * 7), (230 - _ux * 12 - _px * 7, y2 - _uy * 12 - _py * 7)]; pa = skia.Path(); pa.moveTo(*ah[0]); pa.lineTo(*ah[1]); pa.lineTo(*ah[2]); pa.close(); c.drawPath(pa, x.P(Color=col(L['acc2'])))
         if ap > .95: x.burst(230, y2, CMP_T['ar'] + .6, 26, 8)
     pl = pg(t, CMP_T['pulse'], .6)
     if pl > 0: x.glow(230, base - H_ * h2, 60 * eo3(pl), L['acc2'], 90 * (1 - pl), 16)
