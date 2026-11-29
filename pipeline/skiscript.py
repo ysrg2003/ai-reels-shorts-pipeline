@@ -141,9 +141,9 @@ def check2(c, scr, sents, recent_audio=()):
         if skiar.card_size([o['t'] for o in scr['texts']], 186) < 13: e.append('card texts are too wide to leave room for the small pictures: the script must be shortened (stage 1)')
     return e[:10]
 
-def compose(router, scr, topic, sents, attempts=10, log=print, recent_audio=(), recent_colors=()):
+def compose(router, scr, topic, sents, attempts=10, log=print, recent_audio=(), recent_colors=(), last=None, feedback=''):
     from ai_router import AllProvidersFailed
-    last = None; err = ''; prev = ''
+    err = feedback; prev = ''
     for a in range(attempts):
         try:
             c = router.complete_json(chain=os.environ.get('STAGE_CHAIN') or os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=stage2_prompt(),
@@ -159,11 +159,43 @@ def compose(router, scr, topic, sents, attempts=10, log=print, recent_audio=(), 
         err = '; '.join(errs)[:1100] + ((' | ALSO the previous attempt was rejected for: ' + prev) if prev else ''); prev = '; '.join(errs)[:300]; log('compose attempt', a + 1, 'rejected:', err[:300])
     return None
 
+CRITIC = '''You are a strict viewer looking at ONE frame of a short explainer video (the big picture panel in the middle, the title above it, three cards below). Judge ONLY the big picture panel. Reply with JSON only: {"sees": "what you literally see in the panel, 10-40 words", "recognisable": true or false, "problems": "if false: 2-4 concrete, fixable changes to the drawing, naming shapes, positions and what each should look like so that a person recognises the intended picture, 20-400 chars; else empty"}.
+recognisable is true only if someone who cannot read the text would recognise the intended concept from the picture alone (not abstract blocks, not a bare arrow between squares).'''
+
+def _frame_b64(topic, scr, c, sents):
+    import base64
+    d = dict(scr); d.update(scene=c['scene'], mini_scenes=c['mini_scenes'], icons=c['icons'], design=c['design'], sfx=c['sfx'], motif='scene')
+    sp = build2(topic, d, sents); img = skiar.frame(sp, 6.5)
+    return base64.b64encode(bytes(img.encodeToData(skiar.skia.kPNG, 90))).decode()
+
+def critic(router, topic, sents, scr, c, log):
+    try:
+        b = _frame_b64(topic, scr, c, sents)
+        r = router.complete_auto(system_prompt=CRITIC, user_prompt='Intended picture: %s | the viewer should recognise: %s' % (scr['metaphor']['hero'], scr['metaphor']['recognise']),
+                                 output_type='text', image_data=b, image_mime_type='image/png', chain=os.environ.get('CRITIC_CHAIN', 'creative'), operation='reels_frame_critic')
+        t = r.get('text') or ''; v = json.loads(t[t.index('{'):t.rindex('}') + 1])
+        log('critic', r.get('provider'), r.get('model'), '|', str(v)[:400]); return v
+    except Exception as ex:
+        log('critic unavailable:', str(ex)[:200]); return None
+
+def refine(router, topic, sents, scr, c, recent_audio, recent_colors, log, rounds=int(os.environ.get('REFINE_ROUNDS', '2'))):
+    """Render the hero frame, let a vision model judge whether the picture is recognisable, recompose with its concrete fixes. A new composition replaces the old one only if it passes every validator."""
+    for r in range(rounds):
+        v = critic(router, topic, sents, scr, c, log)
+        if not v or v.get('recognisable') is True or not isinstance(v.get('problems'), str) or not v['problems'].strip(): return c
+        fb = 'A VIEWER LOOKING AT THE RENDERED FRAME SAYS the picture is not recognisable. They see: %s. Fix: %s' % (str(v.get('sees'))[:300], v['problems'][:500])
+        last = {k: x for k, x in c.items() if k not in ('provider', 'model', 'route')}
+        n = compose(router, scr, topic, sents, attempts=5, log=log, recent_audio=recent_audio, recent_colors=recent_colors, last=last, feedback=fb)
+        if not n: log('refine round', r + 1, 'produced no valid scene, keeping previous'); return c
+        c = n; log('refine round', r + 1, 'accepted new composition')
+    return c
+
 def design2(router, topic, sents, recent_colors=(), recent_audio=(), log=print):
     scr = script(router, topic, sents, log=log)
     if not scr: return None
     c = compose(router, scr, topic, sents, log=log, recent_audio=recent_audio, recent_colors=recent_colors)
     if not c: return None
+    c = refine(router, topic, sents, scr, c, recent_audio, recent_colors, log)
     d = dict(scr); d.update(scene=c['scene'], mini_scenes=c['mini_scenes'], icons=c['icons'], design=c['design'], sfx=c['sfx'], motif='scene', provider=c.get('provider'), model=c.get('model'))
     return d
 
