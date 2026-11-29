@@ -84,7 +84,7 @@ def check(scene, kind='hero', word_ok=None, icons=()):
                 if k == 'text':
                     tx = e.get('text')
                     if not (isinstance(tx, str) and 1 <= len(tx) <= 16): e_.append('%s: text is %r (%s chars); it must be 1-16 chars' % (n, tx, len(tx) if isinstance(tx, str) else '?')); continue
-                    if not _num(e.get('size'), 11, 22): e_.append('%s: size must be 11-22' % n); continue
+                    if not _num(e.get('size'), 11, 16 if kind == 'hero' else 22): e_.append('%s: size is %r, must be 11-16' % (n, e.get('size'))); continue
                     texts += 1
                     if word_ok is not None:
                         bad = word_ok(tx)
@@ -123,6 +123,12 @@ def check(scene, kind='hero', word_ok=None, icons=()):
             if ia <= .18 * min(_area(ba), _area(bb)): continue
             e_.append('elements %d (%s %r, x %d-%d y %d-%d) and %d (%s %r, x %d-%d y %d-%d) overlap: move one so the boxes do not touch, or put the smaller fully inside the larger' % (i, ka, a.get('text') or a.get('name') or a.get('shape') or '', ba[0], ba[2], ba[1], ba[3], j, kb, b.get('text') or b.get('name') or b.get('shape') or '', bb[0], bb[2], bb[1], bb[3]))
     if e_: return list(dict.fromkeys(e_))[:8]
+    objs = [b for _, e, b, _ in items if e['k'] in ('shape', 'icon')]
+    for i, e, b, p in items:
+        if e['k'] != 'text' or p != (e['x'], e['y']): continue
+        gap = min([max(0.0, max(o[0] - b[2], b[0] - o[2])) + max(0.0, max(o[1] - b[3], b[1] - o[3])) for o in objs] or [999])
+        if gap > 26: e_.append('label %r (element %d) is %d px from the nearest shape or icon: put it inside, above or below the object it names, within 26 px' % (e['text'], i, gap))
+    if e_: return e_[:8]
     allb = [b for _, _, b, _ in items]
     ux0, uy0, ux1, uy1 = min(b[0] for b in allb), min(b[1] for b in allb), max(b[2] for b in allb), max(b[3] for b in allb)
     if (ux1 - ux0) < (.6 if kind == 'hero' else .5) * W or (uy1 - uy0) < (.5 if kind == 'hero' else .4) * H: e_.append('the scene is too small: spread it over most of the panel')
