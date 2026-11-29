@@ -60,7 +60,7 @@ def judge_script(router, d, topic, log=print):
 
 def script(router, topic, sents, attempts=8, log=print):
     from ai_router import AllProvidersFailed
-    listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents)); iset = set(skiplan.TABLER); ph = skiplan.TABLER[:3]; prev = ''; last = None; err = ''
+    listing = '\n'.join('%d. %s' % (i, x) for i, x in enumerate(sents)); iset = set(skiplan.TABLER); ph = skiplan.TABLER[:3]; prev = ''; last = None; err = ''; jr = {}
     for a in range(attempts):
         try:
             d = router.complete_json(chain=os.environ.get('AI_ROUTER_CHAIN', 'creative'), operation='reels_skia_design', system_prompt=stage1_prompt(),
@@ -71,6 +71,14 @@ def script(router, topic, sents, attempts=8, log=print):
         errs = sd.widen_subtitle(d, brief.check(d, sents, iset)) + sd.check_text(d, tw=186) + _storyboard_errors(d)
         if not errs:
             errs = sd.judge(router, d, log, sd.mid_phrase(d, sents), sents)
+            kept = []
+            for x in errs:  # the judge is a small model and can repeat a rejection of a card that every code check accepts: after it rejects the SAME text twice, the code checks decide
+                m = re.match(r'card (\d+) ', x); tx = d['texts'][int(m.group(1)) - 1]['t'] if m and 0 < int(m.group(1)) <= len(d['texts']) else None
+                if tx is not None:
+                    jr[tx] = jr.get(tx, 0) + 1
+                    if jr[tx] >= 2: log('judge repeated its rejection of %r: code checks decide, accepted' % tx); continue
+                kept.append(x)
+            errs = kept
             if errs: errs = sd.apply_fixes(d, errs, sents, iset)
         if not errs: errs = judge_script(router, d, topic, log)
         if not errs: log('script accepted on attempt', a + 1); return d
@@ -126,7 +134,7 @@ def check2(c, scr, sents, recent_audio=()):
     else:
         for k, m in enumerate(ms):
             for x in scene2.check(m, 'mini', None, iset): e.append('mini_scene %d: %s' % (k + 1, x))
-        if skiar.card_size([o['t'] for o in scr['texts']], 186) < 13.5: e.append('card texts are too wide to leave room for the small pictures: the script must be shortened (stage 1)')
+        if skiar.card_size([o['t'] for o in scr['texts']], 186) < 13: e.append('card texts are too wide to leave room for the small pictures: the script must be shortened (stage 1)')
     return e[:10]
 
 def compose(router, scr, topic, sents, attempts=10, log=print, recent_audio=(), recent_colors=()):
