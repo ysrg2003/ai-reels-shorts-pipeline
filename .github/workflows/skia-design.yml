@@ -26,7 +26,7 @@ jobs:
         env:
           AI_ROUTER_GEMINI_KEYS_JSON: ${{ secrets.AI_ROUTER_GEMINI_KEYS_JSON }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          STAGE_CHAIN: ${{ inputs.chain || 'video' }}
+          STAGE_CHAIN: ${{ inputs.chain || 'nvidia_free' }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           TOPICS: ${{ inputs.topics || 'overfitting=https://aws.amazon.com/what-is/overfitting/|AWS,_What_is_Overfitting hyperparameter-tuning=https://aws.amazon.com/what-is/hyperparameter-tuning/|AWS,_What_is_Hyperparameter_Tuning devops=https://aws.amazon.com/devops/what-is-devops/|AWS,_What_is_DevOps' }}
