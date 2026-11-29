@@ -47,7 +47,7 @@ def check(scene, kind='hero', word_ok=None, icons=()):
     W, H, M = HERO if kind == 'hero' else MINI; e_ = []
     els = scene if isinstance(scene, list) else None
     if els is None: return ['scene must be a list of elements']
-    lo, hi = (7, 16) if kind == 'hero' else (2, 5)
+    lo, hi = (9, 16) if kind == 'hero' else (2, 5)
     if not lo <= len(els) <= hi: return ['%s scene needs %d-%d elements, you gave %d' % (kind, lo, hi, len(els))]
     texts = 0; times = []; motion = 0; end = 0.0; boxes = []
     for i, e in enumerate(els):
@@ -129,6 +129,8 @@ def check(scene, kind='hero', word_ok=None, icons=()):
     if kind == 'hero':
         if not 1 <= texts <= 4: e_.append('use 1-4 short text labels (none is not allowed)')
         if len(set(round(t / .3) for t in times)) < 4: e_.append('elements must appear one after another: use at least 4 different start times, 0.3 s apart or more')
+        ks = [e['k'] for e in els]
+        if ks.count('line') < 1 or ks.count('icon') < 1 or len(set(e.get('shape') for e in els if e['k'] == 'shape')) < 2: e_.append('make the scene richer: at least 1 connecting line or arrow, at least 1 icon, and at least 2 different shape types')
         if end > 8.0: e_.append('everything must be visible by 8.0 s (t + dur)')
     if motion < (2 if kind == 'hero' else 1): e_.append('add motion: at least %d elements that grow, draw, slide, rise or move' % (2 if kind == 'hero' else 1))
     return e_[:8]
