@@ -37,7 +37,7 @@ def _storyboard_errors(d):
     else:
         last = -1
         for i, b in enumerate(hero):
-            if not (isinstance(b, dict) and isinstance(b.get('t'), (int, float)) and .9 <= b['t'] <= 6.8 and isinstance(b.get('show'), str) and 25 <= len(b['show']) <= 220 and isinstance(b.get('sound'), str) and 5 <= len(b['sound']) <= 80)): e.append('hero beat %d needs t 0.9-6.8, show 25-220 chars, sound 5-80 chars' % i); continue
+            if not (isinstance(b, dict) and isinstance(b.get('t'), (int, float)) and .9 <= b['t'] <= 6.8 and isinstance(b.get('show'), str) and 25 <= len(b['show']) <= 220 and isinstance(b.get('sound'), str) and 5 <= len(b['sound']) <= 80): e.append('hero beat %d needs t 0.9-6.8, show 25-220 chars, sound 5-80 chars' % i); continue
             if b['t'] < last + .3 - 1e-9: e.append('hero beat %d must start at least 0.3 s after the previous beat' % i)
             last = b['t']
     cs = sb.get('cards')
@@ -64,7 +64,7 @@ def script(router, topic, sents, attempts=8, log=print):
         except AllProvidersFailed as ex: log('router failed:', str(ex)[:300]); err = 'provider error'; continue
         if not isinstance(d, dict): err = 'answer must be a JSON object'; continue
         d.setdefault('layout', 'vertical-flow'); d['beats'] = 3; d['icons'] = ph; sd.repair_quotes(d, sents); last = json.loads(json.dumps(d))
-        errs = sd.widen_subtitle(d, brief.check(d, sents, iset)) + sd.check_text(d) + _storyboard_errors(d)
+        errs = sd.widen_subtitle(d, brief.check(d, sents, iset)) + sd.check_text(d, tw=186) + _storyboard_errors(d)
         if not errs:
             errs = sd.judge(router, d, log, sd.mid_phrase(d, sents), sents)
             if errs: errs = sd.apply_fixes(d, errs, sents, iset)
@@ -121,8 +121,7 @@ def check2(c, scr, sents, recent_audio=()):
     else:
         for k, m in enumerate(ms):
             for x in scene2.check(m, 'mini', None, iset): e.append('mini_scene %d: %s' % (k + 1, x))
-        w = max([max(skiar.skia.Font(skiar.FB, skiar.card_size([o['t'] for o in scr['texts']])).measureText(l) for l in (skiar._lines(o['t'], skiar.card_size([o['t'] for o in scr['texts']])) or [o['t']])) for o in scr['texts']])
-        if w > 186: e.append('card texts are too wide to leave room for the small pictures: the script must be shortened (stage 1)')
+        if skiar.card_size([o['t'] for o in scr['texts']], 186) < 13.5: e.append('card texts are too wide to leave room for the small pictures: the script must be shortened (stage 1)')
     return e[:10]
 
 def compose(router, scr, topic, sents, attempts=10, log=print, recent_audio=(), recent_colors=()):
