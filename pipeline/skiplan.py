@@ -6,6 +6,13 @@ import json, os, re, hashlib
 from . import sourcecheck, brief
 from .draft import sentences
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+def icon_menu():
+    out = []
+    for n in TABLER:
+        t = open(os.path.join(ROOT, 'assets', 'tabler', n + '.svg')).read(600); m = re.search(r'tags: \[([^\]]*)\]', t)
+        tags = [x.strip() for x in m.group(1).split(',') if x.strip() and x.strip() != n][:5] if m else []
+        out.append(n + (' (' + ', '.join(tags) + ')' if tags else ''))
+    return '; '.join(out)
 TABLER = sorted(f[:-4] for f in os.listdir(os.path.join(ROOT, 'assets', 'tabler')) if f.endswith('.svg'))
 KW = {
   'funnel': 'filter remov clean discard duplicat invalid noise irrelevant select narrow retriev inaccura incomplete correct fix quality relevant drop',
