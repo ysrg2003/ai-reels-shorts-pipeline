@@ -41,6 +41,13 @@ if motif == 'flow':
 if motif == 'compare':
     for nm, cx, tt in (('bar1', 100, skiar.CMP_T['b1']), ('bar2', 230, skiar.CMP_T['b2'])): ev.append((nm, tt, (HX + cx - 34, HY + 60, HX + cx + 34, HY + 188)))
     ev.append(('arrow', skiar.CMP_T['ar'], (HX + 100, HY + 40, HX + 235, HY + 130)))
+if motif == 'scene':
+    from pipeline import scene2
+    sp = json.load(open(sys.argv[3]))['spec']
+    for i, e in enumerate(sp['scene']):
+        if e.get('snd') == 'none': continue
+        b = scene2.bbox(scene2._tb(e)); box = (max(0, int(HX + b[0]) - 2), max(0, int(HY + b[1]) - 2), min(359, int(HX + b[2]) + 2), min(639, int(HY + b[3]) + 2))
+        ev.append(('el%d-%s-%s' % (i, e['k'], e.get('fx', 'fade')), e['t'], box))
 rows = []
 for name, t, box in ev:
     vo, ao = v_on(box, t), a_on(t); rows.append((name, t, None if vo is None else round(vo, 3), None if ao is None else round(ao, 3), None if vo is None or ao is None else round((ao - vo) * 1000)))
